@@ -50,7 +50,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <h1>URZEIT-WACHT</h1>
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
-    <p class="ver">Test-Version 0.24</p>
+    <p class="ver">Test-Version 0.25</p>
   </div>
 </section>
 
@@ -168,6 +168,7 @@ img.av{image-rendering:pixelated}
 #pfav{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
 .pfhead{display:flex;align-items:center;gap:12px}.pfhead img{width:72px;height:72px}.pfhead b{font-size:12px;color:#fff;display:block;margin-bottom:6px}
 .pfbtns{display:flex;flex-wrap:wrap;gap:8px}.pfbtns button{padding:9px 10px;font-size:7px}
+
 #hpanel{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(14,8,4,.6);padding:12px}
 #hpanel[hidden]{display:none}
 #hpanel .box{width:min(720px,100%);max-height:calc(100% - 8px);display:flex;flex-direction:column;background:#2a1c10;box-shadow:0 0 0 3px var(--edge),0 0 0 6px var(--panel2),0 0 0 9px var(--edge);animation:popIn .2s steps(4)}
@@ -357,6 +358,31 @@ img.av{image-rendering:pixelated}
   <div id="over" hidden><div class="box" role="alertdialog" aria-labelledby="overh"><h3 id="overh">DAS DORF IST GEFALLEN</h3><p id="overtxt"></p><div class="bt"><button id="again">NOCHMAL</button><button id="tosel">MAP-AUSWAHL</button></div></div></div>
 </section>
 
+<style>
+/* v0.25 Handy: mehr Platz für die Karte. Hochkant: Anzeige-Leiste einzeilig. Quer (Handy): Anzeige als schmale Spalte links, Karte bekommt die volle Höhe */
+@media (orientation:portrait) and (max-width:700px){
+  #game{--hudh:calc(48px + env(safe-area-inset-top))}
+  #hud{flex-wrap:nowrap;gap:5px;padding-left:calc(5px + env(safe-area-inset-left));padding-right:calc(5px + env(safe-area-inset-right))}
+  #ttl,#bossbar{flex:1 1 auto;order:0;max-width:none;min-width:0}#hud.boss #ttl{display:none}
+  #menu,#spd,#hud .snd,#bossbar{height:38px}#menu{padding:0 7px;font-size:7px}#hud .snd{min-width:36px;padding:0 6px}#hud .snd span{display:none}
+  #gold{padding:8px;font-size:11px;gap:5px}#gold img{width:14px;height:14px}
+  #ttl{padding:6px 7px;gap:4px}#mname{display:none}#spd{min-width:0;padding:0 6px;font-size:7px;margin-left:0}
+  #spd{white-space:nowrap;padding:0 5px;font-size:6px}#bossh{display:none}#bossbar{padding:4px 6px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  #game{--hudh:0px;--hudw:calc(92px + env(safe-area-inset-left))}
+  #stage{inset:0 0 0 var(--hudw)}
+  #hud{top:0;bottom:0;right:auto;width:var(--hudw);height:auto;flex-direction:column;flex-wrap:nowrap;align-items:stretch;align-content:stretch;justify-content:flex-start;gap:6px;
+    padding:calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));box-shadow:3px 0 0 var(--edge);overflow:hidden}
+  #menu,#hud .snd{height:32px;justify-content:center}#hud .snd span{display:none}
+  #gold{padding:7px 6px;font-size:11px;gap:5px;justify-content:center}#gold img{width:14px;height:14px}
+  #ttl{max-width:none;padding:6px 5px;white-space:normal;align-items:center;text-align:center}#mname{display:none}#mstars{flex-direction:column;gap:5px}
+  #bossbar{flex:none;height:auto;padding:5px}#bossbar .bn{flex-direction:column;align-items:center;white-space:normal;text-align:center;font-size:6px}
+  #spd{margin:auto 0 0;height:36px;min-width:0;padding:0 4px;font-size:7px;text-align:center}
+  #hbtn{left:calc(var(--hudw) + 10px)}#info{left:calc(var(--hudw) + 6px)}#info.wide{left:calc(var(--hudw) + 6px)}#tip{left:calc(var(--hudw) + 84px)}
+  #nextr{left:calc(50% + var(--hudw) / 2)}#bar{top:0}
+}
+</style>
 <script>
 'use strict';
 const TH={
@@ -1545,9 +1571,11 @@ const overEl=document.getElementById('over');
 
 /* ===== Map erzeugen (keep = Truppen und Gold behalten, z. B. beim Drehen) ===== */
 /* Vollbild: Die Spielfläche (24×14 Felder) liegt in der Mitte, das Gelände wird bis an den Bildschirmrand weitergezeichnet (Ränder MX/MY) */
-function hudH(){const h=document.getElementById('hud');return h&&h.offsetHeight?h.offsetHeight:(innerHeight>innerWidth?96:50)}
+function hudSide(){return matchMedia('(orientation:landscape) and (max-height:500px)').matches}
+function hudW(){if(!hudSide())return 0;const h=document.getElementById('hud');return h&&h.offsetWidth||92}
+function hudH(){if(hudSide())return 0;const h=document.getElementById('hud');return h&&h.offsetHeight?h.offsetHeight:(innerHeight>innerWidth?(innerWidth<=700?48:96):50)}
 function calcSize(p){const bw=(p?GH:GW)*TILE,bh=(p?GW:GH)*TILE;if(NOMARGIN)return [bw,bh,0,0];
-  const A=Math.max(.3,Math.min(3.2,innerWidth/Math.max(1,innerHeight-hudH())));let w=bw,h=bh;
+  const A=Math.max(.3,Math.min(3.2,(innerWidth-hudW())/Math.max(1,innerHeight-hudH())));let w=bw,h=bh;
   if(A>bw/bh)w=Math.round(bh*A);else h=Math.round(bw/A);return [w,h,(w-bw)>>1,(h-bh)>>1]}
 /* Wegstück am Anfang (bzw. Ende) bis über den Bildschirmrand verlängern */
 function extendTo(a,b,w,h){const dx=a[0]-b[0],dy=a[1]-b[1],l=Math.hypot(dx,dy)||1;let x=a[0],y=a[1],k=0;
@@ -1767,7 +1795,6 @@ function moveTo(x,y){hero.tx=x;hero.ty=y;marker={x,y,t:1}}
 cv.addEventListener('pointerdown',e=>{if(screen!=='game'||over)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}const [x,y]=toMap(e);down=false;
   if(buildType){tryPlace(x,y);return}
   const u=unitAt(x,y);if(u){sel=sel===u?null:u;showSel();return}
-  if(bar.classList.contains('open')){setPanel(false);return}
   if(sel){sel=null;showSel()}});
 cv.addEventListener('pointermove',e=>{if(screen!=='game')return;const [x,y]=toMap(e);
   if(buildType&&e.pointerType==='mouse')ghost={x:Math.round(x),y:Math.round(y),t:999,bad:canPlace(buildType,Math.round(x),Math.round(y))};
@@ -2516,12 +2543,12 @@ bar.addEventListener('pointerdown',e=>{noClick=false;const b=e.target.closest('b
   drag={k:b.dataset.k,id:e.pointerId,sx:e.clientX,sy:e.clientY,on:false,touch:e.pointerType!=='mouse'}});
 function dragPos(e){const r=cv.getBoundingClientRect(),cx=e.clientX,cy=e.clientY-(drag.touch?DRAG_LIFT:0);
   return {inside:cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom,x:Math.round((cx-r.left)*W/r.width),y:Math.round((cy-r.top)*H/r.height)}}
-function endDrag(){drag=null;dragImg.style.display='none'}
+function endDrag(){drag=null;dragImg.style.display='none';if(typeof syncBar==='function')syncBar()}
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
-  if(!drag.on){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<8)return;
+  if(!drag.on){const ddx=Math.abs(e.clientX-drag.sx),ddy=Math.abs(e.clientY-drag.sy);if(ddy>8&&ddy>=ddx){drag=null;noClick=true;return}if(ddx<10)return;
     if(drag.k==='hero'&&hero.placed){flashTip('Der Held steht schon');noClick=true;endDrag();return}
     if(gold<bCost(drag.k)){flashTip('Nicht genug Gold für '+bName(drag.k)+' ('+bCost(drag.k)+')');noClick=true;endDrag();return}
-    drag.on=true;noClick=true;buildType=drag.k;sel=null;updateBar();showSel();dragImg.src=bIcon(drag.k);setPanel(false)}
+    drag.on=true;noClick=true;buildType=drag.k;sel=null;updateBar();showSel();dragImg.src=bIcon(drag.k);syncBar()}
   const q=dragPos(e);
   if(q.inside){ghost={x:q.x,y:q.y,t:999,bad:canPlace(drag.k,q.x,q.y)};dragImg.style.display='none'}
   else{ghost=null;dragImg.style.display='block';dragImg.style.left=e.clientX+'px';dragImg.style.top=e.clientY+'px'}});
@@ -2529,12 +2556,16 @@ addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const on
   if(q.inside&&screen==='game'&&!over){tryPlace(q.x,q.y);if(buildType){buildType=null;ghost=null;updateBar()}}
   else{buildType=null;ghost=null;updateBar();showSel()}});
 addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id){if(drag.on){buildType=null;ghost=null;updateBar();showSel()}endDrag()}});
-function pickBuild(k){if(over)return;if(k==='hero'&&hero.placed){flashTip('Der Held steht schon');return}if(buildType===k){buildType=null;ghost=null}else{buildType=k;sel=null;ghost=null;setPanel(false)}updateBar();showSel();buildTip()}
+function pickBuild(k){if(over)return;if(k==='hero'&&hero.placed){flashTip('Der Held steht schon');return}if(buildType===k){buildType=null;ghost=null}else{buildType=k;sel=null;ghost=null}updateBar();showSel();buildTip()}
 /* Runder Knopf unten rechts: Truppen-Leiste ein- und ausklappen */
 const tbtn=document.getElementById('tbtn');document.getElementById('tbimg').src=ICONS.archer;
-function setPanel(o){bar.classList.toggle('open',o);tbtn.setAttribute('aria-expanded',o);tbtn.setAttribute('aria-label',o?'Truppen-Leiste schließen':'Truppen-Leiste öffnen')}
-tbtn.addEventListener('click',()=>{if(over)return;if(buildType){buildType=null;ghost=null;updateBar();return}setPanel(!bar.classList.contains('open'))});
-function updateBar(){if(typeof tbtn!=='undefined')tbtn.classList.toggle('cancel',!!buildType&&!(drag&&drag.on));[...bar.querySelectorAll('button[data-k]')].forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',buildType===k);b.classList.toggle('poor',gold<bCost(k))})}
+/* Truppen-Leiste: barWanted = was der Spieler will (nur der runde Knopf ändert das).
+   Beim Platzieren und bei offenem Info-Fenster ist sie kurz weg und kommt danach von selbst wieder. */
+let barWanted=false;
+function syncBar(){const o=barWanted&&!over&&!buildType&&!(drag&&drag.on)&&!sel;bar.classList.toggle('open',o);tbtn.setAttribute('aria-expanded',o);tbtn.setAttribute('aria-label',o?'Truppen-Leiste schließen':'Truppen-Leiste öffnen')}
+function setPanel(o){barWanted=!!o;syncBar()}
+tbtn.addEventListener('click',()=>{if(over)return;if(buildType){buildType=null;ghost=null;updateBar();return}if(sel){sel=null;showSel()}setPanel(!barWanted)});
+function updateBar(){if(typeof tbtn!=='undefined')tbtn.classList.toggle('cancel',!!buildType&&!(drag&&drag.on));[...bar.querySelectorAll('button[data-k]')].forEach(b=>{const k=b.dataset.k;b.classList.toggle('on',buildType===k);b.classList.toggle('poor',gold<bCost(k))});if(typeof barWanted!=='undefined')syncBar()}
 let lastGold=0;function updateGold(){const el=document.getElementById('gold');if(gold>lastGold&&screen==='game'){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}lastGold=gold;document.getElementById('goldn').textContent=gold;updateBar()}
 /* Pop-ups: verschwinden je nach Textlänge nach 0,5 bis höchstens 1 Sekunde */
 let tipTimer=null;
@@ -2599,10 +2630,10 @@ document.getElementById('itm').addEventListener('click',e=>{const b=e.target.clo
 iupg.addEventListener('click',e=>{const b=e.target.closest('button.ub');if(!b)return;if(b.classList.contains('hab')){heroAbility();iupg.dataset.k='';renderInfo();return}buyUpg(b.dataset.p||null)});
 document.getElementById('iclose').onclick=()=>{sel=null;showSel()};
 document.getElementById('isell').onclick=()=>sellSel();
-function showSel(){renderInfo();if(sel)setPanel(false)}
+function showSel(){renderInfo();syncBar()}
 function buildTip(){if(buildType)setTip('<span><b>'+bName(buildType).toUpperCase()+'</b> · tippe auf einen freien Platz</span>',false)}
 function startMap(i,built){if(!built){cur=i;build(false)}document.getElementById('mname').textContent='MAP '+mapNo(i)+' · '+MAPS[i].name;
-  document.getElementById('mstars').innerHTML='<span class="stars">'+starsHTML(MAPS[i].w??i)+'</span><span id="rnd"></span>';updateRound();show('game');updateGold();setPanel(true);
+  document.getElementById('mstars').innerHTML='<span class="stars">'+starsHTML(MAPS[i].w??i)+'</span><span id="rnd"></span>';updateRound();show('game');updateGold();setPanel(false);
   setTip('<span>Held und Truppen auf die Karte ziehen!</span>',false)}
 function updBones(){document.querySelectorAll('.bonesn').forEach(e=>e.textContent=SV.bones)}
 function show(id){screen=id;updBones();if(id!=='game'){const nr=document.getElementById('nextr');if(nr)nr.hidden=true}if(id==='start'||id==='select'||id==='hub'||id==='login')playMusic('menu');if(id==='select')renderHub();else if(id==='game'&&M&&!over)playMusic(M.theme);document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='game')fit()}
@@ -2616,7 +2647,7 @@ document.getElementById('menu').onclick=()=>{buildType=null;sel=null;info.hidden
 /* ===== Größe, Drehen, Schleife ===== */
 const stage=document.getElementById('stage');
 /* Karte füllt den Bildschirm ganz (kleine Abweichungen werden am Rand abgeschnitten) */
-function fit(){if(screen!=='game')return;const aw=innerWidth,ah=innerHeight-hudH();
+function fit(){if(screen!=='game')return;const aw=innerWidth-hudW(),ah=innerHeight-hudH();
   const s=Math.max(aw/W,ah/H);cv.style.width=Math.ceil(W*s)+'px';cv.style.height=Math.ceil(H*s)+'px'}
 /* Drehen oder andere Bildschirmform: Karte neu zeichnen, Truppen und Grok bleiben an ihrem Platz auf der Spielfläche */
 let rzT=null;

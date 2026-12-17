@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 17.12.2026 · Version 0.24 · Arbeitstitel „Urzeit-Wacht“
+Stand: 17.12.2026 · Version 0.25 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -15,7 +15,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.24 |
+| `index.html` | das komplette Spiel, Version 0.25 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 
@@ -47,7 +47,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
    | Dino-Reiter | 120 | Stall nahe am Weg; Reiter reitet zum Weg und dann rückwärts Richtung Eingang, rammt den ersten Dino (6 Schaden) und verschwindet; neuer Reiter nach 8 Sek. |
 
 6. **Startbildschirm** mit PLAY, danach **Ladebildschirm** (bis Schrift und alle Maps gezeichnet sind), beim ersten Mal **Anmeldefenster** (siehe 27), dann **Stamm-Hauptmenü wie BTD 6** (siehe 17), dann **Map-Auswahl** (ZURÜCK führt ins Hauptmenü), dann **Map-Ladebildschirm** (bis die Map gezeichnet ist), dann das Spiel. Im Spiel führt MENÜ zurück zur Auswahl. Alle Wechsel mit weicher Überblendung.
-7. **Spielansicht wie BTD 6, echtes Vollbild:** Die Karte füllt den ganzen Bildschirm ohne Rand (Hochkant, Quer, PC): das Gelände wird bis an den Bildschirmrand weitergezeichnet, die Wege kommen vom echten Rand. Nach PLAY schaltet das Spiel in Browser-Vollbild (wo der Browser es erlaubt; iPhone-Safari kann das nicht). Die Truppen-Leiste **schiebt sich über die Karte**, die Karte bleibt stehen (das Verschieben aus v0.9 wollte Sandra nicht). Oben links schweben MENÜ, Gold und Map-Name. Unten rechts ein **runder Knopf**, der die **Truppen-Leiste von der Seite** einblendet (2 Spalten). Truppen werden per Drag & Drop aus der Leiste auf die Karte gezogen; beim Ziehen klappt die Leiste zu.
+7. **Spielansicht wie BTD 6, echtes Vollbild:** Die Karte füllt den ganzen Bildschirm ohne Rand (Hochkant, Quer, PC): das Gelände wird bis an den Bildschirmrand weitergezeichnet, die Wege kommen vom echten Rand. Nach PLAY schaltet das Spiel in Browser-Vollbild (wo der Browser es erlaubt; iPhone-Safari kann das nicht). Die Truppen-Leiste **schiebt sich über die Karte**, die Karte bleibt stehen (das Verschieben aus v0.9 wollte Sandra nicht); sie ist zu Beginn zu (siehe 28). Anzeige-Leiste siehe 22 und 28. Unten rechts ein **runder Knopf**, der die **Truppen-Leiste von der Seite** einblendet (2 Spalten). Truppen werden per Drag & Drop aus der Leiste auf die Karte gezogen; beim Ziehen klappt die Leiste zu.
 8. **Dorf mit Lebensbalken:** Die Höhle hat 20 Leben (Balken über der Höhle). Jeder Dino, der ankommt, kostet Leben (große mehr). Bei 0: „Das Dorf ist gefallen“ mit NOCHMAL / MAP-AUSWAHL.
 9. **Dino-Liste je Welt** (Welt = Map, Reihenfolge wie oben):
 
@@ -178,6 +178,9 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     - Hauptmenü oben links: Profilbild, Name, Punkt für den Speicherstatus (grün online, gelb speichert, rot Fehler, grau nur Gerät), Stammes-Level. Antippen → Fenster PROFIL (Bild ändern, ONLINE SICHERN für reine Geräte-Profile, PROFIL WECHSELN, NEUES PROFIL, VON DIESEM GERÄT ENTFERNEN).
     - Profilbilder `AVS` (4 Helden, 8 Truppen, 10 Dinos), Farben `AVBG`, `avatarURL(i)`.
     - **Eingerichtet (17.12.2026):** Sandras bestehendes Supabase-Projekt „Dino data“ (kostenloses Konto erlaubt nur 2 Projekte), URL `https://cyeyuhpymdfgkcwgzrhd.supabase.co`, publishable key steht in `CLOUD`. `supabase-setup.sql` ist dort ausgeführt; geprüft: `uw_login` antwortet, Tabelle `uw_players` und `uw_check` sind von außen gesperrt (401), das Spiel erreicht den Speicher aus dem Browser. Den geheimen Schlüssel (`sb_secret_…`/service_role) niemals in die Seite. Die PIN liegt auf dem Gerät im Klartext (für automatisches Speichern) – für ein Kinderspiel vertretbar. Kostenlose Supabase-Projekte pausieren nach etwa 1 Woche ohne Nutzung (im Dashboard „Restore“).
+28. **Handy-Version (v0.25, Sandras Feedback „Map viel zu klein, Menü bleibt beim Scrollen nicht offen“):**
+    - **Karte größer, aber immer ganz sichtbar:** Die Spielfläche wird so groß wie möglich gezeichnet, ohne dass etwas abgeschnitten wird. Hochkant (Breite ≤ 700 px) ist die Anzeige-Leiste nur noch **einzeilig 48 px** (ohne Map-Namen, Boss-Leiste ohne Zahl). **Quer auf dem Handy** (Höhe ≤ 500 px) liegt die Anzeige als **schmale Spalte links** (`--hudw` 92 px, `hudSide()`, `hudW()`), die Karte bekommt die volle Höhe. Ergebnis iPhone 13: Feld hochkant 23,7 → 25,7 px, quer 20,9 → 24,5 px. Die Regeln stehen im letzten `<style>`-Block vor `<script>` (sonst überschreiben ältere Regeln sie).
+    - **Truppen-Leiste:** zu Beginn **zu**; öffnet/schließt nur über den runden Knopf (`barWanted`, `setPanel`, `syncBar()`). Beim Antippen oder Ziehen einer Truppe/des Helden und bei offenem Info-Fenster ist sie kurz weg und kommt danach **von selbst wieder**. Tippen auf die Karte schließt sie nicht mehr. **Senkrecht wischen scrollt** die Leiste (startet keinen Zug und wählt nichts aus), nur seitliches Ziehen nimmt eine Truppe mit.
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -193,7 +196,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.24)
+## Aktueller Stand (v0.25)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
