@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1d140d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Urzeit-Wacht">
 <title>Urzeit-Wacht</title>
 <meta name="claude:search" content="Tower-Defense-Spiel in Pixel-Art: ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Startbildschirm mit Play-Knopf, danach Auswahl aus fünf Karten nach Schwierigkeit mit Sternen. Über einen runden Knopf öffnet sich seitlich die Truppen-Leiste; man zieht 21 Steinzeit-Truppen wie Bogenschützen, Schamanin, Bienenhüterin, Falknerin oder Säbelzahn-Bändiger per Drag & Drop auf die bildschirmfüllende Karte, tippt sie an, um sie mit Gold über zwei Ausbau-Pfade von der Steinzeit bis zur futuristischen Stufe 5 zu verbessern, steuert den Häuptling Grok und schützt in 30 Runden den Lebensbalken des Dorfs vor Dodos, Raptoren, Triceratops, Flugsauriern, T-Rex und weiteren Bossen. Hauptmenü mit Stammes-Level, Erfolgen und Rekorden, Retro-Look und selbst erzeugte Chiptune-Musik im Stil alter Konsolenspiele.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/index.css">
@@ -51,6 +59,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
     <p class="ver">Test-Version 0.29</p>
+    <p class="ver" id="a2hs" hidden>Tipp: Im Browser auf „Teilen“ → „Zum Home-Bildschirm“ – dann startet Urzeit-Wacht als Vollbild-App.</p>
   </div>
 </section>
 
@@ -2342,6 +2351,7 @@ function normSave(d){
   const r={v:1,t:d.t||0,xp:d.xp||0,bones:d.bones||0,unl:d.unl||{},gift:d.gift||0,best:d.best||{},ach:d.ach||{},vil:Object.assign({lager:0,wall:0,werk:0,forge:0,korn:0},d.vil||{}),heroes:Object.assign({grok:1},d.heroes||{}),hero:d.hero||'grok',st:Object.assign({kills:0,gold:0,wins:0,games:0,bosses:0,lvl5:0,farm5:0},d.st||{})};
   if(!r.gift){r.gift=1;r.bones+=100}return r}
 let SV=loadSave();updBones();
+try{const st=matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(!st&&/iPhone|iPad|Android/i.test(navigator.userAgent))document.getElementById('a2hs').hidden=false}catch(_){}
 function save(){SV.t=Date.now();try{localStorage.setItem(saveKey(),JSON.stringify(SV))}catch(_){}schedulePush()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)try{localStorage.setItem(saveKey(),JSON.stringify(SV))}catch(_){}});
 function lvlOf(xp){let l=1,need=200;while(xp>=need){xp-=need;l++;need=200+100*l}return {l,cur:xp,need}}

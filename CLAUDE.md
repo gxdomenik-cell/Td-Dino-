@@ -18,6 +18,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 | `index.html` | das komplette Spiel, Version 0.29 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
+| `manifest.webmanifest`, `icon-32/64/180/192/512.png` | App-Icon und App-Beschreibung (v0.29): „Zum Home-Bildschirm“ startet das Spiel als Vollbild-App |
 
 Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settings → Pages den Branch `main` und den Ordner `/ (root)` wählen.
 
