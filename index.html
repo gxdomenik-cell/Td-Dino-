@@ -50,7 +50,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <h1>URZEIT-WACHT</h1>
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
-    <p class="ver">Test-Version 0.28</p>
+    <p class="ver">Test-Version 0.29</p>
   </div>
 </section>
 
@@ -349,6 +349,7 @@ img.av{image-rendering:pixelated}
   <div id="bossx" hidden role="status" aria-live="polite"><div class="bx-port"><img id="bxi" alt=""></div><div class="bx-main">
     <div class="bx-top"><svg class="bx-sk" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f4ecd8" d="M1 0h5v1h1v3H6v1H5v2H2V5H1V4H0V1h1z"/><path fill="#1a0402" d="M1 2h2v2H1zM4 2h2v2H4zM3 4h1v1H3zM2 6h1v1H2zM4 6h1v1H4z"/></svg><span id="bxn"></span><svg class="bx-sk" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f4ecd8" d="M1 0h5v1h1v3H6v1H5v2H2V5H1V4H0V1h1z"/><path fill="#1a0402" d="M1 2h2v2H1zM4 2h2v2H4zM3 4h1v1H3zM2 6h1v1H2zM4 6h1v1H4z"/></svg><span class="bx-tag" id="bxt">WELTBOSS</span></div>
     <div class="bx-bar"><i class="bx-trail" id="bxtr"></i><i class="bx-fill" id="bxf"></i><span class="bx-ticks"></span><span id="bxh"></span></div></div></div>
+  <div id="abar"></div>
   <div id="nextr" hidden><span class="nl">NÄCHSTE RUNDE</span><span id="nexti"></span><button id="nextb">LOS!</button></div>
   <div id="hud"><button id="menu">MENÜ</button><button class="snd"></button><div id="gold" class="chip"><img id="coinimg" alt=""><span id="goldn">0</span></div><div id="ttl" class="chip"><span id="mname"></span><span id="mstars"></span></div><button id="auto" aria-pressed="false">AUTO<br>AUS</button><button id="spd" aria-label="Spieltempo">TEMPO x1</button></div>
   <div id="tip" hidden></div>
@@ -436,6 +437,24 @@ img.av{image-rendering:pixelated}
 #iupg .max.t5{color:#ff8a7a;line-height:1.7}#iupg .max.t5 small{font-size:6px;color:#e8dcb0}
 #overend{font-size:8px;line-height:1.8;color:#7fe05a;margin:-4px 0 12px}#overend[hidden]{display:none}#goon[hidden]{display:none}
 #goon{background:#6a2ab0;color:#fff;box-shadow:inset -4px -4px 0 #3a1470,inset 4px 4px 0 #a87aff,0 0 0 3px var(--edge);animation:bob 1s ease-in-out infinite}
+
+/* v0.29 drei Pfade + Fähigkeiten */
+#iupg .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.pcol{display:flex;flex-direction:column;gap:3px;padding:4px;background:#1a1008;box-shadow:inset 0 0 0 1px var(--edge);min-width:0}
+.pcol .pn{font-size:6px;line-height:1.4;min-height:17px}.pcol.ca .pn{color:#ff9a5a}.pcol.cb .pn{color:#7ac0ff}.pcol.cc .pn{color:#8ff06a}
+.pcol .pp{display:flex;gap:2px}.pcol .pp i{flex:1;height:4px;background:#4a3420}.pcol.ca .pp i.on{background:#ff7a3c}.pcol.cb .pp i.on{background:#5ab0ff}.pcol.cc .pp i.on{background:#7fe05a}
+.pcol.off{opacity:.4}.pcol .st{font-size:6px;color:#e8dcb0;text-align:center;padding:6px 0;line-height:1.5}.pcol .st.mx{color:var(--gold)}
+.pcol .ub{grid-template-columns:1fr;padding:4px;min-height:0}.pcol .ub .pc{justify-self:start}
+.ub.pc{background:#2a6a1a;box-shadow:inset -2px -2px 0 #14400a,inset 2px 2px 0 #5ac03a}
+.ub.abu{background:#5a2a8a;box-shadow:inset -2px -2px 0 #2a1050,inset 2px 2px 0 #a87aff;margin-top:2px}
+#ilvl i.pc{background:#7fe05a}
+#abar{position:absolute;z-index:6;left:calc(var(--hudw,0px) + 18px + env(safe-area-inset-left));bottom:calc(98px + env(safe-area-inset-bottom));display:flex;flex-direction:column-reverse;gap:8px}
+.abtn{position:relative;width:48px;height:48px;padding:0;border-radius:50%;background:conic-gradient(#a87aff var(--cd,100%),#2a1c10 0);box-shadow:0 0 0 3px var(--edge)}
+.abtn .in{position:absolute;inset:4px;border-radius:50%;background:#3a2817;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.abtn img{width:34px;height:34px;image-rendering:pixelated}.abtn:not(.ready) img{filter:brightness(.5)}
+.abtn .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;text-shadow:1px 1px 0 #000}
+.abtn.ready{animation:hready 1s ease-in-out infinite}
+@media (max-height:440px){#abar{bottom:calc(80px + env(safe-area-inset-bottom))}.abtn{width:42px;height:42px}}
 </style>
 <script>
 'use strict';
@@ -1523,6 +1542,46 @@ function buffUpg(l,f){const o=l[3],nf=v=>Math.round(v*10)/10;let d=l[1];
   if(typeof o.buff==='number')o.buff=Math.round((1+(o.buff-1)*f)*100)/100;
   if(typeof o.splash==='number')o.splash=Math.round(o.splash*(1+(f-1)/2));l[1]=d}
 for(const k in UPG){const U=UPG[k];if(k!=='farmer'){buffUpg(U.l2,1.1);for(const p of ['a','b'])U[p].lv.forEach((l,i)=>buffUpg(l,[1.15,1.3,1.5][i]))}}
+/* ===== v0.29: Dritter Pfad (C, grün) für jede Truppe – wie bei BTD 6 drei Pfade; ab Stufe 4 eine Fähigkeit, die man selbst auslöst ===== */
+const PC3={archer:['Feuerschütze','Feuerbogen','Pfeilhagel','Sonnenbogen','volley'],farmer:['Vorratsbauer','Vorratskorb','Erntefest','Goldene Ernte','harvest'],
+  thrower:['Bergsprenger','Granitarm','Felsregen','Meteorschauer','nova'],sword:['Klingentänzer','Doppelklinge','Wirbelsturm','Klingenorkan','nova'],
+  rider:['Herdenführer','Leittier','Stampede','Donnerherde','quake'],sling:['Steinhagel','Schnellriemen','Kieselsturm','Sternenhagel','volley'],
+  paint:['Ahnenmaler','Ahnenbilder','Kriegstanz','Geisterbild','rally'],scout:['Adlerauge','Weitblick','Meisterschuss','Falkenauge','snipe'],
+  trap:['Minenlegerin','Knochenminen','Minenfeld','Bebenfalle','nova'],spear:['Jägerin','Jagdspeer','Todesspeer','Himmelsspeer','snipe'],
+  torch:['Feuerhexe','Glutfackel','Feuersturm','Inferno','nova'],shroom:['Sporenmeisterin','Riesenpilz','Sporenexplosion','Pilzwolke','nova'],
+  boom:['Wirbelwerfer','Wirbelholz','Bumerangsturm','Sturmklinge','volley'],harpoon:['Tiefseejäger','Widerhaken','Walspeer','Leviathan','snipe'],
+  bee:['Königinnenhüterin','Bienenkönigin','Schwarmangriff','Hornissenheer','nova'],drum:['Ahnentrommler','Geistertrommel','Kriegsruf','Donnergrollen','rally'],
+  shaman:['Eisschamanin','Frostkristall','Eiszeit','Ewiges Eis','freeze'],falcon:['Adlermeisterin','Kampfadler','Sturzflug','Donnervogel','snipe'],
+  herb:['Heilerin','Heilsalbe','Heiltrank','Lebensquell','heal'],bear:['Höhlenbär','Bärenkralle','Erdstoß','Urbär','quake'],tamer:['Rudelführer','Rudelruf','Rudelangriff','Säbelzahn-Rudel','nova']};
+const ABK={volley:'6 s lang dreifach schnell',nova:'großer Schaden an allen Dinos in Reichweite',snipe:'Riesentreffer auf den stärksten Dino',quake:'betäubt alle Dinos in der Nähe',
+  rally:'alle Truppen 8 s schneller',freeze:'alle Dinos auf der Karte stark gebremst',harvest:'sofort Gold',heal:'Dorf bekommt Leben zurück'};
+for(const k in PC3){const U=UPG[k],B=Object.assign({},UNITS[k],U.l2[3]),P=PC3[k],ab=P[4],o=(f,g)=>{const r={};
+    if(B.dmg)r.dmg=Math.round(B.dmg*f*10)/10;if(B.dps)r.dps=Math.round(B.dps*f*10)/10;if(B.range)r.range=Math.round(B.range*g);if(B.burn)r.burn=Math.round(B.burn*f*10)/10;
+    if(B.buff)r.buff=Math.round((1+(B.buff-1)*f)*100)/100;if(B.heal)r.heal=B.heal+(f>1.5?2:1);if(B.slow)r.slow=Math.max(.25,Math.round((1-(1-B.slow)*f)*100)/100);if(k==='farmer')r.gold=Math.round(B.gold*(f>1.5?1.25:1.12));return r};
+  U.c={name:P[0],lv:[[P[1],'stärker, mehr Reichweite',U.a.lv[0][2],o(1.3,1.12)],
+    [P[2],'FÄHIGKEIT: '+P[2]+' – '+ABK[ab],U.a.lv[1][2],Object.assign(o(1.6,1.15),{abk:ab,abl:1,abn:P[2]})],
+    [P[3],'noch stärker, Fähigkeit stärker',U.a.lv[2][2],Object.assign(o(2.1,1.22),{abk:ab,abl:2,abn:P[2]})]]};}
+PCLOTH.c=['#3f9a2a','#1e5a12'];NEON.c=['#7fff3a','#d8ffb0','#2a8a0a'];PCOL.c='#7fe05a';
+const ABCD={volley:30,nova:32,snipe:28,quake:34,rally:40,freeze:45,harvest:55,heal:60};
+/* Fähigkeit auslösen */
+function useAbility(u){if(!u||!u.abk||over||(u.abcd||0)>0)return;const L=u.abl||1,k=u.abk,R=(u.range||40)*1.3,D=Math.max(u.dmg||0,(u.dps||0)*2,2);u.abcd=ABCD[k]-(L>1?6:0);
+  const inR=r=>dinos.filter(d=>d.hp>0&&d.d>0&&Math.hypot(d.x-u.x,d.y-d.hy-u.y+6)<=r);
+  if(k==='volley'){u.volT=6}
+  else if(k==='nova'){for(const d of inR(R))hitDino(d,D*(L>1?22:12),false,u);fx.push({boom:1,x:u.x,y:u.y-6,life:.25});for(let q=0;q<24;q++){const a=q/24*6.28;fx.push({x:u.x,y:u.y-6,vx:Math.cos(a)*R*2,vy:Math.sin(a)*R*1.2,life:.5,c:NEON.c[q%2],float:1})}shake(.2,1)}
+  else if(k==='snipe'){const t=dinos.filter(d=>d.hp>0&&d.d>0).sort((a,b)=>b.hp-a.hp)[0];if(t){hitDino(t,D*(L>1?70:35),false,u);for(let q=0;q<14;q++){const f=q/14;fx.push({x:u.x+(t.x-u.x)*f,y:u.y-14+(t.y-t.hy-u.y+14)*f,life:.35,c:q%2?'#ffffff':NEON.c[0]})}}}
+  else if(k==='quake'){for(const d of inR(R*1.2)){if(d.ab!=='charge')d.stunT=Math.max(d.stunT||0,d.boss?(L>1?1.2:.7):(L>1?3:2));hitDino(d,D*5,false,u)}shake(.35,2);for(let q=0;q<16;q++)dust(u.x+(Math.random()-.5)*R*2,u.y+(Math.random()-.5)*R*.8,2,'#c8a878')}
+  else if(k==='rally'){for(const o of units)o.ralT=L>1?10:8;banner('KRIEGSRUF!','')}
+  else if(k==='freeze'){for(const d of dinos){if(d.ab==='charge')continue;d.slowV=d.boss?.6:(L>1?.25:.35);d.slowT=L>1?8:6}banner('EISZEIT!','')}
+  else if(k==='harvest'){const g=L>1?140:70;addGold(g);floats.push({txt:'+'+g,x:u.x-4,y:u.y-24,life:1.4})}
+  else if(k==='heal'){const h=Math.min(L>1?6:3,VHP-vhp);vhp+=h;floats.push({txt:'+'+h,x:VIL.x-3,y:VIL.y-34,life:1.4,col:'#7fe05a',nocoin:1})}
+  sfx(k==='heal'||k==='harvest'?'upgrade':k==='snipe'?'laser':'boss');flashTip(u.abn+'!');updAbar(true)}
+/* Fähigkeiten-Knöpfe links über dem Helden-Knopf */
+let abarKey='';
+function updAbar(force){const el=document.getElementById('abar');if(!el)return;const L=units.filter(u=>u.abk);const key=L.map(u=>units.indexOf(u)+u.type+u.abl+'|'+Math.ceil(u.abcd||0)).join(',');if(!force&&key===abarKey)return;abarKey=key;
+  if(!L.length){el.innerHTML='';return}
+  el.innerHTML=L.slice(0,6).map((u,i)=>{const cd=Math.ceil(u.abcd||0),mx=ABCD[u.abk]-(u.abl>1?6:0),pc=cd>0?Math.round((1-cd/mx)*100):100;
+    return '<button data-i="'+units.indexOf(u)+'" class="abtn'+(cd>0?'':' ready')+'" style="--cd:'+pc+'%" aria-label="'+u.abn+(cd>0?' lädt':' bereit')+'"><span class="in"><img src="'+iconFor(u.type,u.lvl,u.path)+'" alt=""></span>'+(cd>0?'<span class="t">'+cd+'</span>':'')+'</button>'}).join('')}
+
 function nextUpg0(u,path){if(u.lvl>=5)return null;if(u.lvl===1)return UPG[u.type].l2;return UPG[u.type][path||u.path].lv[u.lvl-2]}
 const TIER_MUL={2:1,3:1.1,4:1.3,5:1.8}; /* v0.28: höhere Stufen deutlich teurer */
 function nextUpg(u,path){const n=nextUpg0(u,path);if(!n)return n;const m=(1-VILB().upg)*(TIER_MUL[u.lvl+1]||1);return m!==1?[n[0],n[1],Math.round(n[2]*m/5)*5,n[3]]:n}
@@ -1946,7 +2005,7 @@ function update(dt){
     if(!a){d.gone=true;hurtVillage(d);if(over)return;continue}
     d.x=a[0]-a[3]*d.jit;d.y=a[1]+2+a[2]*d.jit;if(Math.abs(a[2])>.3)d.dir=a[2]>0?1:-1}
 
-  for(const u of units){u.buf=1;u.dbuf=t5Malus(u)?.95:1}
+  for(const u of units){u.buf=1;u.dbuf=t5Malus(u)?.95:1;if(u.abcd>0)u.abcd-=dt;if(u.volT>0){u.volT-=dt;u.buf*=3}if(u.ralT>0){u.ralT-=dt;u.buf*=1.5}}
   for(const q of units)if(q.type==='drum'||(q.type==='paint'&&q.dbuff))for(const u of units)if(u!==q&&Math.hypot(u.x-q.x,u.y-q.y)<=q.range){if(q.type==='drum')u.buf=Math.max(u.buf,q.buff);else u.dbuf=Math.max(u.dbuf,1+q.dbuff)}
   TM=0;heroTick(dt);
   for(const u of units){TM=u.tm||0;if(u.stunT>0){u.stunT-=dt;continue}if(NT[u.type]){newUnitTick(u,dt*u.buf);continue}
@@ -2459,6 +2518,7 @@ function openPanel(k){const B=document.getElementById('hbody');let t='',h='';
   B.querySelectorAll('.vup').forEach(b=>b.onclick=()=>{const V=VUP.find(q=>q.id===b.dataset.v),l=SV.vil[V.id];if(l>=5||SV.bones<V.cost[l])return;SV.bones-=V.cost[l];SV.vil[V.id]++;save();sfx('upgrade');applyVil();renderHub();openPanel('vil');HS.key=''});
   B.querySelectorAll('.unl').forEach(b=>b.onclick=()=>{const o=b.dataset.u;if(SV.bones<BONES[o])return;SV.bones-=BONES[o];SV.unl[o]=1;save();sfx('upgrade');buildBar();renderHub();openPanel('troops')});
   const rb=document.getElementById('hreset');if(rb)rb.onclick=()=>{if(rb.dataset.sure){try{localStorage.removeItem(saveKey())}catch(_){}SV=loadSave();save();buildBar();renderHub();openPanel('rec')}else{rb.dataset.sure=1;rb.textContent='WIRKLICH LÖSCHEN?'}}}
+document.getElementById('abar').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button[data-i]');if(b)useAbility(units[+b.dataset.i])});
 document.getElementById('hbtn').addEventListener('click',e=>{e.stopPropagation();heroAbility()});
 document.getElementById('hside').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openPanel(b.dataset.p)});
 document.getElementById('hlvl').onclick=()=>openPanel('profile');document.getElementById('hlvl').onkeydown=e=>{if(e.key==='Enter')openPanel('profile')};
@@ -2700,16 +2760,19 @@ function renderInfo(){if(!sel||screen!=='game'){info.hidden=true;return}const u=
   document.getElementById('ilvl').innerHTML='STUFE '+u.lvl+' · '+ERA[u.lvl-1].toUpperCase()+' '+[1,2,3,4,5].map(k=>'<i class="'+(k>u.lvl?'':k<3?'on':'p'+u.path)+'"></i>').join('')+(u.path?'<span id="ipath" style="color:'+PCOL[u.path]+'">'+UPG[u.type][u.path].name+'</span>':'');
   document.getElementById('istats').innerHTML=unitStats(u).map(q=>'<div class="row"><span class="lb">'+q[0]+'</span><span class="v">'+q[1]+'</span>'+(q[2]?'<span class="bar">'+[1,2,3,4,5].map(k=>'<i'+(k<=q[2]?' class="on"':'')+'></i>').join('')+'</span>':'')+'</div>').join('')
     +'<div class="ds">'+(t5Malus(u)?'<span style="color:#ff8a7a">−5 %, weil es schon eine Stufe 5 gibt. </span>':'')+(u.pierce?'Durchschlägt Panzer.':u.bossX?'Doppelter Schaden gegen Bosse.':DESC[u.type])+'</div>';
-  const key=u.type+u.lvl+(u.path||'')+(u.lvl===4&&t5Taken(u.type,u.path,u)?'T':'')+'|'+[u.lvl===2?'a':'',u.lvl===2?'b':u.path].map(q=>{const n=nextUpg(u,q||undefined);return n?gold>=n[2]:''}).join();
+  const key=u.type+u.lvl+(u.path||'')+(u.lvl===4&&t5Taken(u.type,u.path,u)?'T':'')+'|'+(u.lvl===1?[null]:u.lvl===2?['a','b','c']:[u.path]).map(q=>{const n=nextUpg(u,q||undefined);return n?gold>=n[2]:''}).join()+'|'+(u.abk?Math.ceil(u.abcd||0):'');
   if(iupg.dataset.k!==key){iupg.dataset.k=key;iupg.innerHTML=upgHTML(u)}
   document.getElementById('isell').innerHTML='VERKAUFEN<br>+'+Math.floor(u.spent*.6)}
 const iupg=document.getElementById('iupg');
 function upgBtn(u,path,lab,cls){const n=nextUpg(u,path);return '<button class="ub '+cls+(gold<n[2]?' poor':'')+'" data-p="'+(path||'')+'">'+(lab?'<span class="pn">'+lab+'</span>':'')+'<b>'+n[0]+'</b><span class="pc"><img src="'+COINURL+'" alt="">'+n[2]+'</span><span class="dd">'+n[1]+'</span></button>'}
-function upgHTML(u){if(u.lvl>=5)return '<div class="max">HÖCHSTE STUFE!</div>';
-  if(u.lvl===4&&t5Taken(u.type,u.path,u))return '<div class="max t5">STUFE 5 SCHON VERGEBEN<br><small>Pro Truppe gibt es nur eine Stufe 5 je Pfad.</small></div>';
+function upgHTML(u){const U=UPG[u.type];
   if(u.lvl===1)return '<div class="ut">AUSBAU → STUFE 2</div>'+upgBtn(u,null,'','');
-  if(u.lvl===2)return '<div class="ut">PFAD WÄHLEN → STUFE 3</div><div class="two">'+upgBtn(u,'a',UPG[u.type].a.name,'pa')+upgBtn(u,'b',UPG[u.type].b.name,'pb')+'</div>';
-  return '<div class="ut">AUSBAU → STUFE '+(u.lvl+1)+'</div>'+upgBtn(u,u.path,UPG[u.type][u.path].name,'p'+u.path)}
+  const col=p=>{const P=U[p],pips=[3,4,5].map(t=>'<i'+(u.path===p&&u.lvl>=t?' class="on"':'')+'></i>').join('');let body;
+    if(u.path&&u.path!==p)body='<div class="st">GESPERRT</div>';else if(u.lvl>=5)body='<div class="st mx">MAX</div>';
+    else if(u.lvl===4&&t5Taken(u.type,p,u))body='<div class="st">STUFE 5 SCHON VERGEBEN</div>';else body=upgBtn(u,p,'','p'+p);
+    return '<div class="pcol c'+p+(u.path&&u.path!==p?' off':'')+'"><div class="pn">'+P.name+'</div><div class="pp">'+pips+'</div>'+body+'</div>'};
+  return '<div class="ut">'+(u.lvl===2?'PFAD WÄHLEN → STUFE 3':u.lvl>=5?'HÖCHSTE STUFE!':'AUSBAU → STUFE '+(u.lvl+1))+'</div><div class="three">'+['a','b','c'].map(col).join('')+'</div>'
+    +(u.abk?'<button class="ub abu'+((u.abcd||0)>0?' poor':'')+'" data-ab="1"><b>FÄHIGKEIT: '+u.abn+'</b><span class="pc">'+((u.abcd||0)>0?Math.ceil(u.abcd)+' s':'BEREIT!')+'</span><span class="dd">'+ABK[u.abk]+'</span></button>':'')}
 function buyUpg(path){const u=sel;if(!u||over)return;const P=u.lvl===1?null:(u.path||path);if(u.lvl>=2&&!P)return;if(u.lvl===4&&t5Taken(u.type,P,u)){flashTip('Stufe 5 gibt es pro Pfad nur einmal');return}const n=nextUpg(u,P||undefined);if(!n)return;
   if(gold<n[2]){flashTip('Nicht genug Gold');return}
   gold-=n[2];u.spent+=n[2];Object.assign(u,n[3]);u.lvl++;if(P)u.path=P;updateGold();if(u.lvl>=5)SV.st.lvl5++;
@@ -2717,10 +2780,10 @@ function buyUpg(path){const u=sel;if(!u||over)return;const P=u.lvl===1?null:(u.p
   for(let i=0;i<16;i++)fx.push({x:u.x,y:u.y-10,vx:(Math.random()-.5)*50,vy:-20-Math.random()*30,life:.7,c:i%2?'#ffd23f':(P?PCOL[P]:'#fff2a0')});
   setTip('<span><b>STUFE '+u.lvl+'!</b> '+n[0]+'</span>',false);iupg.dataset.k='';renderInfo()}
 document.getElementById('itm').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||!sel||sel===hero)return;sel.tm=+b.dataset.t;sfx('place');renderInfo()});
-iupg.addEventListener('click',e=>{const b=e.target.closest('button.ub');if(!b)return;if(b.classList.contains('hab')){heroAbility();iupg.dataset.k='';renderInfo();return}buyUpg(b.dataset.p||null)});
+iupg.addEventListener('click',e=>{const b=e.target.closest('button.ub');if(!b)return;if(b.dataset.ab){useAbility(sel);iupg.dataset.k='';renderInfo();return}if(b.classList.contains('hab')){heroAbility();iupg.dataset.k='';renderInfo();return}buyUpg(b.dataset.p||null)});
 document.getElementById('iclose').onclick=()=>{sel=null;showSel()};
 document.getElementById('isell').onclick=()=>sellSel();
-function showSel(){renderInfo();syncBar()}
+function showSel(){renderInfo();syncBar();const ab=document.getElementById("abar");if(ab)ab.style.visibility=sel&&innerWidth<520?"hidden":""}
 function buildTip(){if(buildType)setTip('<span><b>'+bName(buildType).toUpperCase()+'</b> · tippe auf einen freien Platz</span>',false)}
 function startMap(i,built){if(!built){cur=i;build(false)}document.getElementById('mname').textContent='MAP '+mapNo(i)+' · '+MAPS[i].name;
   document.getElementById('mstars').innerHTML='<span class="stars">'+starsHTML(MAPS[i].w??i)+'</span><span id="rnd"></span>';updateRound();show('game');updateGold();setPanel(false);
@@ -2776,7 +2839,7 @@ document.getElementById('spd').onclick=()=>{SPEED=SPEED===1?2:1;const b=document
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
   try{if(ctx.canvas!==cv){ctx=cv.getContext('2d');NOSC=false}step(dt)}catch(e){try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1}catch(_){}if(loopErr++<3)console.warn('Bildfehler:',e)}}
 function step(dt){
-  if(screen==='game'&&M){if(!over){update(dt);if(SPEED>1&&!over)update(dt);if((achT-=dt)<=0){achT=1;checkAch()}}render();updBoss();updHeroBtn(false);updNext();if(sel&&(infoT-=dt)<=0){infoT=.3;renderInfo()}}else if(screen==='start')renderTitle(dt);else if(screen==='load')renderLoad(dt);else if(screen==='hub')renderHubScene(dt);else if(screen==='login')renderTitle(dt,lgctx)}
+  if(screen==='game'&&M){if(!over){update(dt);if(SPEED>1&&!over)update(dt);if((achT-=dt)<=0){achT=1;checkAch()}}render();updBoss();updHeroBtn(false);updNext();updAbar(false);if(sel&&(infoT-=dt)<=0){infoT=.3;renderInfo()}}else if(screen==='start')renderTitle(dt);else if(screen==='load')renderLoad(dt);else if(screen==='hub')renderHubScene(dt);else if(screen==='login')renderTitle(dt,lgctx)}
 requestAnimationFrame(loop);
 try{const hot=window.claude&&window.claude.hot;if(hot&&hot.ready)hot.ready(()=>{})}catch(_){}
 </script>

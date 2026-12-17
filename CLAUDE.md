@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 17.12.2026 · Version 0.28 · Arbeitstitel „Urzeit-Wacht“
+Stand: 17.12.2026 · Version 0.29 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -15,7 +15,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.28 |
+| `index.html` | das komplette Spiel, Version 0.29 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 
@@ -192,6 +192,10 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     - **Pro Truppenart nur eine Stufe 5 je Pfad** (`t5Taken`; Info-Fenster zeigt „STUFE 5 SCHON VERGEBEN“). Gibt es eine Stufe 5, machen die übrigen Truppen dieser Art **5 % weniger** Schaden bzw. Ernte (`t5Malus`, Hinweis im Info-Fenster).
     - Dinos gesamt etwas schwächer (`XDIFF` 0,95), `wv` Wasserstelle 22, Wald 33, Savanne 17, Felsenstufen 11, Pilzwald 21, Moor 24. Bot (ohne Held): Welt 1 gewonnen 14, Welt 2/3 verlieren erst ganz am Ende, Welt 4 gewonnen 5, Welt 5 gewonnen.
     - **Sichtbare Zustände** an den Dinos (`drawStatus`): der Dino wird in seiner Form eingefärbt + Teilchen + kleines Symbol über dem Kopf – Brand (orange, Flammen), Langsam (blau, Frost), Betäubt (Sterne), Gift (grün, Bläschen; Pilzsammlerin), Fluch (lila; Schamanin), Kiras Zielmarkierung (rotes Fadenkreuz).
+32. **Dritter Pfad C (v0.29, Sandras Wunsch „wie bei BTD 6 mit 3 Pfaden, drittes Design, Fähigkeiten skill-based“):** Jede der 21 Truppen hat jetzt Pfad **A (orange)**, **B (blau)** und **C (grün)**. Stufe 2 ist gemeinsam, ab Stufe 3 wählt man einen der drei Pfade (kein Crosspathing wie bei BTD 6, siehe Bericht). Pfad C (`PC3`, erzeugt aus den Grundwerten): Stufe 3 stärker + mehr Reichweite, **Stufe 4 bringt eine Fähigkeit, die man selbst auslöst**, Stufe 5 macht beides stärker. Preise wie Pfad A. Aussehen: eigene grüne Kleidung/Neon (`PCLOTH.c`, `NEON.c`, `PCOL.c`).
+    - Fähigkeiten (`useAbility`, Nachladen `ABCD`): Salve (`volley`, 6 s dreifach schnell: Bogen, Schleuder, Bumerang), Explosion (`nova`: Steinwerfer, Schwert, Fallen, Fackel, Pilze, Bienen, Säbelzahn), Volltreffer (`snipe`, stärkster Dino: Späherin, Speer, Harpune, Falknerin), Beben (`quake`, betäubt: Reiter, Bärenkrieger), Kriegsruf (`rally`, alle Truppen +50 % Tempo: Maler, Trommler), Eiszeit (`freeze`, alle Dinos gebremst: Schamanin), Erntefest (`harvest`, 70/140 Gold: Bauer), Heiltrank (`heal`, 3/6 Leben: Kräuterfrau).
+    - Auslösen: runde Knöpfe links über dem Helden-Knopf (`#abar`, Ladekreis lila, leuchtet wenn bereit) oder im Info-Fenster.
+    - **Ausbau-Fenster neu:** drei Spalten nebeneinander (Pfadname, Stufen-Balken, nächster Ausbau mit Preis bzw. GESPERRT / MAX / STUFE 5 SCHON VERGEBEN), darunter der Fähigkeits-Knopf.
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -207,7 +211,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.28)
+## Aktueller Stand (v0.29)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
