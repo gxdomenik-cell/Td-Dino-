@@ -50,7 +50,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <h1>URZEIT-WACHT</h1>
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
-    <p class="ver">Test-Version 0.25</p>
+    <p class="ver">Test-Version 0.26</p>
   </div>
 </section>
 
@@ -346,8 +346,11 @@ img.av{image-rendering:pixelated}
 </style>
 <section id="game" class="screen">
   <div id="stage"><canvas id="c"></canvas></div>
+  <div id="bossx" hidden role="status" aria-live="polite"><div class="bx-port"><img id="bxi" alt=""></div><div class="bx-main">
+    <div class="bx-top"><svg class="bx-sk" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f4ecd8" d="M1 0h5v1h1v3H6v1H5v2H2V5H1V4H0V1h1z"/><path fill="#1a0402" d="M1 2h2v2H1zM4 2h2v2H4zM3 4h1v1H3zM2 6h1v1H2zM4 6h1v1H4z"/></svg><span id="bxn"></span><svg class="bx-sk" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f4ecd8" d="M1 0h5v1h1v3H6v1H5v2H2V5H1V4H0V1h1z"/><path fill="#1a0402" d="M1 2h2v2H1zM4 2h2v2H4zM3 4h1v1H3zM2 6h1v1H2zM4 6h1v1H4z"/></svg><span class="bx-tag" id="bxt">WELTBOSS</span></div>
+    <div class="bx-bar"><i class="bx-trail" id="bxtr"></i><i class="bx-fill" id="bxf"></i><span class="bx-ticks"></span><span id="bxh"></span></div></div></div>
   <div id="nextr" hidden><span class="nl">NÄCHSTE RUNDE</span><span id="nexti"></span><button id="nextb">LOS!</button></div>
-  <div id="hud"><button id="menu">MENÜ</button><button class="snd"></button><div id="gold" class="chip"><img id="coinimg" alt=""><span id="goldn">0</span></div><div id="ttl" class="chip"><span id="mname"></span><span id="mstars"></span></div><div id="bossbar" hidden><div class="bn"><span id="bossn"></span><span id="bossh"></span></div><div class="bb"><i id="bossf"></i></div></div><button id="spd" aria-label="Spieltempo">TEMPO x1</button></div>
+  <div id="hud"><button id="menu">MENÜ</button><button class="snd"></button><div id="gold" class="chip"><img id="coinimg" alt=""><span id="goldn">0</span></div><div id="ttl" class="chip"><span id="mname"></span><span id="mstars"></span></div><button id="spd" aria-label="Spieltempo">TEMPO x1</button></div>
   <div id="tip" hidden></div>
   <div id="banner" aria-live="polite"></div>
   <div id="bar" aria-label="Truppen"></div>
@@ -382,6 +385,48 @@ img.av{image-rendering:pixelated}
   #hbtn{left:calc(var(--hudw) + 10px)}#info{left:calc(var(--hudw) + 6px)}#info.wide{left:calc(var(--hudw) + 6px)}#tip{left:calc(var(--hudw) + 84px)}
   #nextr{left:calc(50% + var(--hudw) / 2)}#bar{top:0}
 }
+
+/* v0.26 epische Boss-Leiste oben mittig über der Karte */
+#bossx{position:absolute;z-index:6;top:calc(var(--hudh) + 8px);left:calc(var(--hudw,0px) + (100% - var(--hudw,0px)) / 2);transform:translateX(-50%);
+  width:min(560px,calc(100% - var(--hudw,0px) - 24px));display:flex;align-items:center;gap:9px;padding:6px 10px 7px 6px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(52,8,4,.94),rgba(16,4,2,.94));
+  box-shadow:0 0 0 2px #1a0402,0 0 0 4px #ff5a1a,0 0 0 6px #1a0402,0 6px 0 2px rgba(0,0,0,.35),0 0 22px 6px rgba(255,60,20,.5);
+  animation:bxIn .7s cubic-bezier(.2,1.5,.4,1) both,bxGlow 1.6s ease-in-out .7s infinite}
+#bossx[hidden]{display:none}
+@keyframes bxIn{0%{transform:translate(-50%,-140%) scale(1.6);opacity:0;filter:brightness(4)}60%{opacity:1;filter:brightness(2)}100%{transform:translateX(-50%);filter:none}}
+@keyframes bxGlow{50%{box-shadow:0 0 0 2px #1a0402,0 0 0 4px #ffb03a,0 0 0 6px #1a0402,0 6px 0 2px rgba(0,0,0,.35),0 0 34px 12px rgba(255,90,20,.7)}}
+#bossx::before,#bossx::after{content:"";position:absolute;left:10%;right:10%;top:-6px;height:3px;pointer-events:none;
+  background:radial-gradient(circle,#ffd23f 0 1.5px,transparent 2px) 0 0/23px 3px,radial-gradient(circle,#ff6a1a 0 1.5px,transparent 2px) 11px 0/31px 3px;animation:bxEmb 1.8s linear infinite;opacity:.9}
+#bossx::after{animation-delay:.9s;left:20%;right:20%}
+@keyframes bxEmb{0%{transform:translateY(4px);opacity:0}30%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.bx-port{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 60%,#ff6a1a 0,#7a1406 55%,#1a0402 100%);
+  box-shadow:0 0 0 2px #1a0402,0 0 0 4px #ffd23f,inset 0 0 8px #000;animation:bxPort 1.6s ease-in-out infinite}
+.bx-port img{max-width:44px;max-height:44px;image-rendering:pixelated;filter:drop-shadow(0 0 3px #ff3010)}
+@keyframes bxPort{50%{box-shadow:0 0 0 2px #1a0402,0 0 0 4px #ff5a1a,inset 0 0 14px #ff3010}}
+.bx-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.bx-top{display:flex;align-items:center;gap:6px;min-width:0}
+.bx-sk{width:11px;height:11px;flex:none}
+#bxn{font-size:clamp(10px,2.6vw,15px);color:#ffd23f;white-space:nowrap;letter-spacing:1px;padding:0 2px;
+  text-shadow:2px 2px 0 #7a1406,-1px -1px 0 #3a0804,0 0 8px rgba(255,90,26,.8);animation:bxFlick 2.2s steps(1) infinite}
+@keyframes bxFlick{0%,100%{color:#ffd23f}48%{color:#fff2a0}52%{color:#ffb03a}}
+.bx-tag{margin-left:auto;flex:none;font-size:6px;padding:4px 5px;color:#fff;background:#b0200e;box-shadow:0 0 0 2px #1a0402}
+.bx-bar{position:relative;height:18px;background:#2a0604;box-shadow:0 0 0 2px #1a0402,inset 0 3px 0 rgba(0,0,0,.5);overflow:hidden}
+.bx-bar i{position:absolute;left:0;top:0;bottom:0;width:100%}
+.bx-trail{background:#fff3c0;transition:width .7s ease-in .3s}
+.bx-fill{background:linear-gradient(180deg,#ffe066 0,#ffb03a 25%,#ff6a1a 55%,#c81e0a 100%);transition:width .12s linear;overflow:hidden}
+.bx-fill::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 2s ease-in-out infinite}
+.bx-ticks{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(26,4,2,.7) calc(10% - 2px) 10%)}
+#bxh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;text-shadow:1px 1px 0 #1a0402,-1px -1px 0 #1a0402,1px -1px 0 #1a0402,-1px 1px 0 #1a0402}
+#bossx.rage{animation:bxIn .7s cubic-bezier(.2,1.5,.4,1) both,bxGlow .7s ease-in-out infinite}
+#bossx.rage .bx-tag{background:#ff3010;animation:bob .5s ease-in-out infinite}
+#bossx.crit{animation:bxIn .7s both,bxGlow .35s ease-in-out infinite,bxShake .25s steps(2) infinite}
+@keyframes bxShake{50%{transform:translate(calc(-50% + 2px),1px)}}
+#bossx.hit .bx-bar{box-shadow:0 0 0 2px #fff,inset 0 3px 0 rgba(0,0,0,.5)}#bossx.hit .bx-port img{filter:brightness(3)}
+#bossx.dead{animation:bxDead 1.4s ease-in forwards}#bossx.dead .bx-tag{background:#3f9a2a}
+@keyframes bxDead{0%{filter:brightness(3)}30%{filter:brightness(1.4)}100%{opacity:0;transform:translate(-50%,-30%) scale(.9)}}
+@media (max-width:520px){.bx-port{width:38px;height:38px}.bx-port img{max-width:34px;max-height:34px}.bx-bar{height:15px}#bxh{font-size:7px}.bx-sk{width:9px;height:9px}}
+@media (orientation:landscape) and (max-height:500px){#bossx{top:6px;width:min(520px,calc(100% - var(--hudw,0px) - 40px))}}
+@media (prefers-reduced-motion:reduce){#bossx,#bossx.rage,#bossx.crit{animation:none}#bossx::before,#bossx::after,.bx-fill::after{display:none}}
 </style>
 <script>
 'use strict';
@@ -1671,7 +1716,7 @@ function build(keep){
   for(let i=0;i<Math.min(140,lavaPx.length);i++)anim.lava.push(lavaPx[(Math.random()*lavaPx.length)|0]);
 
   if(!keep){
-    units=[];dinos=[];fx=[];floats=[];traps=[];boomers=[];sel=null;buildType=null;ghost=null;applyVil();gold=START_GOLD[M.w]+VILB().gold;wave={n:0,q:[],t:5,on:false,mul:1};spawnN=0;vhp=VHP;vhit=0;over=false;kills=0;flyWarned=false;gameRecorded=false;abSeen={};heroReset();if(typeof bossEl!=='undefined'){bossEl.hidden=true;document.getElementById('hud').classList.remove('boss');bossShown=null}overEl.hidden=true;
+    units=[];dinos=[];fx=[];floats=[];traps=[];boomers=[];sel=null;buildType=null;ghost=null;applyVil();gold=START_GOLD[M.w]+VILB().gold;wave={n:0,q:[],t:5,on:false,mul:1};spawnN=0;vhp=VHP;vhit=0;over=false;kills=0;flyWarned=false;gameRecorded=false;abSeen={};heroReset();if(typeof bossEl!=='undefined'){bossEl.hidden=true;bossEl.className='';bossShown=null}overEl.hidden=true;
     let dx=W/2-fire[0],dy=H/2-fire[1];const l=Math.hypot(dx,dy)||1;hero.x=fire[0]+dx/l*16;hero.y=fire[1]+dy/l*16+3;hero.tx=null;hero.dir=dx>=0?1:-1}
   else for(const u of units)if(u.type==='rider'){computeJoin(u);if(u.state==='out'){u.state='home';u.cd=1}}
   arrows=[];stones=[];
@@ -2664,10 +2709,15 @@ onResize();
 let last=performance.now(),achT=1;
 let loopErr=0,SPEED=1;
 /* große Boss-Leiste oben (ersetzt solange den Map-Namen) */
-const bossEl=document.getElementById('bossbar'),ttlEl=document.getElementById('ttl');let bossShown=null;
-function updBoss(){const b=dinos.find(d=>d.boss&&d.hp>0);if(!b){if(bossShown){bossShown=null;bossEl.hidden=true;document.getElementById('hud').classList.remove('boss')}return}
-  if(bossShown!==b){bossShown=b;bossEl.hidden=false;document.getElementById('hud').classList.add('boss');document.getElementById('bossn').textContent='BOSS: '+DINOS[b.t].name.toUpperCase()}
-  document.getElementById('bossf').style.width=Math.max(0,b.hp/b.max*100)+'%';document.getElementById('bossh').textContent=Math.ceil(b.hp)+' / '+b.max}
+const bossEl=document.getElementById('bossx');let bossShown=null,bossLast=0,bossHitT=0;
+function updBoss(){const b=dinos.find(d=>d.boss&&d.hp>0),E=id=>document.getElementById(id);
+  if(!b){if(bossShown){const dead=bossShown.hp<=0;bossShown=null;if(dead&&!over){bossEl.classList.remove('rage','crit','hit');bossEl.classList.add('dead');E('bxt').textContent='BESIEGT!';E('bxf').style.width='0%';E('bxtr').style.width='0%';
+      setTimeout(()=>{if(!bossShown){bossEl.hidden=true;bossEl.className=''}},1400)}else{bossEl.hidden=true;bossEl.className=''}}return}
+  if(bossShown!==b){bossShown=b;bossLast=b.hp;bossEl.className='';bossEl.hidden=true;void bossEl.offsetWidth;bossEl.hidden=false;E('bxi').src=dIcon(b.t);E('bxn').textContent=DINOS[b.t].name.toUpperCase()}
+  const f=Math.max(0,b.hp/b.max);E('bxf').style.width=(f*100)+'%';E('bxtr').style.width=(f*100)+'%';E('bxh').textContent=Math.ceil(b.hp)+' / '+b.max;
+  bossEl.classList.toggle('rage',f<=.5&&f>.25);if(bossEl.classList.contains('dead'))bossEl.classList.remove('dead');bossEl.classList.toggle('crit',f<=.25);
+  E('bxt').textContent=f<=.25?'LETZTE KRAFT!':f<=.5?'WÜTEND!':b.t==='nacht'?'GEHEIMER BOSS':'WELTBOSS';
+  const now=performance.now();if(b.hp<bossLast-.01){bossEl.classList.add('hit');bossHitT=now}else if(now-bossHitT>90)bossEl.classList.remove('hit');bossLast=b.hp}
 document.getElementById('spd').onclick=()=>{SPEED=SPEED===1?2:1;const b=document.getElementById('spd');b.textContent='TEMPO x'+SPEED;b.classList.toggle('on',SPEED>1)};
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
   try{if(ctx.canvas!==cv){ctx=cv.getContext('2d');NOSC=false}step(dt)}catch(e){try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1}catch(_){}if(loopErr++<3)console.warn('Bildfehler:',e)}}
