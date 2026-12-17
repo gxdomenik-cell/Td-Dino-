@@ -50,7 +50,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <h1>URZEIT-WACHT</h1>
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
-    <p class="ver">Test-Version 0.26</p>
+    <p class="ver">Test-Version 0.27</p>
   </div>
 </section>
 
@@ -350,7 +350,7 @@ img.av{image-rendering:pixelated}
     <div class="bx-top"><svg class="bx-sk" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f4ecd8" d="M1 0h5v1h1v3H6v1H5v2H2V5H1V4H0V1h1z"/><path fill="#1a0402" d="M1 2h2v2H1zM4 2h2v2H4zM3 4h1v1H3zM2 6h1v1H2zM4 6h1v1H4z"/></svg><span id="bxn"></span><svg class="bx-sk" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f4ecd8" d="M1 0h5v1h1v3H6v1H5v2H2V5H1V4H0V1h1z"/><path fill="#1a0402" d="M1 2h2v2H1zM4 2h2v2H4zM3 4h1v1H3zM2 6h1v1H2zM4 6h1v1H4z"/></svg><span class="bx-tag" id="bxt">WELTBOSS</span></div>
     <div class="bx-bar"><i class="bx-trail" id="bxtr"></i><i class="bx-fill" id="bxf"></i><span class="bx-ticks"></span><span id="bxh"></span></div></div></div>
   <div id="nextr" hidden><span class="nl">NÄCHSTE RUNDE</span><span id="nexti"></span><button id="nextb">LOS!</button></div>
-  <div id="hud"><button id="menu">MENÜ</button><button class="snd"></button><div id="gold" class="chip"><img id="coinimg" alt=""><span id="goldn">0</span></div><div id="ttl" class="chip"><span id="mname"></span><span id="mstars"></span></div><button id="spd" aria-label="Spieltempo">TEMPO x1</button></div>
+  <div id="hud"><button id="menu">MENÜ</button><button class="snd"></button><div id="gold" class="chip"><img id="coinimg" alt=""><span id="goldn">0</span></div><div id="ttl" class="chip"><span id="mname"></span><span id="mstars"></span></div><button id="auto" aria-pressed="false">AUTO<br>AUS</button><button id="spd" aria-label="Spieltempo">TEMPO x1</button></div>
   <div id="tip" hidden></div>
   <div id="banner" aria-live="polite"></div>
   <div id="bar" aria-label="Truppen"></div>
@@ -358,7 +358,7 @@ img.av{image-rendering:pixelated}
   <button id="tbtn" aria-label="Truppen-Leiste öffnen" aria-expanded="false"><img id="tbimg" alt=""><span class="x">X</span></button>
   <div id="info" hidden role="dialog" aria-labelledby="iname"><div class="ih"><img id="iimg" alt=""><div><div id="iname"></div><div id="ilvl"></div></div><button id="isell"></button><button id="iclose" aria-label="Info schließen">X</button></div>
     <div id="istats"></div><div id="itm"></div><div id="iupg"></div></div>
-  <div id="over" hidden><div class="box" role="alertdialog" aria-labelledby="overh"><h3 id="overh">DAS DORF IST GEFALLEN</h3><p id="overtxt"></p><div class="bt"><button id="again">NOCHMAL</button><button id="tosel">MAP-AUSWAHL</button></div></div></div>
+  <div id="over" hidden><div class="box" role="alertdialog" aria-labelledby="overh"><h3 id="overh">DAS DORF IST GEFALLEN</h3><p id="overtxt"></p><p id="overend" hidden>Du kannst jetzt <b>unendlich weiterspielen</b> – jede Runde wird schwerer. Wie weit schaffst du es?</p><div class="bt"><button id="goon" hidden>UNENDLICH WEITER</button><button id="again">NOCHMAL</button><button id="tosel">MAP-AUSWAHL</button></div></div></div>
 </section>
 
 <style>
@@ -427,6 +427,14 @@ img.av{image-rendering:pixelated}
 @media (max-width:520px){.bx-port{width:38px;height:38px}.bx-port img{max-width:34px;max-height:34px}.bx-bar{height:15px}#bxh{font-size:7px}.bx-sk{width:9px;height:9px}}
 @media (orientation:landscape) and (max-height:500px){#bossx{top:6px;width:min(520px,calc(100% - var(--hudw,0px) - 40px))}}
 @media (prefers-reduced-motion:reduce){#bossx,#bossx.rage,#bossx.crit{animation:none}#bossx::before,#bossx::after,.bx-fill::after{display:none}}
+
+/* v0.27 AUTO-Knopf (Runden starten automatisch) */
+#auto{height:40px;min-width:48px;padding:0 7px;font-size:7px;line-height:1.5}
+#auto.on{background:#3f9a2a;color:#fff;box-shadow:inset -3px -3px 0 #1e5a12,inset 3px 3px 0 #7ad05a}
+@media (orientation:portrait) and (max-width:700px){#auto{height:38px;min-width:0;padding:0 5px;font-size:6px}}
+@media (orientation:landscape) and (max-height:500px){#auto{height:38px;min-width:0;padding:0 4px;font-size:7px}}
+#overend{font-size:8px;line-height:1.8;color:#7fe05a;margin:-4px 0 12px}#overend[hidden]{display:none}#goon[hidden]{display:none}
+#goon{background:#6a2ab0;color:#fff;box-shadow:inset -4px -4px 0 #3a1470,inset 4px 4px 0 #a87aff,0 0 0 3px var(--edge);animation:bob 1s ease-in-out infinite}
 </style>
 <script>
 'use strict';
@@ -1375,20 +1383,22 @@ for(const e of XD)GAP[e[0]]=ASTAT[e[2]][4];
 /* neue Dinos je Welt (nach Leben sortiert) – sie mischen sich in die Runden */
 MAPS.forEach((m,w)=>{if(m.w==null)m.w=w;m.extra=XD.filter(e=>e[8]===m.w).map(e=>e[0]).sort((a,b)=>DINOS[a].hp-DINOS[b].hp)});
 const XDIFF=1.1; /* etwas mehr Stärke wegen der größeren Vielfalt (Panzer, Schnelle, Flieger) */
-function budget(n){return XDIFF*M.wv[0]*Math.pow(1+M.wv[1]*(n-1),M.wv[3]||1)}
+let AUTO=false;try{AUTO=localStorage.getItem('uw_auto')==='1'}catch(_){}
+let endless=false,endlessRec=false; /* Unendlich-Modus nach dem Sieg: Runden gehen weiter und werden immer schwerer */
+function budget(n){return XDIFF*M.wv[0]*Math.pow(1+M.wv[1]*(n-1),M.wv[3]||1)*(n>ROUNDS&&endless?Math.pow(1.045,n-ROUNDS):1)}
 /* Geheime Runde 31 (nur Welt 5): nur der Nachtstachel */
 const SECRET_MAP=4;
-function makeRound(n){if(n>ROUNDS)return {q:[['nacht',1,1]],mul:wave.mul};const R=M.roster,T=R.length,q=[],gf=Math.max(.55,1-.016*n);
+function makeRound(n){if(n>ROUNDS&&!endless)return {q:[['nacht',1,1]],mul:wave.mul};const nr=n;n=Math.min(n,ROUNDS-1);if(nr===ROUNDS)n=ROUNDS;const R=M.roster,T=R.length,q=[],gf=Math.max(.55,1-.016*n);
   const add=(t,c)=>{for(let k=0;k<c;k++)q.push([t,(GAP[t]||1.2)*gf]);if(q.length)q[q.length-1][1]=1.6};
   /* Anzahl wächst langsam (4 → 25), die Stärke über zähere Dinos: mul = Stärke der Runde / Leben aller Dinos */
   const fill=(ts,B,cnt)=>{const avg=ts.reduce((a,t)=>a+DINOS[t].hp,0)/ts.length;cnt=Math.max(ts.length,Math.min(cnt,Math.round(B/avg)));let hp=0;const cs=ts.map(t=>{const c=Math.max(1,Math.round(cnt/ts.length*(t==='compy'?3:DINOS[t].fly?.5:1)));hp+=c*DINOS[t].hp;return c});
     ts.forEach((t,i)=>add(t,cs[i]));return Math.max(1,B/hp)};
-  if(n>=ROUNDS){const esc=R.slice(-2).filter(t=>!DINOS[t].fly||R.length<2),mul=fill(esc,budget(n)*.6,10);if(M.boss)q.push([M.boss,1,1]);return {q,mul}}
+  if(nr===ROUNDS||(endless&&nr>ROUNDS&&nr%10===0)){n=nr;const esc=R.slice(-2).filter(t=>!DINOS[t].fly||R.length<2),mul=fill(esc,budget(n)*.6,10);if(M.boss)q.push([M.boss,1,1]);return {q,mul}}
   const pos=(n-1)/(ROUNDS-2)*(T-.4),win=R.filter((t,i)=>i<=pos+1e-6&&i>=pos-1.6);
   /* Abwechslung: 1–2 neue Arten in passender Stärke dazu (Flieger erst ab Runde 8) */
   const X=(M.extra||[]).filter(t=>n>=8||!DINOS[t].fly),pe=(n-1)/(ROUNDS-2)*(X.length-1),cand=X.filter((t,i)=>Math.abs(i-pe)<=3);
   if(n>1&&cand.length){const rr=mulberry(n*131+cur*7);const k=n<6?1:2;for(let j=0;j<k&&cand.length;j++){const t=cand.splice((rr()*cand.length)|0,1)[0];if(!win.includes(t))win.push(t)}}
-  const mul=fill(win,budget(n),Math.round(4+.75*(n-1)));return {q,mul}}
+  const mul=fill(win,budget(nr),Math.min(40,Math.round(4+.75*(nr-1))));return {q,mul}}
 
 /* ===== Goldmünze, Ziffern, Reichweite ===== */
 const COIN=(()=>{const c=mk(9,9),g=c.getContext('2d');dc=g;blob(4,4,3.3,3.3,['#a8740c','#f2c230','#fff2a0']);g.fillStyle='#a8740c';g.fillRect(4,3,1,3);outline(g,9,9);return c})();
@@ -1716,7 +1726,7 @@ function build(keep){
   for(let i=0;i<Math.min(140,lavaPx.length);i++)anim.lava.push(lavaPx[(Math.random()*lavaPx.length)|0]);
 
   if(!keep){
-    units=[];dinos=[];fx=[];floats=[];traps=[];boomers=[];sel=null;buildType=null;ghost=null;applyVil();gold=START_GOLD[M.w]+VILB().gold;wave={n:0,q:[],t:5,on:false,mul:1};spawnN=0;vhp=VHP;vhit=0;over=false;kills=0;flyWarned=false;gameRecorded=false;abSeen={};heroReset();if(typeof bossEl!=='undefined'){bossEl.hidden=true;bossEl.className='';bossShown=null}overEl.hidden=true;
+    units=[];dinos=[];fx=[];floats=[];traps=[];boomers=[];sel=null;buildType=null;ghost=null;applyVil();gold=START_GOLD[M.w]+VILB().gold;wave={n:0,q:[],t:5,on:false,mul:1};spawnN=0;vhp=VHP;vhit=0;over=false;kills=0;flyWarned=false;gameRecorded=false;abSeen={};endless=false;endlessRec=false;heroReset();if(typeof bossEl!=='undefined'){bossEl.hidden=true;bossEl.className='';bossShown=null}overEl.hidden=true;
     let dx=W/2-fire[0],dy=H/2-fire[1];const l=Math.hypot(dx,dy)||1;hero.x=fire[0]+dx/l*16;hero.y=fire[1]+dy/l*16+3;hero.tx=null;hero.dir=dx>=0?1:-1}
   else for(const u of units)if(u.type==='rider'){computeJoin(u);if(u.state==='out'){u.state='home';u.cd=1}}
   arrows=[];stones=[];
@@ -1766,7 +1776,7 @@ function spawnDino(t,boss){const T=DINOS[t],S=DS[t],hp=Math.round(T.hp*(T.fly?Ma
   if(T.boss){shake(.8,2);sfx('boss');playMusic('boss')}
   if(T.boss)banner('BOSS!<small>'+T.name+' · '+hp+' Leben</small>',t==='nacht'?'secret':'boss')}
 function spawnTick(dt){
-  if(!wave.on){wave.t-=dt;if(wave.t<=0)startRound(wave.n+1);return}
+  if(!wave.on){if(AUTO||wave.t<=0){wave.t-=dt;if(wave.t<=0)startRound(wave.n+1)}return}
   if(wave.q.length){wave.t-=dt;if(wave.t<=0&&dinos.length<60){const e=wave.q.shift();spawnDino(e[0],e[2]);wave.t=e[1]}}
   else if(!dinos.length)endRound()}
 function startRound(n){const r=makeRound(n);wave.n=n;wave.q=r.q;wave.mul=r.mul;wave.on=true;wave.t=.3;updateRound();
@@ -1783,13 +1793,13 @@ function banner(html,cls){const b=document.getElementById('banner');b.className=
 /* Vorschau der nächsten Runde + LOS!-Knopf (früher starten = Bonus-Gold) */
 const DICON={};function dIcon(t){if(!DICON[t]){const S=DS[t];DICON[t]=S?S.f[1].toDataURL():''}return DICON[t]}
 let nextKey='';
-function updNext(){const el=document.getElementById('nextr');const show=screen==='game'&&!over&&!wave.on&&(wave.n<ROUNDS||(wave.n===ROUNDS&&cur===SECRET_MAP));
-  if(!show){if(!el.hidden)el.hidden=true;nextKey='';return}const bonus=Math.max(1,Math.ceil(wave.t))*3,k=wave.n+'|'+bonus;if(k===nextKey)return;
+function updNext(){const el=document.getElementById('nextr');const show=screen==='game'&&!over&&!wave.on&&(endless||wave.n<ROUNDS||(wave.n===ROUNDS&&cur===SECRET_MAP));
+  if(!show){if(!el.hidden)el.hidden=true;nextKey='';return}const bonus=AUTO?Math.max(1,Math.ceil(wave.t))*3:0,k=wave.n+'|'+bonus;if(k===nextKey)return;
   const fresh=nextKey.split('|')[0]!==String(wave.n);nextKey=k;el.hidden=false;
   if(fresh){const r=makeRound(wave.n+1),ts=[...new Set(r.q.map(e=>e[0]))];document.getElementById('nexti').innerHTML=ts.slice(0,6).map(t=>'<img src="'+dIcon(t)+'" alt="'+(DINOS[t]?DINOS[t].name:t)+'"'+(DINOS[t]&&DINOS[t].boss||t==='nacht'?' class="boss"':'')+'>').join('')+(ts.some(t=>DINOS[t]&&DINOS[t].fly)?'<span class="fw">FLIEGER</span>':'')}
-  document.getElementById('nextb').textContent='LOS! +'+bonus}
-document.getElementById('nextb').addEventListener('click',e=>{e.stopPropagation();if(wave.on||over)return;const b=Math.max(1,Math.ceil(wave.t))*3;addGold(b);floats.push({txt:'+'+b,x:VIL.x-4,y:VIL.y-34,life:1.2});wave.t=0;sfx('coin')});
-function updateRound(){const e=document.getElementById('rnd');if(e)e.textContent=wave.n>=ROUNDS&&cur===SECRET_MAP&&!wave.on||wave.n>ROUNDS?'RUNDE ???':'RUNDE '+Math.max(1,wave.n)+'/'+ROUNDS}
+  document.getElementById('nextb').textContent=bonus?'LOS! +'+bonus:'LOS!'}
+document.getElementById('nextb').addEventListener('click',e=>{e.stopPropagation();if(wave.on||over)return;const b=AUTO?Math.max(1,Math.ceil(wave.t))*3:0;if(b){addGold(b);floats.push({txt:'+'+b,x:VIL.x-4,y:VIL.y-34,life:1.2});sfx('coin')}else sfx('round');wave.t=0;nextKey=''});
+function updateRound(){const e=document.getElementById('rnd');if(e&&endless){e.textContent='RUNDE '+Math.max(1,wave.n)+' · ENDLOS';return}if(e)e.textContent=wave.n>=ROUNDS&&cur===SECRET_MAP&&!wave.on||wave.n>ROUNDS?'RUNDE ???':'RUNDE '+Math.max(1,wave.n)+'/'+ROUNDS}
 /* Dino erreicht das Dorf: kostet Lebenspunkte (d.harm, Standard 1 – große Dinos später mehr) */
 function hurtVillage(d){if(over)return;if(d.t==='nacht'){winGame('escaped');return}const n=d.harm||1;vhp=Math.max(0,vhp-n);vhit=.4;sfx('village');shake(.3,n>=5?2:1);
   for(let i=0;i<12;i++)fx.push({x:d.x,y:d.y-4,vx:(Math.random()-.5)*44,vy:-20-Math.random()*28,life:.6,c:i%2?'#ff3b30':'#ff8a1a'});
@@ -1797,11 +1807,12 @@ function hurtVillage(d){if(over)return;if(d.t==='nacht'){winGame('escaped');retu
   if(vhp<=0)loseGame()}
 function winGame(kind){over=true;const rw=recordGame(true,kind);playMusic(null);sfx(kind==='legend'?'legend':'win');info.hidden=true;endDrag();setPanel(false);buildType=null;sel=null;ghost=null;updateBar();clearTimeout(tipTimer);tipTimer=null;tip.hidden=true;
   overEl.classList.add('win');overEl.classList.toggle('legend',kind==='legend');
-  document.getElementById('overh').textContent=kind==='legend'?'LEGENDÄR!':'DAS DORF IST GERETTET!';
-  document.getElementById('overtxt').textContent=(kind==='legend'?'Du hast den geheimen Nachtstachel besiegt! ':kind==='escaped'?'Der geheime Nachtstachel ist entkommen … ':'')+'Alle '+ROUNDS+' Runden geschafft · Dorf-Leben: '+vhp+'/'+VHP+' · Besiegte Dinos: '+kills;overEl.hidden=false;if(typeof rw!=='undefined'&&rw)document.getElementById('overtxt').textContent+=' · +'+rw.xp+' EP · +'+rw.bones+' Knochen';document.getElementById('again').focus()}
+  document.getElementById('overh').textContent=kind==='legend'?'LEGENDÄR!':'DU HAST ES GESCHAFFT!';document.getElementById('goon').hidden=false;document.getElementById('overend').hidden=false;
+  document.getElementById('overtxt').textContent=(kind==='legend'?'Du hast den geheimen Nachtstachel besiegt! ':kind==='escaped'?'Der geheime Nachtstachel ist entkommen … ':'')+'Das Dorf ist gerettet! Alle '+ROUNDS+' Runden geschafft · Dorf-Leben: '+vhp+'/'+VHP+' · Besiegte Dinos: '+kills;overEl.hidden=false;if(typeof rw!=='undefined'&&rw)document.getElementById('overtxt').textContent+=' · +'+rw.xp+' EP · +'+rw.bones+' Knochen';document.getElementById('goon').focus()}
 function loseGame(){over=true;const rw=recordGame(false);playMusic(null);sfx('lose');info.hidden=true;if(typeof endDrag==='function')endDrag();setPanel(false);vhit=0;buildType=null;sel=null;ghost=null;updateBar();clearTimeout(tipTimer);tipTimer=null;tip.hidden=true;
-  overEl.classList.remove('win','legend');document.getElementById('overh').textContent='DAS DORF IST GEFALLEN';
-  document.getElementById('overtxt').textContent='Runde '+wave.n+' von '+ROUNDS+' · Besiegte Dinos: '+kills;overEl.hidden=false;if(typeof rw!=='undefined'&&rw)document.getElementById('overtxt').textContent+=' · +'+rw.xp+' EP · +'+rw.bones+' Knochen';
+  overEl.classList.remove('win','legend');document.getElementById('overh').textContent='DAS DORF IST GEFALLEN';document.getElementById('goon').hidden=true;document.getElementById('overend').hidden=true;
+  const er=endless?recordEndless():null;
+  document.getElementById('overtxt').textContent=er?'Unendlich-Modus: bis Runde '+wave.n+' gekommen'+(er.best?' – neuer Rekord!':'')+' · +'+er.bones+' Knochen':'Runde '+wave.n+' von '+ROUNDS+' · Besiegte Dinos: '+kills;overEl.hidden=false;if(typeof rw!=='undefined'&&rw)document.getElementById('overtxt').textContent+=' · +'+rw.xp+' EP · +'+rw.bones+' Knochen';
   document.getElementById('again').focus()}
 function addGold(n){gold+=n;if(n>0&&screen==='game')SV.st.gold+=n;updateGold()}
 function dust(x,y,n,c){for(let i=0;i<n;i++)fx.push({x,y,vx:(Math.random()-.5)*50,vy:-10-Math.random()*25,life:.45,c:c||'#b8a890'})}
@@ -2269,7 +2280,7 @@ function recordGame(won,kind){if(gameRecorded||!M)return null;gameRecorded=true;
 function fullOf(b){return !!(b&&b.w&&(b.f||(!('f' in b)&&b.l>=20)))}
 function medalOf(i){const b=SV.best[i];if(!b)return 0;if(b.legend)return 4;if(!b.w)return 0;return fullOf(b)?3:b.l>=10?2:1}
 const MEDAL_TXT=['','Bronze','Silber','Gold','Legendär'];
-function recText(i){const b=SV.best[i];if(!b)return 'Noch nicht gespielt';if(b.legend)return 'Legendär!';if(b.w)return MEDAL_TXT[medalOf(i)]+' · '+b.l+' Leben';return 'Bis Runde '+b.r}
+function recText(i){const b=SV.best[i];if(!b)return 'Noch nicht gespielt';if(b.legend)return 'Legendär!'+(b.e?' · Endlos R'+b.e:'');if(b.w)return MEDAL_TXT[medalOf(i)]+' · '+b.l+' Leben'+(b.e?' · Endlos R'+b.e:'');return 'Bis Runde '+b.r}
 /* ===== Dorf-Ausbau (v0.20): Knochen ins Dorf stecken, dauerhafte Boni für jedes Spiel ===== */
 const VUP=[
   {id:'lager',n:'Vorratslager',d:'+20 Startgold je Stufe',fx:l=>'+'+(l*20)+' Startgold',cost:[40,70,110,160,220]},
@@ -2679,15 +2690,19 @@ function showSel(){renderInfo();syncBar()}
 function buildTip(){if(buildType)setTip('<span><b>'+bName(buildType).toUpperCase()+'</b> · tippe auf einen freien Platz</span>',false)}
 function startMap(i,built){if(!built){cur=i;build(false)}document.getElementById('mname').textContent='MAP '+mapNo(i)+' · '+MAPS[i].name;
   document.getElementById('mstars').innerHTML='<span class="stars">'+starsHTML(MAPS[i].w??i)+'</span><span id="rnd"></span>';updateRound();show('game');updateGold();setPanel(false);
-  setTip('<span>Held und Truppen auf die Karte ziehen!</span>',false)}
+  setTip('<span>'+(AUTO?'Held und Truppen auf die Karte ziehen!':'Truppen aufstellen, dann LOS!')+'</span>',false)}
 function updBones(){document.querySelectorAll('.bonesn').forEach(e=>e.textContent=SV.bones)}
 function show(id){screen=id;updBones();if(id!=='game'){const nr=document.getElementById('nextr');if(nr)nr.hidden=true}if(id==='start'||id==='select'||id==='hub'||id==='login')playMusic('menu');if(id==='select')renderHub();else if(id==='game'&&M&&!over)playMusic(M.theme);document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='game')fit()}
 document.getElementById('play').onclick=startLoading;
 renderSnd();
 document.getElementById('back').onclick=()=>fadeTo(goHub);
+/* Unendlich-Modus: Fortschritt nach dem Sieg (pro geschaffter Zusatzrunde 3 Knochen und 15 EP) */
+function recordEndless(){if(endlessRec||!endless)return null;endlessRec=true;const base=cur===SECRET_MAP?ROUNDS+1:ROUNDS,done=Math.max(0,wave.n-1-base),b=SV.best[cur]=SV.best[cur]||{},best=wave.n>(b.e||0);
+  if(best)b.e=wave.n;const bones=done*3;SV.bones+=bones;SV.xp+=done*15;save();return {bones,best}}
+document.getElementById('goon').onclick=()=>{if(!over)return;overEl.hidden=true;over=false;endless=true;endlessRec=false;wave.on=false;wave.t=4;playMusic(M.theme);updateRound();nextKey='';banner('UNENDLICH!','secret');sfx('round');syncBar()};
 document.getElementById('again').onclick=()=>loadMap(cur);
 document.getElementById('tosel').onclick=()=>fadeTo(()=>show('select'));
-document.getElementById('menu').onclick=()=>{buildType=null;sel=null;info.hidden=true;if(!over&&wave.n>0)recordGame(false);fadeTo(()=>show('select'))};
+document.getElementById('menu').onclick=()=>{buildType=null;sel=null;info.hidden=true;if(!over&&wave.n>0)recordGame(false);if(!over&&endless)recordEndless();fadeTo(()=>show('select'))};
 
 /* ===== Größe, Drehen, Schleife ===== */
 const stage=document.getElementById('stage');
@@ -2718,6 +2733,11 @@ function updBoss(){const b=dinos.find(d=>d.boss&&d.hp>0),E=id=>document.getEleme
   bossEl.classList.toggle('rage',f<=.5&&f>.25);if(bossEl.classList.contains('dead'))bossEl.classList.remove('dead');bossEl.classList.toggle('crit',f<=.25);
   E('bxt').textContent=f<=.25?'LETZTE KRAFT!':f<=.5?'WÜTEND!':b.t==='nacht'?'GEHEIMER BOSS':'WELTBOSS';
   const now=performance.now();if(b.hp<bossLast-.01){bossEl.classList.add('hit');bossHitT=now}else if(now-bossHitT>90)bossEl.classList.remove('hit');bossLast=b.hp}
+function renderAuto(){const b=document.getElementById('auto');b.innerHTML='AUTO<br>'+(AUTO?'AN':'AUS');b.classList.toggle('on',AUTO);b.setAttribute('aria-pressed',AUTO);b.setAttribute('aria-label','Runden automatisch starten: '+(AUTO?'an':'aus'))}renderAuto();
+/* Leiste offen + irgendwo daneben tippen = Leiste zu (Tippen auf die Karte macht dann sonst nichts) */
+addEventListener('pointerdown',e=>{if(screen!=='game'||!bar.classList.contains('open'))return;const t=e.target;if(t.closest&&t.closest('#bar,#tbtn'))return;
+  setPanel(false);if(t===cv){e.stopPropagation()}},true);
+document.getElementById('auto').onclick=()=>{AUTO=!AUTO;try{localStorage.setItem('uw_auto',AUTO?'1':'0')}catch(_){}renderAuto();if(AUTO&&!wave.on&&wave.t>4)wave.t=4;nextKey=''};
 document.getElementById('spd').onclick=()=>{SPEED=SPEED===1?2:1;const b=document.getElementById('spd');b.textContent='TEMPO x'+SPEED;b.classList.toggle('on',SPEED>1)};
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
   try{if(ctx.canvas!==cv){ctx=cv.getContext('2d');NOSC=false}step(dt)}catch(e){try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1}catch(_){}if(loopErr++<3)console.warn('Bildfehler:',e)}}

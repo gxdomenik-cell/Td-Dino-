@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 17.12.2026 · Version 0.26 · Arbeitstitel „Urzeit-Wacht“
+Stand: 17.12.2026 · Version 0.27 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -15,7 +15,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.26 |
+| `index.html` | das komplette Spiel, Version 0.27 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 
@@ -180,8 +180,12 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     - **Eingerichtet (17.12.2026):** Sandras bestehendes Supabase-Projekt „Dino data“ (kostenloses Konto erlaubt nur 2 Projekte), URL `https://cyeyuhpymdfgkcwgzrhd.supabase.co`, publishable key steht in `CLOUD`. `supabase-setup.sql` ist dort ausgeführt; geprüft: `uw_login` antwortet, Tabelle `uw_players` und `uw_check` sind von außen gesperrt (401), das Spiel erreicht den Speicher aus dem Browser. Den geheimen Schlüssel (`sb_secret_…`/service_role) niemals in die Seite. Die PIN liegt auf dem Gerät im Klartext (für automatisches Speichern) – für ein Kinderspiel vertretbar. Kostenlose Supabase-Projekte pausieren nach etwa 1 Woche ohne Nutzung (im Dashboard „Restore“).
 28. **Handy-Version (v0.25, Sandras Feedback „Map viel zu klein, Menü bleibt beim Scrollen nicht offen“):**
     - **Karte größer, aber immer ganz sichtbar:** Die Spielfläche wird so groß wie möglich gezeichnet, ohne dass etwas abgeschnitten wird. Hochkant (Breite ≤ 700 px) ist die Anzeige-Leiste nur noch **einzeilig 48 px** (ohne Map-Namen, Boss-Leiste ohne Zahl). **Quer auf dem Handy** (Höhe ≤ 500 px) liegt die Anzeige als **schmale Spalte links** (`--hudw` 92 px, `hudSide()`, `hudW()`), die Karte bekommt die volle Höhe. Ergebnis iPhone 13: Feld hochkant 23,7 → 25,7 px, quer 20,9 → 24,5 px. Die Regeln stehen im letzten `<style>`-Block vor `<script>` (sonst überschreiben ältere Regeln sie).
-    - **Truppen-Leiste:** zu Beginn **zu**; öffnet/schließt nur über den runden Knopf (`barWanted`, `setPanel`, `syncBar()`). Beim Antippen oder Ziehen einer Truppe/des Helden und bei offenem Info-Fenster ist sie kurz weg und kommt danach **von selbst wieder**. Tippen auf die Karte schließt sie nicht mehr. **Senkrecht wischen scrollt** die Leiste (startet keinen Zug und wählt nichts aus), nur seitliches Ziehen nimmt eine Truppe mit.
+    - **Truppen-Leiste:** zu Beginn **zu**; öffnet/schließt nur über den runden Knopf (`barWanted`, `setPanel`, `syncBar()`). Beim Antippen oder Ziehen einer Truppe/des Helden und bei offenem Info-Fenster ist sie kurz weg und kommt danach **von selbst wieder**. Seit v0.27 schließt Tippen **neben** die offene Leiste sie wieder (siehe 30). **Senkrecht wischen scrollt** die Leiste (startet keinen Zug und wählt nichts aus), nur seitliches Ziehen nimmt eine Truppe mit.
 29. **Epische Boss-Leiste (v0.26, Sandras Wunsch „oben über der Karte, so episch wie möglich“):** Die Boss-Leiste sitzt nicht mehr in der Anzeige-Leiste, sondern schwebt **oben mittig über der Karte** (`#bossx`, `updBoss()`): Bild des Bosses im glühenden Rahmen, Name in Feuerschrift zwischen zwei Pixel-Totenköpfen, Schild „WELTBOSS“ (Nachtstachel: „GEHEIMER BOSS“), dicker Lebensbalken mit Glanzlicht, 10er-Unterteilung, heller Schadensspur (zieht verzögert nach) und „Leben / Maximum“. Fliegt beim Auftritt mit Aufblitzen herein, glüht pulsierend, Glutfunken steigen auf, blitzt bei jedem Treffer. Ab 50 % „WÜTEND!“ (schnelleres Glühen), ab 25 % „LETZTE KRAFT!“ (Leiste zittert), beim Sieg „BESIEGT!“ und ausblenden. Bei „Bewegung reduzieren“ ohne Animation. Die alte `#bossbar` gibt es nicht mehr.
+30. **v0.27 (Sandras Wünsche):**
+    - **AUTO-Knopf** in der Anzeige (quer unter RUNDE, hochkant neben TEMPO; `AUTO`, gespeichert als `uw_auto`, Standard AUS). **AUS:** Nach jeder Runde wartet das Spiel, bis man **LOS!** drückt (Vorschau der nächsten Runde bleibt stehen, kein Bonus). **AN:** Die nächste Runde startet nach 4 s von selbst; LOS! startet sofort mit Bonus (3 Gold je übrige Sekunde). Logik in `spawnTick` (`AUTO||wave.t<=0`).
+    - **Leiste schließt beim Tippen daneben:** Ist die Truppen-Leiste offen, schließt jedes Tippen außerhalb von Leiste und rundem Knopf sie (Listener auf `pointerdown` in der Capture-Phase); ein Tipp auf die Karte macht dann sonst nichts. Platzieren funktioniert wie vorher (Leiste ist dabei ja ausgeblendet).
+    - **Sieg-Bildschirm „DU HAST ES GESCHAFFT!“** mit Hinweis und Knopf **UNENDLICH WEITER** (auch nach Legendär/entkommen). **Unendlich-Modus** (`endless`): Runden gehen über 30 hinaus („RUNDE 37 · ENDLOS“), Zusammensetzung wie Runde 29, Stärke wächst weiter mit `budget(n)` × 1,045^(n−30), bis 40 Dinos je Runde, jede 10. Runde ein Boss mit Begleitern. Am Ende (Dorf fällt oder MENÜ): `recordEndless()` – 3 Knochen + 15 EP je geschaffter Zusatzrunde, Bestwert `best[map].e` (bei REKORDE und auf der Map-Karte als „Endlos R…“). Stärke (Wald): R29 2084 · R31 2420 · R35 3499 · R40 (Boss) 6802 · R50 15148 · R60 31669.
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -197,7 +201,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.26)
+## Aktueller Stand (v0.27)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
