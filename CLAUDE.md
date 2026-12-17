@@ -1,0 +1,307 @@
+# Urzeit-Wacht – Projektübergabe
+
+Stand: 17.12.2026 · Version 0.24 · Arbeitstitel „Urzeit-Wacht“
+
+Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
+
+Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
+
+## Links
+
+- Spiel zum Testen (Claude-Artefakt): https://claude.ai/artifact/TuRD1xDP5rfnM5pFXF2KqU
+- Spielkonzept (Claude-Doc): https://claude.ai/artifact/AQi8WpAPnFVkRdSmh3UMeb – **teilweise veraltet**, siehe unten. Bei Widersprüchen gilt diese Datei.
+
+## Dateien
+
+| Datei | Inhalt |
+| --- | --- |
+| `index.html` | das komplette Spiel, Version 0.24 |
+| `CLAUDE.md` | diese Übergabe |
+| `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
+
+Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settings → Pages den Branch `main` und den Ordner `/ (root)` wählen.
+
+## Entscheidungen von Sandra (fest)
+
+1. **Thema:** Steinzeit-Menschen gegen Dinosaurier. Recherche ergab: Mittelalter gegen Dinos ist frisch und im Trend; Sandra hat Steinzeit gegen Dinos gewählt.
+2. **2D statt 3D**, Pixel-Art im jetzigen Stil (Figuren aus Pixel-Zeichenketten mit dunkler Umrandung). Dieser Stil soll für alle Figuren und Dinos bleiben.
+3. **Maps nach Schwierigkeit**, markiert mit Sternen:
+
+   | Nr. | Map | Schwierigkeit | Markierung | Wege |
+   | --- | --- | --- | --- | --- |
+   | 1 | Dünental | Leicht | 1 goldener Stern | 1 Eingang |
+   | 2 | Wasserstelle in der Wüste | Mittel | 2 goldene Sterne | 1 Eingang, rund um die Oase |
+   | 3 | Wald | Schwer | 3 goldene Sterne | 2 Eingänge, treffen sich |
+   | 4 | Vulkan | Sehr schwer | 4 goldene Sterne | 1 Eingang, Steinbrücke über Lava |
+   | 5 | Eiszeit-Gletscher | Extrem | großer roter, pulsierender Stern | 2 Eingänge |
+
+4. **Held (seit v0.23):** Der gewählte Held (Grok, Kira, Bruk oder Lira, **rot umrandet**) wird **nicht mehr gesteuert**, sondern wie eine Truppe **platziert** (Sandras Wunsch): er steht **ganz oben in der Truppen-Leiste** (gratis, einmal pro Map) und bleibt dann fest stehen. Lira darf auch auf Wasser/Lava stehen.
+5. **Fünf Truppen**, die der Spieler mit Gold platziert:
+
+   | Truppe | Kosten | Verhalten |
+   | --- | --- | --- |
+   | Bogenschütze | 60 | auf Holz-Hochstand, 1 Pfeil/Sek., 1 Schaden, Reichweite 48 px (3 Felder), zielt auf den vordersten Dino |
+   | Bauer | 50 | auf Feld, erntet alle 6 Sek. 10 Goldmünzen, kämpft nicht |
+   | Steinwerfer | 90 | auf Steinhaufen, Stein alle 2 Sek., 2 Flächenschaden (Radius 14 px), Reichweite 40 px |
+   | Schwertkämpfer | 70 | Steinschwert, Schlag alle 0,7 Sek., 2 Schaden, Reichweite 26 px, muss direkt am Weg stehen |
+   | Dino-Reiter | 120 | Stall nahe am Weg; Reiter reitet zum Weg und dann rückwärts Richtung Eingang, rammt den ersten Dino (6 Schaden) und verschwindet; neuer Reiter nach 8 Sek. |
+
+6. **Startbildschirm** mit PLAY, danach **Ladebildschirm** (bis Schrift und alle Maps gezeichnet sind), beim ersten Mal **Anmeldefenster** (siehe 27), dann **Stamm-Hauptmenü wie BTD 6** (siehe 17), dann **Map-Auswahl** (ZURÜCK führt ins Hauptmenü), dann **Map-Ladebildschirm** (bis die Map gezeichnet ist), dann das Spiel. Im Spiel führt MENÜ zurück zur Auswahl. Alle Wechsel mit weicher Überblendung.
+7. **Spielansicht wie BTD 6, echtes Vollbild:** Die Karte füllt den ganzen Bildschirm ohne Rand (Hochkant, Quer, PC): das Gelände wird bis an den Bildschirmrand weitergezeichnet, die Wege kommen vom echten Rand. Nach PLAY schaltet das Spiel in Browser-Vollbild (wo der Browser es erlaubt; iPhone-Safari kann das nicht). Die Truppen-Leiste **schiebt sich über die Karte**, die Karte bleibt stehen (das Verschieben aus v0.9 wollte Sandra nicht). Oben links schweben MENÜ, Gold und Map-Name. Unten rechts ein **runder Knopf**, der die **Truppen-Leiste von der Seite** einblendet (2 Spalten). Truppen werden per Drag & Drop aus der Leiste auf die Karte gezogen; beim Ziehen klappt die Leiste zu.
+8. **Dorf mit Lebensbalken:** Die Höhle hat 20 Leben (Balken über der Höhle). Jeder Dino, der ankommt, kostet Leben (große mehr). Bei 0: „Das Dorf ist gefallen“ mit NOCHMAL / MAP-AUSWAHL.
+9. **Dino-Liste je Welt** (Welt = Map, Reihenfolge wie oben):
+
+   | Welt | Dinos | Boss | Flieger |
+   | --- | --- | --- | --- |
+   | 1 Dünental | Dodo, Gallimimus, Compsognathus, Parasaurolophus | Raptor | – |
+   | 2 Oase | Iguanodon, Utahraptor, Dilophosaurus, Triceratops | Deinosuchus | Argentavis (Vogel) |
+   | 3 Wald | Ankylosaurus, Brachiosaurus, Brontosaurus, Argentinosaurus | T-Rex | – |
+   | 4 Vulkan | Spinosaurus, Giganotosaurus, Therizinosaurus, Yutyrannus | ~~Indominus Rex~~ → eigener Hybrid-Boss **Glutzahn-Rex** (fest) | Quetzalcoatlus |
+   | 5 Gletscher | Carnotaurus, Allosaurus, Majungasaurus, Ceratosaurus | ~~D-Rex~~ → eigener Eis-Hybrid **Frostzahn-Rex** (fest, eisblau mit Kristallstacheln) | – |
+
+   **Easter Egg „Nachtstachel“ (fest, v0.11):** eigener Skorpion-Hybrid (dunkellila, erhobener Skorpionschwanz mit grün leuchtendem Giftstachel, Scheren, grüne Augen) statt „Scorpius Rex“. Taucht nur in einer **geheimen Runde 31 nach Welt 5** auf: Nach Runde 30 kommt statt Sieg die Ansage „GEHEIME RUNDE! ???“ (HUD: „RUNDE ???“). Besiegt man ihn: Sieg-Bildschirm **„LEGENDÄR!“** (lila). Kommt er durch, kostet das keine Leben: „Das Dorf ist gerettet! Der geheime Nachtstachel ist entkommen …“. Leben: 350 × Rundenstärke × Boss-Faktor (≈ 2240).
+
+   Sandra hat die Namen frei geschrieben (z. B. „Galluminus“, „Konsupknatus“, „Parasaurus“, „Dypholosaurus“, „Gigantosaurus“, „Therozinosaurus“, „Quetzel“, „Carnotosaurus“); oben stehen die richtigen Namen.
+   **Indominus Rex, D-Rex (Distortus Rex) und Scorpius Rex sind erfundene Figuren aus den Jurassic-World-Filmen und -Serien und dürfen nicht ins Spiel.** Stattdessen eigene Hybrid-Dinos mit eigenem Namen und Aussehen. Welt 4 hat den **Glutzahn-Rex** (dunkel mit glühenden Streifen, Hörnern und roten Augen), Welt 5 den **Frostzahn-Rex** – beide Namen hat Sandra bestätigt. Für das Easter Egg braucht es noch einen eigenen Namen.
+
+10. **Alle Dinos folgen immer dem Weg**, auch die Flieger (sie fliegen über dem Weg).
+11. **Pop-ups sind kurz:** Hinweise, die im Spiel auftauchen (Flieger, Boss, Fehler, Start-Hinweis), verschwinden nach **0,5 Sek., lange höchstens nach 1 Sek.** (`POP_MIN`, `POP_MAX`, `popDur`). Texte deshalb sehr knapp halten.
+12. **Info-Fenster beim Antippen einer platzierten Truppe, kompakt ohne Scrollen:** Kopfzeile mit Bild, Name, Stufe, kleinem VERKAUFEN-Knopf und X; Werte in 2 Spalten mit dünnen Balken (Schaden, Tempo, Reichweite, Ziele, Besiegt bzw. Geerntet), eine Zeile Beschreibung, darunter die Ausbau-Knöpfe (Name + Preis in einer Zeile). Es bleibt offen, bis man X drückt, woanders hintippt oder verkauft. Auf schmalen Handys (< 520 px) liegt es über die ganze Breite oben oder unten, sonst an der Seite gegenüber der Truppe.
+15. **Schöner und lebendiger (v0.12, Sandras Wunsch „mehr Animation“):** siehe „Animationen“ unten.
+17. **Stamm-Hauptmenü wie BTD 6 (v0.14, Sandras Wunsch):** animierte Szene (wie Startbildschirm, hochkant unten mit Nachthimmel darüber), Logo „URZEIT-WACHT“, oben **Stammes-Level** mit EP-Balken, **Knochen** (Belohnungs-Währung, noch ohne Nutzen – gedacht zum Freischalten neuer Truppen), Ton-Knopf; links große Knöpfe **TRUPPEN** (die 5 Truppen + ihre Stufe-5-Formen), **ERFOLGE** (14 Erfolge mit Fortschrittsbalken, Zähler am Knopf), **REKORDE** (Medaille und bestes Ergebnis je Map, Statistik, „Fortschritt löschen“ mit Nachfrage); unten rechts großer grüner **SPIELEN**-Knopf. Gespeichert wird auf dem Gerät (localStorage `uw_save`). Map-Karten zeigen „REKORD: …“. Medaillen: Bronze = geschafft, Silber = ≥ 10 Leben, Gold = 20 Leben, Lila = Legendär.
+    Pro Spiel (gewonnen, verloren oder über MENÜ verlassen): EP = besiegte Dinos + 5 × Runde + 100 bei Sieg (+200 Legendär), Knochen = Runde + 25 bei Sieg (+50 Legendär); steht auch auf dem Ende-Bildschirm. Level: Stufe 1→2 braucht 200 EP, danach je Stufe 100 mehr.
+    Erfolge: Erster Sieg, je Welt ein Sieg-Erfolg (Dünen-Meister, Oasen-Hüter, Waldläufer, Vulkan-Bezwinger, Eiszeit-Held), Legendär, Ohne Kratzer (20 Leben), Dino-Jäger (100), Dino-Schreck (1000), Bossbrecher (5 Bosse), Goldgräber (10.000 Gold), Zukunft! (Stufe 5), Großer Hof (5 Bauern). Freigeschaltete Erfolge erscheinen im Spiel kurz als „ERFOLG!“.
+18. **16 neue Truppen (v0.15, Sandras Auswahl aus 20 Entwürfen; abgelehnt: Netzwerfer, Mammut-Reiter, Mauerbauer, Funkenschläger).** Freischalten im Hauptmenü unter TRUPPEN mit **Knochen** (Startgeschenk 100 Knochen); danach in der Truppen-Leiste. Jede hat 5 Stufen mit 2 Pfaden und das futuristische Aussehen (Gerät ab Stufe 4 aus Metall mit Neon).
+
+    | Truppe | Gold | Knochen | Fähigkeit | Pfad A / Pfad B |
+    | --- | --- | --- | --- | --- |
+    | Schleuderer | 55 | 30 | schnell, 1 Schaden, trifft Flieger | Doppelschleuder (mehrere Ziele) / Bleikugel (Schaden) |
+    | Höhlenmaler | 60 | 30 | +50 % Gold von Dinos in Reichweite | Goldbilder (bis +150 %) / Kriegsbemalung (Truppen in der Nähe bis +50 % Schaden) |
+    | Späherin | 75 | 40 | sehr große Reichweite, Flieger zuerst | Fernsicht (bis 8 Felder) / Adlerauge (doppelt gegen Flieger) |
+    | Fallenstellerin | 70 | 40 | legt bis 3 Knochenfallen auf den Weg (3 Schaden) | Stachelfallen (bis 16) / Viele Fallen (bis 8 Fallen) |
+    | Speerwerferin | 80 | 50 | Speer trifft 2 Dinos hintereinander | Speer-Hagel (Tempo) / Wurfmeisterin (Schaden) |
+    | Fackelträgerin | 85 | 50 | Feuer + Brand 1/s für 3 s | Flammenmeer (Brand im Umkreis) / Glutfeuer (Brand bis 9/s) |
+    | Pilzsammlerin | 80 | 60 | Giftwolke: +25 % Schaden, Gift 0,5/s | Giftnebel (bis +75 %) / Sporenwolke (Gift bis 5/s) |
+    | Bumerangwerfer | 85 | 60 | trifft alles auf Hin- und Rückweg | Doppelbumerang / Klingenbumerang |
+    | Harpunenfischer | 100 | 70 | 4 Schaden, doppelt auf Maps mit Wasser (Oase, Gletscher) | Schnellharpune / Walfänger (doppelt gegen Bosse) |
+    | Bienenhüterin | 90 | 70 | Bienen stechen alle im Umkreis | Großer Schwarm (Schaden) / Killerbienen (Umkreis + bremst) |
+    | Trommler | 90 | 80 | Truppen in Reichweite +20 % Tempo | Kriegstrommel (bis +60 %) / Donnertrommel (Reichweite) |
+    | Schamanin | 100 | 90 | bremst Dinos auf 70 % (Bosse weniger) | Frostzauber (bis 40 %) / Fluchzauber (Dinos nehmen mehr Schaden) |
+    | Falknerin | 120 | 90 | Adler, 3 Schaden, Flieger zuerst | Adlerschwarm (mehrere) / Riesenadler (Schaden) |
+    | Kräuterfrau | 120 | 100 | heilt das Dorf um 1 Leben pro Runde | Heilkunde (bis 5) / Kräutergeld (bis +50 Gold pro Runde) |
+    | Bärenkrieger | 130 | 100 | Keule 4 Schaden, betäubt 0,5 s, steht am Weg | Bärenstärke (Schaden) / Erdbeben (betäubt mehrere) |
+    | Säbelzahn-Bändiger | 140 | 120 | Säbelzahnkatze springt Dinos an (3 Schaden) | Rudel (mehrere) / Säbelzahn-König (Schaden, doppelt gegen Bosse) |
+19. **v0.16 (Sandras Wünsche):**
+    - **Figuren größer nur in den Anzeigen** (Truppen-Leiste, Info-Fenster, Hauptmenü, Ziehen), **nicht auf dem Spielfeld**. Die Bilder werden knapp um die Figur zugeschnitten (`iconFor`). Auf dem Spielfeld gibt es dafür den Schalter `SC` (zurzeit 1 = Originalgröße; 1,5 hatte Sandra ausprobiert und abgelehnt).
+    - **Truppen unterscheidbarer:** neue Truppen mit Körperformen (`NBODIES`: kräftig, schlank, Gewand, plus Umhang), eigenen Hauttönen; Kopfschmuck bleibt ab Stufe 4 (als Metall); auf Stufe 3–5 behält die Kleidung einen Farbton der eigenen Grundfarbe (`mixC`), auch bei den alten Truppen.
+    - **Schwerer, Ausbau schwer zu bekommen:** Ausbau-Preise ×1,6 (`UPG_MUL`), Gold pro Dino ×0,7 (`GOLD_MUL`), Rundenbonus 5 + 2 × Runde (vorher 10 + 3 × Runde), Flieger Argentavis/Quetzalcoatlus Grundleben 5, T-Rex Dorf-Schaden 14. Neue `wv`: Welt 1 10 / Welt 2 13 / Welt 3 42 (Boss-Faktor 2,2) / Welt 4 14 / Welt 5 26.
+      Bot-Ergebnis (nur die 5 Grundtruppen): Welt 1 gewonnen mit 14 Leben, Welt 2 verliert erst am Boss (Runde 30, Argentavis-Runden sind die Gefahr), Welt 3 gewonnen mit 6, Welt 4 verliert um Runde 18 (Flugsaurier – Luft-Truppen nötig), Welt 5 verliert am Frostzahn-Rex.
+    - Spielschleife abgesichert: Ein Fehler in einem einzelnen Bild hält das Spiel nicht mehr an (`loop`/`step`, Warnung „Bildfehler“ in der Konsole).
+20. **100 neue Dinos (v0.17, Sandras Wunsch „mehr Abwechslung, mehr Schwierigkeit“):** 80 Boden + 20 Flieger, alles echte Urzeit-Tiere (keine Film-Figuren), je Welt 16 + 4. Einfache Designs aus 18 Grundformen (`ARCH`: kleine Räuber, Kamm-Räuber, Strauß-Dinos, Hypsilophodon-Form, Dickkopf, Entenschnabel klein/mit Kamm, Hornsaurier, Panzersaurier, Stachelsaurier, Segelechse, Großräuber, Krokodil, Langhals, Hochhals, Titan, Urvogel, Flugsaurier) mit eigener Farbe (HSL), Muster (Streifen/Flecken) und Merkmal (Kamm, Horn, Rückenzacken, Segel). Werte je Grundform (`ASTAT`: Leben, Tempo, Gold, Dorf-Schaden, Abstand, Panzer); Hornsaurier, Panzersaurier und Stachelsaurier sind gepanzert.
+    Liste (`XD`): Welt 1 Velociraptor, Oviraptor, Protoceratops, Psittacosaurus, Coelophysis, Eoraptor, Herrerasaurus, Pinacosaurus, Leptoceratops, Struthiomimus, Ornithomimus, Mononykus, Troodon, Avimimus, Microraptor, Segnosaurus + Flieger Pteranodon, Dimorphodon, Rhamphorhynchus, Archaeopteryx · Welt 2 Baryonyx, Suchomimus, Sarcosuchus, Ouranosaurus, Lambeosaurus, Corythosaurus, Edmontosaurus, Maiasaura, Styracosaurus, Chasmosaurus, Centrosaurus, Pachyrhinosaurus, Kentrosaurus, Dacentrurus, Hypsilophodon, Tenontosaurus + Pterodactylus, Tapejara, Anhanguera, Pelagornis · Welt 3 Diplodocus, Apatosaurus, Camarasaurus, Mamenchisaurus, Sauroposeidon, Patagotitan, Dreadnoughtus, Supersaurus, Stegosaurus, Euoplocephalus, Nodosaurus, Edmontonia, Sauropelta, Gastonia, Shunosaurus, Amargasaurus + Dsungaripterus, Thalassodromeus, Hatzegopteryx, Nyctosaurus · Welt 4 Tarbosaurus, Albertosaurus, Daspletosaurus, Gorgosaurus, Acrocanthosaurus, Carcharodontosaurus, Mapusaurus, Torvosaurus, Megalosaurus, Concavenator, Deinocheirus, Sinoceratops, Pentaceratops, Kosmoceratops, Saurolophus, Zuniceratops + Tupuxuara, Caiuajara, Cearadactylus, Pterodaustro · Welt 5 Cryolophosaurus, Nanuqsaurus, Ugrunaaluk, Leaellynasaura, Antarctopelta, Abelisaurus, Rajasaurus, Aucasaurus, Skorpiovenator, Ekrixinatosaurus, Guanlong, Monolophosaurus, Sinraptor, Yangchuanosaurus, Pachycephalosaurus, Stygimoloch + Alanqa, Arambourgiania, Zhejiangopterus, Pterorhynchus.
+    **Rotation:** `M.extra` (neue Arten der Welt, nach Leben sortiert); `makeRound` mischt ab Runde 2 eine, ab Runde 6 zwei passend starke neue Arten zu den bekannten; neue Flieger erst ab Runde 8. Gesamtstärke ×1,1 (`XDIFF`). Neue `wv`: Welt 2 28 / Welt 4 26 / Welt 5 20 (Welt 1 und 3 unverändert). Bot: Welt 1 gewonnen 11 Leben, Welt 2 11, Welt 3 4, Welt 4 5, Welt 5 verliert (Runde 15–30, schwankt).
+21. **Spezialfähigkeiten für 30 der neuen Dinos (v0.18, Sandras Wunsch „heilen und so“)** – `ABIL` (Dino → Fähigkeit), `ABN` (Name + Farbe des Zeichens über dem Dino). Beim ersten Auftreten je Spiel kurze Ansage (z. B. „HEILT! Maiasaura“).
+
+    | Fähigkeit | Wirkung | Dinos |
+    | --- | --- | --- |
+    | Heilt | heilt andere Dinos in 30 px um 4 % alle 1,5 s (nicht andere Heiler; Bosse 1 %) | Maiasaura, Diplodocus, Ugrunaaluk |
+    | Regeneriert | heilt sich selbst 3 %/s (nicht während er brennt) | Baryonyx, Carcharodontosaurus, Skorpiovenator |
+    | Dicke Haut | nimmt 30 % weniger Schaden | Pinacosaurus, Sarcosuchus, Euoplocephalus, Deinocheirus |
+    | Schild | Schild mit 40 % der Leben schluckt Schaden zuerst (blauer Ring) | Stegosaurus, Kosmoceratops |
+    | Sprint | alle 4 s 1 s lang 2,2-fach schnell | Velociraptor, Daspletosaurus |
+    | Brüllt | alle 5 s: Dinos in 42 px 3 s lang +30 % Tempo | Corythosaurus, Amargasaurus, Acrocanthosaurus, Cryolophosaurus |
+    | Tarnung | etwa ⅓ der Zeit unsichtbar (halb durchsichtig), dann nicht angreifbar | Troodon, Microraptor, Nanuqsaurus |
+    | Brut | beim Tod schlüpfen 2 Jungtiere (halbe Leben) | Oviraptor |
+    | Unaufhaltsam | lässt sich nicht bremsen/betäuben, +15 % Tempo | Styracosaurus, Rajasaurus |
+    | Stampft | alle 6 s: Truppen in 38 px 1,5 s betäubt (greifen nicht an) | Dreadnoughtus, Patagotitan, Pachycephalosaurus |
+    | Sturzflug | Flieger tauchen alle 5 s für 1,2 s weg (nicht treffbar) | Pteranodon, Tapejara, Tupuxuara |
+    Neue `wv` dazu: Welt 1 8, Welt 5 15 (Rest wie v0.17). Bot: Welt 1 gewonnen 10, Welt 2 10, Welt 3 6, Welt 4 7, Welt 5 verliert am Frostzahn-Rex (mit Stärke 13 hatte er sogar die geheime Runde erreicht).
+22. **v0.19 (Sandras Wünsche):**
+    - **Anzeige verdeckt die Karte nie:** MENÜ, Ton, Gold, Map/Runde, Boss-Leiste und Tempo sitzen in einer **festen Leiste oben** (`#hud`, Höhe `--hudh`: quer 50 px, hochkant 96 px in 2 Zeilen). Die Karte (`#stage`) beginnt darunter; `calcSize`/`fit` rechnen mit der Höhe unter der Leiste (`hudH()`). Truppen-Leiste und Info-Fenster beginnen ebenfalls unter der Leiste. (Der runde Truppen-Knopf und das Info-Fenster liegen weiter über der Karte.)
+    - **Tempo-Regler:** Knopf „TEMPO x1 / x2“ rechts in der Leiste (`SPEED`); bei x2 wird `update()` pro Bild zweimal ausgeführt.
+    - **Große Boss-Leiste** in der Anzeige-Leiste, solange ein Boss lebt: „BOSS: NAME“, Lebensbalken, „Leben / Maximum“ (`updBoss`, `#bossbar`). Hochkant ersetzt sie den Map-Namen. Der kleine Balken über dem Boss entfällt.
+    - **Bosse sichtbar größer:** 1,6-fach gezeichnet (`BOSS_SC`), Trefferhöhe und Trefferzone wachsen mit (`d.bs`).
+23. **Hauptmenü v0.20 (Sandras Wünsche: schöner & lebendiger, Dorf-Ausbau, besser auf dem Handy, alle Knöpfe nebeneinander):**
+    - **Knöpfe nebeneinander** in einer Leiste unten (`#hnav` → `#hside` + `#hplay`): TRUPPEN, DORF, ERFOLGE, REKORDE. Quer: SPIELEN rechts daneben; hochkant: SPIELEN breit über der Knopf-Reihe. Logo mit Untertitel „STEINZEIT GEGEN DINOS“ wippt leicht.
+    - **Eigene Szene** statt der Startbildschirm-Szene (`hubLayout`, `hubBuild`, `renderHubScene`, Zustand `HS`): die Leinwand `#hcv` passt ihr Seitenverhältnis dem Bildschirm an (quer 200 px breit, hochkant 120 px), damit hochkant nichts leer bleibt. Abendhimmel mit funkelnden Sternen, Mond, Sternschnuppen, Vulkan mit Rauch, Brachiosaurus-Schatten in der Ferne, Flugsaurier-Schatten, Lagerfeuer mit Funken, Glühwürmchen. Grok läuft zwischen Höhle und Feuer, Bogenschütze auf dem Hochstand schießt anlaufende Dinos ab, Schwertkämpfer hält Wache, Bauer am Kornspeicher.
+    - **Dorf-Ausbau** (Knopf DORF, `VUP`, `SV.vil`, je 5 Stufen, bezahlt mit Knochen): Vorratslager +20 Startgold/Stufe (40/70/110/160/220), Palisade +2 Dorf-Leben/Stufe (50/90/140/200/270), Werkstatt Truppen −4 %/Stufe (60/100/150/210/280), Schmiede Ausbau −4 %/Stufe (wie Werkstatt), Kornspeicher Bauern +10 % Ernte/Stufe (wie Lager). Wirkung im Spiel über `VILB()`, `applyVil()` (beim Map-Start: `VHP`, `UNITS[k].cost` aus `cost0`), `nextUpg` (Rabatt auf `nextUpg0`), `farmG(u)`. Die Gebäude stehen sichtbar im Dorf der Szene (`VB`-Zeichnungen, ab Stufe 3/4 größer, Stufe 5 mit goldener Fahne; ab 10 Ausbaustufen ein zweites Zelt). Grünes „!“ am DORF-Knopf, wenn genug Knochen für einen Ausbau da sind.
+    - `VHP` ist jetzt variabel (20 + Palisade). Gold-Medaille und Erfolg „Ohne Kratzer“ = Sieg mit vollen Dorf-Leben (`best.f`, alte Spielstände: 20 Leben).
+24. **Helden (v0.21, Sandras Vorgaben):** Im Hauptmenü unter **HELDEN** einen Helden wählen (nur einer pro Map), neue mit **Knochen** freischalten. Jeder Held kämpft selbst, stärkt Truppen (Aura), hat eine **Spezial-Fähigkeit** (Knopf unten links im Spiel mit Ladekreis, Stufe und EP-Balken; PC: Taste E/Q) und steigt **im Spiel über Kills** von Stufe 1 bis 10 auf (nicht kaufbar; 1 EP je besiegtem Dino, 2 bei eigenem Kill, +30 bei Boss; Schwellen `XPT`). Aussehen wechselt mit der Stufe wie bei den Truppen: 1–3 Steinzeit, 4–6 Metall, 7–9 Hightech, 10 Zukunft (`heroEra`, `HDEF`, `heroSpr`). Alle Helden sind rot umrandet und laufen per Tippen.
+
+    | Held | Knochen | Kampf | Aura | Fähigkeit (Nachladen) |
+    | --- | --- | --- | --- | --- |
+    | Grok, der Häuptling | frei | Keule, ab Stufe 6 zwei Dinos | Truppen in 44 px bis +20 % Tempo | Kriegsschrei: alle Truppen 8–13 s +30 % Tempo, Dinos in der Nähe kurz betäubt (60 s) |
+    | Kira, die Schützin | 150 | Bogen → Pistole (St. 4, sehr schnell) → Scharfschützengewehr (St. 7, riesige Reichweite, durchschlägt Panzer) → Plasma-Gewehr (St. 10, 2 Ziele); trifft Flieger | Dinos in ihrer Reichweite nehmen bis +15 % Schaden | Meisterschuss: 3 Schüsse auf die stärksten Dinos, je 20 × Stufe (40 s) |
+    | Bruk, der Bärenkämpfer (Sandra: „muss sich sehr abheben“) | 200 | riesig im Bärenfell mit Bärenkopf und Pranken, trifft 2–4 Dinos; Bärenfell wird ab Hightech zur Mech-Rüstung | Truppen in 44 px bis +25 % Schaden | Bärenzorn: Erdstoß betäubt Dinos in 60 px (2 s, Bosse 0,7 s) + 10 × Stufe Schaden, dann 10 s Raserei (2× Schaden, 2,5× Tempo) (45 s) |
+    | Lira, die Sängerin | 300 | Schallwellen treffen alle Dinos um sie (auch Flieger); kann überall hin (auch Wasser/Lava) | ALLE Truppen auf der Karte bis +15 % Tempo | Kampflied: 50 s lang alle Truppen +50 % Schaden (Sandras Vorgabe), lädt 176–140 s |
+
+    Code: `HEROES`, `HERO_ORDER`, `heroStats(typ,stufe)`, `heroReset()` (bei Map-Start), `heroXP()`, `heroAbility()`, `heroTick(dt)` (Aura über `u.buf`/`u.dbuf`, Kira über `weakT/weakV`), `drawHero0`, `updHeroBtn`, Knopf `#hbtn`. Speicher: `SV.heroes`, `SV.hero`. Die Hauptmenü-Szene zeigt den gewählten Helden.
+    Nebenbei behoben: seltener Zeichenfehler im Startbildschirm („drawImage not of type“) – negativer Bildzähler bei großen Zeitwerten (`%2` → `&1`).
+25. **v0.22 (Sandras Wünsche):**
+    - **Knochen-Anzeige** jetzt auch auf dem Startbildschirm (oben links, „100 KNOCHEN“) und in der Map-Auswahl (oben rechts); im Hauptmenü mit Wort „KNOCHEN“. Alle Anzeigen haben die Klasse `bonesn` und werden über `updBones()` (bei jedem `show()`) aktualisiert. Achtung: Die Klasse `bn` gehört der Boss-Leiste.
+    - **10 neue Maps, je 2 pro Schwierigkeit** (jetzt 15 Maps). Neue Map-Felder: `w` = Schwierigkeit/Dino-Welt 0–4 (bestimmt Dinos, Boss, Startgold `START_GOLD[M.w]`, Jungtiere `BABY[M.w]`, neue Arten `extra`) und `pal` = eigene Bodenfarben (`TH`: meadow, canyon, savanna, swamp, pinewood, ash, tundra); `theme` bleibt das Grund-Thema (Bodenmuster, Teilchen, Musik, Ladebildschirm). Die alten 5 Maps behalten Index 0–4 (Speicherstand, Erfolge, geheime Runde nur in Map-Index 4).
+
+      | Schwierigkeit | Neue Maps (Index) | Wege |
+      | --- | --- | --- |
+      | Leicht | Grüne Wiese (5), Rote Schlucht (6) | je 1 Eingang |
+      | Mittel | Savannen-Tümpel (7, Wasserloch), Flussufer (8, Teich) | je 1 Eingang |
+      | Schwer | Nebelsumpf (9), Tannenhain (10) | je 2 Eingänge |
+      | Sehr schwer | Aschefeld (11, Vulkan oben rechts), Feuerschlucht (12, Vulkan unten links) | 1 / 2 Eingänge |
+      | Extrem | Frosttundra (13, gefrorener See), Eispass (14, Dorf links) | je 2 Eingänge |
+    - **Map-Auswahl nach Schwierigkeit gruppiert** mit Überschriften (Sterne + LEICHT … EXTREM), 3 Karten je Reihe am PC, neue Maps mit „NEU“. Map-Nummern folgen der Anzeige-Reihenfolge (`mapNo(i)`, auch im Spiel, Ladebildschirm und bei REKORDE).
+    - Bot-Ergebnis (Held Grok): Leicht 20/20 Leben, Mittel 12/13, Schwer 6/6, Sehr schwer 8/8, Extrem: Tundra verlor am Boss (danach Stärke 15 → 14), Eispass 3 Leben.
+26. **v0.23 (Sandras Wünsche):**
+    - **Held platzieren statt steuern:** Eintrag „HELD“ ganz oben in der Leiste (`data-k="hero"`, `bName/bCost/bIcon`), ziehen oder antippen + Karte antippen; `hero.placed`, Einfallen mit Staub (`hero.drop`). Vorher kämpft er nicht, sammelt keine EP, Fähigkeits-Knopf versteckt. Antippen des Helden öffnet das Info-Fenster mit Stufe, EP, Werten und Fähigkeits-Knopf (kein Verkaufen). Tippen auf freie Karte bewegt nichts mehr (`moveTo`/WASD entfernt).
+    - **Truppen nach Preis sortiert** (`avail()`; gleicher Preis → Knochen-Preis), auch im Hauptmenü unter TRUPPEN.
+    - **Truppen-Leiste größer:** immer 2 Spalten, große Bilder (Handy 80 px, quer 68 px, PC 96 px), scrollbar (`touch-action:pan-y` – senkrecht wischen scrollt, zur Seite ziehen platziert).
+    - **Die 10 neuen Maps komplett neu**, damit keine Map einer anderen gleicht: eigene Bodenmuster (`PATS[pal]`), eigene Deko (`D.flower, baobab, grass, mesa, bigshroom, shroomsmall, shell, driftwood, obsrock, stalag, glowcrystal, mammoth`), eigene Wegformen, eigener Ladebildschirm (`LSCENE[pal]`).
+
+      | Stufe | Map (Index) | Besonderheit | wv[0] |
+      | --- | --- | --- | --- |
+      | Leicht | Blumenwiese (5) | Spirale, Dorf in der Mitte | 8 |
+      | Leicht | Strandbucht (6) | Meer unten, schräger Zickzack | 8 |
+      | Mittel | Savanne (7) | großes W aus Schrägen, Baobabs | 20 |
+      | Mittel | Rote Felsenstufen (8) | Treppe, rote Gesteinsschichten, Tafelberge | 13 |
+      | Schwer | Pilzwald (9) | 2 Eingänge, Wege kreuzen sich (X), Riesenpilze, dunkel | 24 |
+      | Schwer | Moor (10) | Eingänge oben + unten, trüber Tümpel (`wcol`, `noGrass`) | 28 |
+      | Sehr schwer | Aschewüste (11) | Blitz-Zickzack, graue Asche, Dampfquellen | 26 |
+      | Sehr schwer | Lavafall (12) | Vulkan oben Mitte, Lava senkrecht, 2 Brücken, Obsidian | 22 |
+      | Extrem | Frosttundra (13) | Eingänge links + rechts, Dorf unten Mitte, Mammutknochen | 10 |
+      | Extrem | Eishöhle (14) | dunkle Kristallhöhle, leuchtende Risse | 8 |
+      Bot (ohne Held): Leicht 20/20, Savanne 9, Felsen ≈ 4–10, Pilzwald 4, Moor ≈ 2–6, Aschewüste 8, Lavafall 8, Tundra 1, Eishöhle verliert am Boss (wie der Gletscher).
+    - **Gesamt-Check:** veraltete Texte korrigiert (Tipps, Flieger-Hinweis „nur Bogenschützen“, Start-Hinweis), lange Einleitungen in den Menü-Fenstern gekürzt, Knochen im Fenster-Kopf, Rekord-Text kürzer, Sterne im Spiel nach Schwierigkeit (vorher falsch bei neuen Maps).
+    - **5 Verbesserungen:** Design: (1) Menü – Medaille auf jeder geschafften Map-Karte + „GESCHAFFT x/15“ mit Balken in der Map-Auswahl, (2) Menü – Glanz-Animation über PLAY/SPIELEN, wackelnde Symbole, Karten in Fenstern gleiten nacheinander herein, (3) Spiel – **Vorschau der nächsten Runde** in jeder Pause (Dino-Bilder, „FLIEGER“, Boss rot leuchtend; `#nextr`, `updNext`). Spiel: (4) **LOS!-Knopf** in der Pause startet die Runde sofort, Bonus = 3 Gold je übrige Sekunde, (5) **Zielwahl** je Truppe im Info-Fenster: ERSTER / STÄRKSTER / LETZTER (`u.tm`, `TM`, `TMS` in `frontDino(s)`; nicht bei Bauer, Kräuterfrau, Trommler, Maler, Fallen, Reiter, Schamanin, Pilze, Bienen).
+27. **Profile + Online-Speicher (v0.24, Sandras Wunsch):** Vor dem Hauptmenü kommt das **Anmeldefenster** (`#login`): Tab NEUES PROFIL (Name 3–12 Zeichen, **4-stellige PIN**, eins von **22 Profilbildern**) und Tab ANMELDEN (Name + PIN); darüber die Profile „AUF DIESEM GERÄT“ zum direkten Weiterspielen. Der alte Spielstand (`uw_save`) wird ins erste Profil übernommen.
+    - Lokal: `uw_profiles` = {active, list:{name_key:{name,pin,av,online}}}, Spielstand je Profil unter `uw_save:<name_key>` (`saveKey()`, `normSave()`); `SV.t` = Zeitpunkt des Stands (wird in `save()` gesetzt).
+    - Online (**Supabase**): `CLOUD={url,key}` oben im Profil-Teil von `index.html` – leer = nur lokal. Aufrufe nur über die RPC-Funktionen `uw_register`, `uw_login`, `uw_save` aus `supabase-setup.sql` (Tabelle `uw_players` von außen gesperrt, PIN mit bcrypt, nach 5 falschen PINs 15 Min. Sperre, jeder Name nur einmal, ein älterer Stand überschreibt nie einen neueren). Lokal getestet mit Postgres 16.
+    - Abgleich: `save()` → nach 4 s `pushCloud()`; beim Betreten des Hauptmenüs `pullCloud()` (neuerer Online-Stand wird übernommen, sonst hochgeladen); beim Verlassen der Seite sofort (`keepalive`). Nie mitten im Spiel übernommen. Bei gleichzeitigem Spielen auf zwei Geräten gewinnt der zuletzt gespeicherte Stand.
+    - Hauptmenü oben links: Profilbild, Name, Punkt für den Speicherstatus (grün online, gelb speichert, rot Fehler, grau nur Gerät), Stammes-Level. Antippen → Fenster PROFIL (Bild ändern, ONLINE SICHERN für reine Geräte-Profile, PROFIL WECHSELN, NEUES PROFIL, VON DIESEM GERÄT ENTFERNEN).
+    - Profilbilder `AVS` (4 Helden, 8 Truppen, 10 Dinos), Farben `AVBG`, `avatarURL(i)`.
+    - **Eingerichtet (17.12.2026):** Sandras bestehendes Supabase-Projekt „Dino data“ (kostenloses Konto erlaubt nur 2 Projekte), URL `https://cyeyuhpymdfgkcwgzrhd.supabase.co`, publishable key steht in `CLOUD`. `supabase-setup.sql` ist dort ausgeführt; geprüft: `uw_login` antwortet, Tabelle `uw_players` und `uw_check` sind von außen gesperrt (401), das Spiel erreicht den Speicher aus dem Browser. Den geheimen Schlüssel (`sb_secret_…`/service_role) niemals in die Seite. Die PIN liegt auf dem Gerät im Klartext (für automatisches Speichern) – für ein Kinderspiel vertretbar. Kostenlose Supabase-Projekte pausieren nach etwa 1 Woche ohne Nutzung (im Dashboard „Restore“).
+16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
+13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
+
+    | Truppe | Stufe 2 | Pfad A (Stufe 3 / 4 / 5) | Pfad B (Stufe 3 / 4 / 5) |
+    | --- | --- | --- | --- |
+    | Bogenschütze | Metallbogen: Reichweite 3,5 Felder · 60 | **Schnellschütze:** Stahlbogen 0,7 s · 110 / Laserbogen 0,5 s · 180 / Doppel-Laser 0,4 s + 2 Pfeile auf 2 Dinos · 320 | **Scharfschütze:** Zielfernrohr 2 Schaden · 110 / Plasmapfeil 3 Schaden + 4,5 Felder · 200 / Panzerbrecher 5 Schaden, durchschlägt Panzer · 350 |
+    | Bauer | Metallhacke: 15 Gold · 60 | **Großbauer:** Maschinenpflug 25 Gold · 120 / Hydrokultur 40 · 220 / Goldfabrik 70 · 400 | **Schnellernte:** Erntemaschine alle 4,5 s · 120 / Ernte-Roboter 3,5 s + 20 Gold · 220 / Nano-Ernte 2,5 s + 25 Gold · 400 |
+    | Steinwerfer | Eisenarm: Reichweite 46 · 80 | **Felsbrocken:** Eisenkugel 3 Schaden, Radius 18 · 150 / Plasmakugel 5 · 240 / Meteor-Kanone 8, Radius 22 · 400 | **Schleuder:** Schleudermaschine alle 1,4 s · 150 / Flak-Schleuder 1,1 s + trifft Flieger · 240 / Plasma-Hagel 0,7 s · 400 |
+    | Schwertkämpfer | Bronzeklinge: 3 Schaden · 70 | **Wirbelschlag:** Stahl-Doppelhieb 2 Dinos · 130 / Energie-Wirbel 3 Dinos + 4 Schaden · 220 / Plasma-Sturm alle in Reichweite + 5 Schaden · 380 | **Riesenschwert:** Titanklinge 5 Schaden · 130 / Energieklinge 8 · 220 / Bossbrecher 12 + doppelt gegen Bosse · 380 |
+    | Dino-Reiter | Metallsattel: alle 6,5 s · 100 | **Wilder Ritt:** Turbo-Ritt rammt 2 · 180 / Stampede-Motor 3 + 9 Schaden · 280 / Robo-Herde 5 + 12 Schaden · 450 | **Schwerer Reiter:** Panzerhelm 12 Schaden · 180 / Cyber-Reiter 20 + alle 5 s · 280 / Donner-Mech 35 · 450 |
+
+    **Aussehen – mit jedem Ausbau futuristischer (Sandras Wunsch):** Die Stufen heißen Zeitalter und stehen im Info-Fenster („STUFE 4 · HIGHTECH“).
+    1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
+14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
+
+## Aktueller Stand (v0.24)
+
+- Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
+- 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
+- Hochkant dreht sich die Map (Koordinaten werden getauscht); Truppen und Grok bleiben dabei erhalten.
+- Gold: Startgold je Map, Belohnung je Dino-Art (siehe Tabellen). Truppen verkaufen bringt 60 % zurück.
+- Ungültige Plätze zeigen ein rotes X und kurz den Grund. Am PC folgt eine Vorschau der Maus.
+- Antippen einer Truppe öffnet das Info-Fenster (siehe 12) und zeigt die Reichweite als grauen Kreis (beim Reiter die Route). Jede Truppe zählt ihre besiegten Dinos (`kills`), der Bauer sein geerntetes Gold (`earned`). Jede Truppe hat `lvl`, `path`, `spent`, `multi`.
+- Im Antipp-Modus (Truppe antippen statt ziehen) wird der runde Knopf zu einem roten X zum Abbrechen.
+- **Runden-System (v0.9):** Jede Map hat `roster` (Dinos von schwach nach stark), `boss` und `wv` = [Stärke Runde 1, Zuwachs je Runde, Boss-Faktor, Steilheit]. `makeRound(n)` stellt die Runde zusammen: Anzahl wächst langsam (≈ 4 → 25, Compsognathus als Schwarm ×3, Flieger ×½), die Stärke kommt über zähere Dinos (`mul` = Rundenstärke / Leben aller Dinos). Flieger werden nur mit √mul zäher (nur Bogenschützen treffen sie). Gold pro Dino wächst mit √mul. Runde 30 = 2 stärkste Arten als Begleiter + Boss.
+
+  | Map | roster | Boss | wv |
+  | --- | --- | --- | --- |
+  | 1 Dünental | Dodo, Compsognathus, Gallimimus, Parasaurolophus | Raptor | 12 / 0,3 / 0,9 / 1,7 |
+  | 2 Oase | Iguanodon, Dilophosaurus, Utahraptor, Argentavis, Triceratops | Deinosuchus | 18 / 0,3 / 0,8 / 1,7 |
+  | 3 Wald | Ankylosaurus, Brontosaurus, Brachiosaurus, Argentinosaurus | T-Rex | 20 / 0,3 / 2 / 1,7 |
+  | 4 Vulkan | Therizinosaurus, Yutyrannus, Quetzalcoatlus, Spinosaurus, Giganotosaurus | Glutzahn-Rex | 22 / 0,3 / 1,2 / 1,7 |
+  | 5 Gletscher | Carnotaurus, Ceratosaurus, Majungasaurus (Panzer), Allosaurus | Frostzahn-Rex | 34 / 0,3 / 1,6 / 1,7 |
+
+  **Balance-Test v0.9** (Bot baut 12 Truppen in fester Reihenfolge auf die Plätze mit der meisten Weg-Abdeckung und baut danach immer das billigste Upgrade aus, Pfade abwechselnd): Welt 1 gewonnen mit 20 Leben (Raptor besiegt), Welt 2 mit 12 (Deinosuchus kommt durch), Welt 3 mit 10 (T-Rex kommt durch), Welt 4 mit 2 (ein paar Flugsaurier + Glutzahn-Rex kommen durch), Welt 5 „Extrem“: der Bot übersteht alle Runden und verliert erst am Frostzahn-Rex. Eine Map dauert so 15–27 Min. Spielzeit.
+- **Grundwerte der Dinos** (werden pro Runde mit `mul` multipliziert). Welt 1:
+
+  | Dino | Rolle | Leben | Tempo | Gold | Dorf-Schaden |
+  | --- | --- | --- | --- | --- | --- |
+  | Dodo | Anfänger, langsam | 3 | 13 | 3 | 1 |
+  | Compsognathus | Schwarm (6–10 dicht hintereinander) | 1 | 24 | 1 | 1 |
+  | Gallimimus | schnell | 3 | 34 | 4 | 1 |
+  | Parasaurolophus | groß, zäh | 14 | 11 | 10 | 2 |
+  | Raptor (Boss) | Boss, gelber Lebensbalken, Ansage | 70 | 19 | 60 | 6 |
+
+  Welt 2–4 (Rolle: P = Panzer, F = Flieger, B = Boss):
+
+  | Welt | Dino | Rolle | Leben | Tempo | Gold | Dorf-Schaden |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | 2 | Iguanodon | Grundtyp | 6 | 14 | 5 | 1 |
+  | 2 | Utahraptor | schnell | 5 | 30 | 6 | 2 |
+  | 2 | Dilophosaurus | Gruppe | 6 | 22 | 4 | 1 |
+  | 2 | Triceratops | P | 13 | 11 | 12 | 2 |
+  | 2 | Argentavis | F | 7 | 24 | 6 | 1 |
+  | 2 | Deinosuchus | B | 110 | 11 | 100 | 8 |
+  | 3 | Ankylosaurus | P | 14 | 10 | 9 | 2 |
+  | 3 | Brachiosaurus | Riese | 24 | 8 | 14 | 3 |
+  | 3 | Brontosaurus | Riese | 20 | 9 | 12 | 3 |
+  | 3 | Argentinosaurus | größter Riese | 36 | 7 | 20 | 4 |
+  | 3 | T-Rex | B | 150 | 13 | 150 | 10 |
+  | 4 | Spinosaurus | zäh | 14 | 15 | 14 | 3 |
+  | 4 | Giganotosaurus | sehr zäh | 22 | 14 | 18 | 4 |
+  | 4 | Therizinosaurus | flott | 9 | 20 | 10 | 2 |
+  | 4 | Yutyrannus | flott | 10 | 18 | 10 | 2 |
+  | 4 | Quetzalcoatlus | F | 9 | 24 | 10 | 2 |
+  | 4 | Glutzahn-Rex | B (eigener Hybrid) | 240 | 12 | 200 | 12 |
+
+  **Regeln:** Panzer nehmen von Pfeilen nur halben Schaden (graue Funken). Flieger folgen dem Weg in der Luft (Schatten am Boden); nur Bogenschützen treffen sie (Steine, Schwert und Reiter nicht). Beim ersten Flieger und bei jedem Boss erscheint eine rote Ansage.
+  **Startgold je Map:** 150 / 200 / 250 / 300 / 350. Quetzalcoatlus hat seit v0.9 Grundleben 7 (vorher 9).
+- **Welt 5 (v0.10):**
+
+  | Dino | Rolle | Leben | Tempo | Gold | Dorf-Schaden |
+  | --- | --- | --- | --- | --- | --- |
+  | Carnotaurus | schnell, Hörner | 10 | 24 | 10 | 2 |
+  | Ceratosaurus | Nasenhorn, Rückenzacken | 14 | 17 | 12 | 2 |
+  | Majungasaurus | P (Panzer), Stirnknubbel | 18 | 14 | 14 | 3 |
+  | Allosaurus | groß, rote Augenkämme | 26 | 15 | 20 | 4 |
+  | Frostzahn-Rex | B, eigener Eis-Hybrid | 280 | 12 | 250 | 14 |
+- **Platzieren per Drag & Drop:** Runder Knopf → Leiste öffnet sich → Truppe festhalten, auf die Karte ziehen, loslassen. Beim Ziehen klappt die Leiste zu; Vorschau mit Reichweite und grün/rot; am Handy schwebt die Figur 40 px über dem Finger (`DRAG_LIFT`). Antippen, dann auf die Karte tippen geht weiterhin. Beim Start einer Map ist die Leiste offen.
+- **Ladebildschirm** nach PLAY: Grok rennt vor dem Raptor weg, Fortschrittsbalken („Zeichne Map 3 · Wald“), zufälliger Tipp, mindestens 1,4 Sek. sichtbar.
+- Behoben: Wer in der Map-Auswahl sehr schnell eine Map antippte, bekam manchmal eine andere Map (Vorschaubilder überschrieben die laufende Map).
+- Dorf-Lebensbalken über der Höhle (grün → gelb → rot, blinkt bei wenig Leben, wackelt bei Treffer) und Verloren-Bildschirm.
+- **Animationen (v0.12):**
+  - **Map-Ladebildschirm** je Map in deren Farben (Dünen-Abend, Oase am Tag mit Palmen, Wald mit Tannen, Vulkan mit Glut, Gletscher mit Schnee), Grok wird vom **Boss dieser Welt** gejagt, Schritte „Zeichne das Gelände … Die Dinos wittern dich …“, mindestens ≈ 1,7 Sek. Auch NOCHMAL geht über diesen Bildschirm.
+  - **Überblendungen** (`fadeTo`) zwischen Start, Laden, Auswahl und Spiel.
+  - **Spielwelt:** Dinos wippen beim Laufen, Flieger schweben auf und ab, besiegte Dinos kippen um und verblassen (Flieger stürzen ab). Truppen atmen leicht, fallen beim Platzieren von oben herein (Staub + kleines Wackeln), Ausbau zeigt einen Lichtstrahl mit Ring in Pfadfarbe. Grok atmet im Stand und wirbelt beim Laufen Staub auf. Wolkenschatten ziehen über die Karte, Vogelschwärme fliegen vorbei (nicht auf dem Vulkan), Wasser glitzert in Wellen, Funken steigen vom Lagerfeuer, Steine werfen Schatten. Der Bildschirm wackelt bei Boss-Auftritt, Boss-Sieg und Treffern am Dorf (aus, wenn das Gerät „Bewegung reduzieren“ eingestellt hat).
+  - **Oberfläche:** Map-Karten gleiten nacheinander herein, Knöpfe geben beim Drücken nach, Info-Fenster/Hinweise/Ende-Fenster springen auf, das Gold hüpft bei Gewinn, **große Ansagen in der Mitte** („RUNDE 5“, „BOSS!“ mit Name, „GEHEIME RUNDE!“), die nach 0,9 Sek. verschwinden.
+
+## Aufbau von `index.html`
+
+- **Koordinaten:** Raster 24 × 14 Kacheln à 16 px → Spielfläche 384 × 224 px, per CSS hochskaliert (`image-rendering: pixelated`). Hochkant wird x/y getauscht (224 × 384).
+- **`MAPS`:** je Map `paths` (Wegpunkte in Kacheln, Start außerhalb des Rands), `village`, `theme`, `seed`, `roster`, `boss`, `wv`, optional `water`, `lake`, `volcano`, `lava`, `specials`, `decos` (Anzahl und Gewichtung der Deko-Typen; die Anzahl wird für die größere Vollbild-Fläche hochgerechnet).
+- **Vollbild:** `calcSize(portrait)` macht die Karte so breit/hoch wie der Bildschirm; `MX`/`MY` = Rand um die 24×14-Spielfläche, `tp()` rechnet Kacheln in Pixel inkl. Rand. `extendTo()` verlängert Wege (und das Lava-Ende) bis über den Bildschirmrand. `NOMARGIN` für die Vorschaubilder. `fit()` füllt den Bildschirm (cover), `rebuildKeep()` zeichnet bei Drehen/Größenänderung neu und behält Truppen und Grok an ihrem Platz. `goFull()` = Browser-Vollbild bei PLAY.
+- **Runden:** `ROUNDS`, `SECRET_MAP` (= 4, Welt 5 hat die geheime Runde 31), `GAP` (Abstand je Dino-Art), `budget(n)`, `makeRound(n)`, `spawnTick` (Warteschlange `wave.q`), `startRound`, `endRound`, `updateRound` (HUD `#rnd`), `winGame(art)` mit `'legend'` (Nachtstachel besiegt) / `'escaped'` (entkommen) / normal.
+- **`TH`:** Farbpaletten je Thema. **`D`:** Deko-Zeichenfunktionen (Bäume, Felsen, Höhle, Zelte …).
+- **`build(keep)`:** zeichnet die Map pixelweise in den Cache, setzt `blocked` (Wasser/Lava/Vulkan), platziert Deko, füllt `OBST` (Hindernisse fürs Platzieren). `keep=true` behält Truppen und Gold.
+- **Sprites:** Zeichenketten-Arrays + Palette → `paint()`, danach `outline()` (Grok mit roter Umrandung), `flipC()` für Blickrichtung links.
+- **`UNITS` / `ORDER`:** Werte der 5 Truppen. `makeUnit`, `canPlace`, `tryPlace`, `sellSel`.
+- **Dinos:** `DSPR` (Pixel-Zeichenketten je Dino, 2 Bein-Bilder; Flieger mit `fly:1` haben 2 ganze Flügelschlag-Bilder in `legs` und sind von oben gezeichnet) → `DS` (fertige Bilder, auch gespiegelt und weiß für Treffer). `DINOS` = Werte. `spawnDino`, `spawnTick` arbeiten den `plan` der Map ab: `[Dino, Anzahl, Abstand, Pause danach]`. Größere Dinos werden automatisch höher getroffen (`hy`) und haben größere Trefferzonen.
+- **Flieger:** folgen `PATHS` wie alle anderen (`pathOf(d)`), `FLY_ALT` = Flughöhe beim Zeichnen, `jit` = kleine seitliche Abweichung. `frontDino(…, air)` – nur der Bogenschütze übergibt `air=true`.
+- **Drag & Drop:** `drag`, `dragPos`, `endDrag`, Bild `#dragimg`, Listener auf `bar` (pointerdown) und `window` (pointermove/up/cancel).
+- **Spiel-Layout:** `#stage` (Karte, ganzer Bildschirm, Randfarbe = Bodenfarbe der Map), `#hud` (schwebend), `#tip` (unten), `#bar` (Seitenleiste, Klasse `open`), `#tbtn` (runder Knopf), `setPanel(offen)`. `fit()` skaliert die Karte so groß wie möglich ohne Abschneiden.
+- **Laden:** `startLoading()` (Schrift + Vorschaubilder Map für Map, Fortschritt in `#lfill`), `loadMap(i)` (Map-Ladebildschirm, baut die Map und ruft `startMap(i,true)`), `renderLoad()` mit `LSCENE`/`setLoadScene()`, `fadeTo(fn)` + `#fade` für Überblendungen.
+- **Hauptmenü & Speicherstand:** `SV` (`loadSave`/`save`, Schlüssel `uw_save`: `xp`, `bones`, `best[map]={r,w,l,legend}`, `ach`, `st`), `lvlOf`, `ACH` + `checkAch()` (jede Sekunde im Spiel), `recordGame(gewonnen,art)` (einmal pro Spiel, `gameRecorded`), `medalOf`, `recText`, `renderHub`, `openPanel('troops'|'ach'|'rec')`, `goHub()`. Bildschirm `#hub` mit `#hcv` (nutzt `renderTitle(dt,hctx)`).
+- **Neue Truppen:** `NT` (Aussehen: Kopf, Haare, Kleidung, `top`/`prop`-Zeichnung), `NBODY`/`NHEAD`, `mkNew()` (Bau-Funktion für `LOOK`), `MAT` (Fellmatte als Sockel), `CAT`. Werte in `UNITS`, Ausbau in `UPG`, `NEWORDER`, `BONES` (Knochen-Preis), `avail()` (freigeschaltete Truppen), `buildBar()`. Verhalten: `newUnitTick()`, `pickTargets()`, `shoot()` (Geschoss-Arten `spear`, `sling`, `fire`, `eagle`, `harpoon`), `kindHit()`, `traps`, `boomers`. Wirkungen auf Dinos: `slowT/slowV`, `weakT/weakV`, `burnT/burnD`, `stunT`. Trommler/Maler-B setzen pro Bild `u.buf`/`u.dbuf`; alle Abklingzeiten laufen mit `dt*u.buf`. `hitDino(d,dmg,pfeil,quelle,leise)`. Speicherstand: `SV.unl`, `SV.gift`.
+- **Sound:** `AU` (AudioContext, Busse `master`→Kompressor, `mus` mit Echo, `fx`; `mode` 0/1/2, gespeichert als `uw_ton`), `initAudio()` (erst beim ersten Tippen auf PLAY oder den Ton-Knopf – Browser erlauben Ton erst nach einer Berührung), `tone()`/`noise()` als Instrumente, `SFX` (Name → [Mindestabstand, Klang]) + `sfx(name)`, `SONGS` (je Lied Tempo, Grundton, Tonleiter, Melodie-Klang, Trommel-/Bass-Muster als „x...“-Text; Melodie wird aus `seed` erzeugt) + `playMusic(name)` und ein Sequenzer per `setInterval`. Musik pausiert, wenn der Tab im Hintergrund ist. Knöpfe `.snd`, `cycleSnd()`, `renderSnd()`. Klick-Klang für alle Knöpfe außer Truppen-Leiste und Ausbau (die haben eigene Klänge).
+- **Animationen:** `corpses`/`drawCorpse`, `clouds`/`CLOUDS`, `birds`, `anim.wave`, `shake(t,a)`/`shakeT` (beachtet `RM` = Bewegung reduzieren), `u.drop` (Einfallen), Effekt `beam` (Ausbau-Lichtstrahl), `banner(html,klasse)` + `#banner` für die großen Ansagen, `#gold.bump`.
+- **Dorf:** `VIL` (Position), `vhp`/`VHP`, `hurtVillage`, `loseGame`, `drawVillageBar`, Overlay `#over`.
+- **`update(dt)`:** Grok, Partikel, Dino-Spawn und -Bewegung entlang `PATHS`, Truppenlogik, Pfeile und Steine (Flugbahn mit Vorhalt), Effekte.
+- **`render()`:** Cache, Effekte, nach y sortierte Figuren, Projektile, Lebensbalken, Goldzahlen (eigene 3×5-Pixelziffern).
+- **Bildschirme:** `show('start'|'load'|'select'|'game')`, `startMap(i)`, Vorschaubilder über `startLoading()`.
+- **Info-Fenster:** `#info`, `renderInfo()` (alle 0,3 Sek. aktualisiert, solange offen), `unitStats(u)`, `DESC`. `showSel()` zeigt/versteckt es je nach `sel`. Die Ausbau-Knöpfe (`#iupg`) werden nur neu gebaut, wenn sich Stufe, Pfad oder „genug Gold“ ändert – sonst gingen Antipper verloren.
+- **Ausbau:** `UPG` (Daten je Truppe: `l2`, `a`, `b`), `PCOL` (Pfadfarben), `nextUpg(u,pfad)`, `buyUpg(pfad)` (übernimmt die neuen Werte mit `Object.assign`). Fähigkeiten: `multi` (Bogen: Pfeile auf mehrere Dinos, Schwert: mehrere Treffer, Reiter: mehrere Rammstöße), `pierce` (Panzer egal), `air` (Steinwerfer trifft Flieger), `bossX` (Schaden gegen Bosse). `frontDinos()` liefert die vordersten n Dinos.
+- **Aussehen der Stufen:** `unitSpr(typ,stufe,pfad)` baut die Figuren-Bilder je Stufe/Pfad (Cache `SPRC`) über `LOOK` (je Truppe: Bau-Funktion `mkArcher`/`mkFarmer`/…, Kleidungs- und Kopfschmuck-Zeichen, Helm-, Augen-, Schulter-, Gürtel- und Antennen-Position), `weaponFor()` (Waffenfarben je Stufe, an die Bau-Funktionen als `w`), `PCLOTH`, `NEON` (Pfadfarben), `CHROME`, `ERA` (Zeitalter-Namen). `baseOf()`/`metalize()` machen ab Stufe 4 Metall-Sockel mit Neon-Lichtern (`BASE_ACC`). Geschosse mit `neon` werden als Laser/Plasma gezeichnet. `iconFor(typ,stufe,pfad)` liefert das Bild fürs Info-Fenster. `drawRank()` = Stufen-Punkte, goldene Kontur bei Stufe 5 über `DI()`/`GLOW`/`goldOf()`.
+- Schrift: „Press Start 2P“ von cdn.jsdelivr.net.
+
+## Offen / nächste Schritte
+
+1. Alle Welten, Bosse und das Easter Egg sind fertig. Nächstes nach Sandras Wunsch (siehe unten).
+3. Runden-System ist fertig (30 Runden), LOS!-Knopf mit Bonus seit v0.23. Map-Dauer (15–27 Min.) nach Testspielen prüfen.
+4. Helden: Grok, Kira, Bruk, Lira sind drin (siehe 24). Weitere Helden nach Sandras Wunsch; Balance nach Testspielen.
+5. Die 16 neuen Truppen sind drin (siehe 18). Ihre Balance ist nur grob getestet (jede einzeln auf Stufe 5) – nach Sandras Testspielen anpassen. Offen: ob man sie lieber sofort statt über Knochen haben soll.
+6. Balancing nach Testspielen, Spieltitel bestätigen. Sound/Musik (v0.13) hat Sandra angehört und für gut befunden.
+
+## Abweichungen vom Konzept-Doc
+
+Das Doc wurde vor der Umsetzung geschrieben. Es nennt andere Maps (Grünes Tal, Nebelsumpf, Feuerberg, Eisgletscher, Große Höhle), Feuersteine als Währung und andere Turmtypen (Steinschleuderer, Speerwerfer, Feuerstelle, Katapult, Schamane). **Umgesetzt und gültig sind die Maps, das Gold und die fünf Truppen aus dieser Datei.** Weiterhin brauchbar aus dem Doc: Häuptlinge, Belohnungssystem, Leben, Wellen.
