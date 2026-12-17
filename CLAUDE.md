@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 17.12.2026 · Version 0.27 · Arbeitstitel „Urzeit-Wacht“
+Stand: 17.12.2026 · Version 0.28 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -15,7 +15,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.27 |
+| `index.html` | das komplette Spiel, Version 0.28 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 
@@ -186,6 +186,12 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     - **AUTO-Knopf** in der Anzeige (quer unter RUNDE, hochkant neben TEMPO; `AUTO`, gespeichert als `uw_auto`, Standard AUS). **AUS:** Nach jeder Runde wartet das Spiel, bis man **LOS!** drückt (Vorschau der nächsten Runde bleibt stehen, kein Bonus). **AN:** Die nächste Runde startet nach 4 s von selbst; LOS! startet sofort mit Bonus (3 Gold je übrige Sekunde). Logik in `spawnTick` (`AUTO||wave.t<=0`).
     - **Leiste schließt beim Tippen daneben:** Ist die Truppen-Leiste offen, schließt jedes Tippen außerhalb von Leiste und rundem Knopf sie (Listener auf `pointerdown` in der Capture-Phase); ein Tipp auf die Karte macht dann sonst nichts. Platzieren funktioniert wie vorher (Leiste ist dabei ja ausgeblendet).
     - **Sieg-Bildschirm „DU HAST ES GESCHAFFT!“** mit Hinweis und Knopf **UNENDLICH WEITER** (auch nach Legendär/entkommen). **Unendlich-Modus** (`endless`): Runden gehen über 30 hinaus („RUNDE 37 · ENDLOS“), Zusammensetzung wie Runde 29, Stärke wächst weiter mit `budget(n)` × 1,045^(n−30), bis 40 Dinos je Runde, jede 10. Runde ein Boss mit Begleitern. Am Ende (Dorf fällt oder MENÜ): `recordEndless()` – 3 Knochen + 15 EP je geschaffter Zusatzrunde, Bestwert `best[map].e` (bei REKORDE und auf der Map-Karte als „Endlos R…“). Stärke (Wald): R29 2084 · R31 2420 · R35 3499 · R40 (Boss) 6802 · R50 15148 · R60 31669.
+31. **Balance + Effekte (v0.28, Sandras Wünsche „zu schnell Gold, Bauern overpowered, zu schnell Stufe 5“):**
+    - Gold pro Dino ×0,66 (vorher 0,7), Rundenbonus 5 + 1,9 × Runde. **Bauer** 80 Gold, alle 7 s 8 Gold (Ausbau: 11 / Großbauer 15·22·35 / Schnellernte 5,5 s · 4,5 s+12 · 3,5 s+14).
+    - Ausbau teurer je Stufe (`TIER_MUL`: Stufe 3 ×1,1, 4 ×1,3, 5 ×1,8) – dafür **stärker** (`buffUpg`: Stufe 2 +10 %, 3 +15 %, 4 +30 %, 5 +50 % auf Schaden, Brand, Betäubung, Schwächung, Tempo, Bremsen, Trommel; Gold-Werte nicht).
+    - **Pro Truppenart nur eine Stufe 5 je Pfad** (`t5Taken`; Info-Fenster zeigt „STUFE 5 SCHON VERGEBEN“). Gibt es eine Stufe 5, machen die übrigen Truppen dieser Art **5 % weniger** Schaden bzw. Ernte (`t5Malus`, Hinweis im Info-Fenster).
+    - Dinos gesamt etwas schwächer (`XDIFF` 0,95), `wv` Wasserstelle 22, Wald 33, Savanne 17, Felsenstufen 11, Pilzwald 21, Moor 24. Bot (ohne Held): Welt 1 gewonnen 14, Welt 2/3 verlieren erst ganz am Ende, Welt 4 gewonnen 5, Welt 5 gewonnen.
+    - **Sichtbare Zustände** an den Dinos (`drawStatus`): der Dino wird in seiner Form eingefärbt + Teilchen + kleines Symbol über dem Kopf – Brand (orange, Flammen), Langsam (blau, Frost), Betäubt (Sterne), Gift (grün, Bläschen; Pilzsammlerin), Fluch (lila; Schamanin), Kiras Zielmarkierung (rotes Fadenkreuz).
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -201,7 +207,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.27)
+## Aktueller Stand (v0.28)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).

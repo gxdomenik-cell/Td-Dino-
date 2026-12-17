@@ -50,7 +50,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <h1>URZEIT-WACHT</h1>
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
-    <p class="ver">Test-Version 0.27</p>
+    <p class="ver">Test-Version 0.28</p>
   </div>
 </section>
 
@@ -433,6 +433,7 @@ img.av{image-rendering:pixelated}
 #auto.on{background:#3f9a2a;color:#fff;box-shadow:inset -3px -3px 0 #1e5a12,inset 3px 3px 0 #7ad05a}
 @media (orientation:portrait) and (max-width:700px){#auto{height:38px;min-width:0;padding:0 5px;font-size:6px}}
 @media (orientation:landscape) and (max-height:500px){#auto{height:38px;min-width:0;padding:0 4px;font-size:7px}}
+#iupg .max.t5{color:#ff8a7a;line-height:1.7}#iupg .max.t5 small{font-size:6px;color:#e8dcb0}
 #overend{font-size:8px;line-height:1.8;color:#7fe05a;margin:-4px 0 12px}#overend[hidden]{display:none}#goon[hidden]{display:none}
 #goon{background:#6a2ab0;color:#fff;box-shadow:inset -4px -4px 0 #3a1470,inset 4px 4px 0 #a87aff,0 0 0 3px var(--edge);animation:bob 1s ease-in-out infinite}
 </style>
@@ -478,13 +479,13 @@ const MAPS=[
    roster:['dodo','compy','galli','para'],boss:'raptor',wv:[8,.3,.9,1.7]},
   {name:'Wasserstelle in der Wüste',short:'Oase',theme:'oasis',seed:37,desc:'1 Eingang · der Weg führt einmal rund um die Wasserstelle',
    paths:[[[-1,2.5],[18.5,2.5],[18.5,11.5],[5,11.5],[5,7.4],[3.2,7.4]]],
-   roster:['iguano','dilo','utah','argen','trike'],boss:'deino',wv:[28,.3,.8,1.7],
+   roster:['iguano','dilo','utah','argen','trike'],boss:'deino',wv:[22,.3,.8,1.7],
    village:[1.4,7.2],water:{c:[11.75,7],r:[4.6,2.7]},palms:10,reeds:12,
    decos:{n:20,t:{sandrock:3,drybush:3,cactus:2,bones:1}}},
   {name:'Wald',short:'Wald',theme:'forest',seed:23,desc:'2 Eingänge · die Pfade treffen sich mitten im Urwald',
    paths:[[[-1,2.5],[7,2.5],[7,6.5],[15,6.5],[15,11],[19.5,11],[19.5,7],[20.6,7]],
           [[-1,11],[3,11],[3,8.5],[7,8.5],[7,6.5],[15,6.5],[15,11],[19.5,11],[19.5,7],[20.6,7]]],
-   roster:['ankylo','bronto','brachio','argentino'],boss:'trex',wv:[42,.3,2.2,1.7],
+   roster:['ankylo','bronto','brachio','argentino'],boss:'trex',wv:[33,.3,2.2,1.7],
    village:[22.4,6.8],decos:{n:95,t:{tree:7,pine:2,bush:3,fern:3,mushroom:1,log:1,rock:1}}},
   {name:'Vulkan',short:'Vulkan',theme:'volcano',seed:41,desc:'1 Eingang · Steinbrücke über den Lavastrom',
    paths:[[[25,2.5],[17,2.5],[17,7],[21.5,7],[21.5,11.6],[8,11.6],[8,9.2],[4.5,9.2],[4.5,11.6],[3.1,11.6]]],
@@ -507,16 +508,16 @@ const MAPS=[
    roster:['dodo','compy','galli','para'],boss:'raptor',wv:[8,.3,.9,1.7],decos:{n:30,t:{shell:5,driftwood:2,sandrock:2,palm:2}}},
   {name:'Savanne',short:'Savanne',theme:'dunes',pal:'savanna',w:1,seed:71,desc:'1 Eingang · ein großes W durch das hohe Gras',
    paths:[[[-1,12.6],[5,2.6],[10.5,11.6],[15.5,2.6],[20.6,7.2]]],village:[22.4,7],
-   roster:['iguano','dilo','utah','argen','trike'],boss:'deino',wv:[20,.3,.8,1.7],decos:{n:40,t:{grass:8,baobab:2,sandrock:1,bones:1}}},
+   roster:['iguano','dilo','utah','argen','trike'],boss:'deino',wv:[17,.3,.8,1.7],decos:{n:40,t:{grass:8,baobab:2,sandrock:1,bones:1}}},
   {name:'Rote Felsenstufen',short:'Felsen',theme:'dunes',pal:'canyon',w:1,seed:79,desc:'1 Eingang · Stufe für Stufe die rote Felswand hinab',
    paths:[[[-1,1.6],[5,1.6],[5,4.6],[10,4.6],[10,7.6],[15,7.6],[15,10.6],[20.6,10.6]]],village:[22.4,10.4],
-   roster:['iguano','dilo','utah','argen','trike'],boss:'deino',wv:[13,.3,.8,1.7],decos:{n:30,t:{mesa:4,sandrock:3,cactus:2,drybush:2}}},
+   roster:['iguano','dilo','utah','argen','trike'],boss:'deino',wv:[11,.3,.8,1.7],decos:{n:30,t:{mesa:4,sandrock:3,cactus:2,drybush:2}}},
   {name:'Pilzwald',short:'Pilze',theme:'forest',pal:'shroom',w:2,seed:83,desc:'2 Eingänge · die Wege kreuzen sich zwischen Riesenpilzen',
    paths:[[[-1,2],[7,2],[13,11.2],[20.6,11.2]],[[-1,12],[7,12],[13,2.8],[19,2.8],[19,11.2],[20.6,11.2]]],village:[22.4,11],
-   roster:['ankylo','bronto','brachio','argentino'],boss:'trex',wv:[24,.3,2.2,1.7],decos:{n:56,t:{bigshroom:5,shroomsmall:6,fern:2,log:1}}},
+   roster:['ankylo','bronto','brachio','argentino'],boss:'trex',wv:[21,.3,2.2,1.7],decos:{n:56,t:{bigshroom:5,shroomsmall:6,fern:2,log:1}}},
   {name:'Moor',short:'Moor',theme:'forest',pal:'moor',w:2,seed:89,desc:'2 Eingänge · von oben und unten durch das neblige Moor',
    paths:[[[6,-1],[6,5],[16,5],[16,8.8],[20.6,8.8]],[[10,15],[10,8.8],[20.6,8.8]]],village:[22.4,8.6],water:{c:[3.4,10.4],r:[2.6,1.8]},noGrass:1,reeds:14,wcol:['#3a5a4a','#46685a','#4e7262','#628a76','#a8c8b8','#5a4a30'],
-   roster:['ankylo','bronto','brachio','argentino'],boss:'trex',wv:[28,.3,2.2,1.7],decos:{n:40,t:{deadtree:3,reeds:3,mushroom:2,log:2,bush:1}}},
+   roster:['ankylo','bronto','brachio','argentino'],boss:'trex',wv:[24,.3,2.2,1.7],decos:{n:40,t:{deadtree:3,reeds:3,mushroom:2,log:2,bush:1}}},
   {name:'Aschewüste',short:'Asche',theme:'volcano',pal:'ash',w:3,seed:97,desc:'1 Eingang · im Blitz-Zickzack durch heiße Asche und Dampfquellen',
    paths:[[[25,1.6],[15,1.6],[8,7],[17,7],[10,12.4],[3.1,12.4]]],village:[1.4,12.2],
    roster:['theri','yuty','quetzal','spino','giga'],boss:'glut',wv:[26,.3,1.2,1.7],decos:{n:34,t:{vent:4,darkrock:3,deadtree:2,bones:1}}},
@@ -1382,7 +1383,7 @@ const GAP={allo:2,majunga:1.8,compy:.4,dilo:.8,galli:.9,dodo:1.3,test:1.6,brachi
 for(const e of XD)GAP[e[0]]=ASTAT[e[2]][4];
 /* neue Dinos je Welt (nach Leben sortiert) – sie mischen sich in die Runden */
 MAPS.forEach((m,w)=>{if(m.w==null)m.w=w;m.extra=XD.filter(e=>e[8]===m.w).map(e=>e[0]).sort((a,b)=>DINOS[a].hp-DINOS[b].hp)});
-const XDIFF=1.1; /* etwas mehr Stärke wegen der größeren Vielfalt (Panzer, Schnelle, Flieger) */
+const XDIFF=.95; /* etwas mehr Stärke wegen der größeren Vielfalt (Panzer, Schnelle, Flieger) */
 let AUTO=false;try{AUTO=localStorage.getItem('uw_auto')==='1'}catch(_){}
 let endless=false,endlessRec=false; /* Unendlich-Modus nach dem Sieg: Runden gehen weiter und werden immer schwerer */
 function budget(n){return XDIFF*M.wv[0]*Math.pow(1+M.wv[1]*(n-1),M.wv[3]||1)*(n>ROUNDS&&endless?Math.pow(1.045,n-ROUNDS):1)}
@@ -1415,7 +1416,7 @@ function ring(r){if(RINGS[r])return RINGS[r];const s=r*2+3,c=mk(s,s),g=c.getCont
 /* ===== Die 5 Truppen ===== */
 const UNITS={
   archer: {name:'Bogenschütze',short:'Bogen',cost:60,range:48,rate:1,dmg:1,info:'1 Pfeil pro Sekunde · 1 Schaden · Reichweite 3 Felder · zielt auf den vordersten Dino · trifft als Einziger Flieger · gegen Panzer nur halber Schaden'},
-  farmer: {name:'Bauer',short:'Bauer',cost:50,rate:6,gold:10,info:'erntet alle 6 Sekunden 10 Goldmünzen · kämpft nicht'},
+  farmer: {name:'Bauer',short:'Bauer',cost:80,rate:7,gold:8,info:'erntet alle 7 Sekunden 8 Goldmünzen · kämpft nicht'},
   thrower:{name:'Steinwerfer',short:'Stein',cost:90,range:40,rate:2,dmg:2,splash:14,info:'alle 2 Sekunden ein Stein · 2 Schaden an allen Dinos im Einschlag · Reichweite 2,5 Felder'},
   sword:  {name:'Schwertkämpfer',short:'Schwert',cost:70,range:26,rate:.7,dmg:2,info:'Schlag alle 0,7 Sekunden · 2 Schaden · muss direkt am Weg stehen'},
   rider:  {name:'Dino-Reiter',short:'Reiter',cost:120,rate:8,dmg:6,info:'reitet vom Stall zum Eingang und rammt den ersten Dino am Boden (6 Schaden) · neuer Reiter nach 8 Sekunden'}
@@ -1449,9 +1450,9 @@ const UPG={
   archer:{l2:['Metallbogen','mehr Reichweite',60,{range:56}],
     a:{name:'Schnellschütze',lv:[['Stahlbogen','schießt schneller',110,{rate:.7}],['Laserbogen','noch schneller',180,{rate:.5}],['Doppel-Laser','2 Laserpfeile auf 2 Dinos',320,{rate:.4,multi:2}]]},
     b:{name:'Scharfschütze',lv:[['Zielfernrohr','2 Schaden',110,{dmg:2}],['Plasmapfeil','3 Schaden, mehr Reichweite',200,{dmg:3,range:72}],['Panzerbrecher','5 Schaden, durchschlägt Panzer',350,{dmg:5,pierce:1}]]}},
-  farmer:{l2:['Metallhacke','15 Gold pro Ernte',60,{gold:15}],
-    a:{name:'Großbauer',lv:[['Maschinenpflug','25 Gold pro Ernte',120,{gold:25}],['Hydrokultur','40 Gold pro Ernte',220,{gold:40}],['Goldfabrik','70 Gold pro Ernte',400,{gold:70}]]},
-    b:{name:'Schnellernte',lv:[['Erntemaschine','Ernte alle 4,5 s',120,{rate:4.5}],['Ernte-Roboter','alle 3,5 s, 20 Gold',220,{rate:3.5,gold:20}],['Nano-Ernte','alle 2,5 s, 25 Gold',400,{rate:2.5,gold:25}]]}},
+  farmer:{l2:['Metallhacke','11 Gold pro Ernte',70,{gold:11}],
+    a:{name:'Großbauer',lv:[['Maschinenpflug','15 Gold pro Ernte',140,{gold:15}],['Hydrokultur','22 Gold pro Ernte',260,{gold:22}],['Goldfabrik','35 Gold pro Ernte',480,{gold:35}]]},
+    b:{name:'Schnellernte',lv:[['Erntemaschine','Ernte alle 5,5 s',140,{rate:5.5}],['Ernte-Roboter','alle 4,5 s, 12 Gold',260,{rate:4.5,gold:12}],['Nano-Ernte','alle 3,5 s, 14 Gold',480,{rate:3.5,gold:14}]]}},
   thrower:{l2:['Eisenarm','mehr Reichweite',80,{range:46}],
     a:{name:'Felsbrocken',lv:[['Eisenkugel','3 Schaden, größerer Einschlag',150,{dmg:3,splash:18}],['Plasmakugel','5 Schaden',240,{dmg:5}],['Meteor-Kanone','8 Schaden, riesiger Einschlag',400,{dmg:8,splash:22}]]},
     b:{name:'Schleuder',lv:[['Schleudermaschine','wirft schneller',150,{rate:1.4}],['Flak-Schleuder','trifft auch Flieger',240,{rate:1.1,air:1}],['Plasma-Hagel','wirft sehr schnell',400,{rate:.7}]]}},
@@ -1512,10 +1513,22 @@ Object.assign(UPG,{
     a:{name:'Schnellharpune',lv:[['Federzug','schneller',140,{rate:1.2}],['Druckluft','noch schneller',230,{rate:.9}],['Magnet-Harpune','sehr schnell',380,{rate:.6}]]},
     b:{name:'Walfänger',lv:[['Stahlharpune','7 Schaden',140,{dmg:7}],['Laser-Harpune','11 Schaden',230,{dmg:11}],['Plasma-Harpune','18 Schaden, doppelt gegen Bosse',380,{dmg:18,bossX:2}]]}}});
 /* Schwierigkeit (v0.16, Sandra: „schwer, Ausbau schwer zu bekommen“): Ausbau teurer, weniger Gold */
-const UPG_MUL=1.6,GOLD_MUL=.7;
+const UPG_MUL=1.6,GOLD_MUL=.66; /* v0.28: etwas weniger Gold pro Dino (vorher .7) */
 for(const k in UPG){const U=UPG[k],r=v=>Math.round(v*UPG_MUL/5)*5;U.l2[2]=r(U.l2[2]);for(const p of ['a','b'])for(const l of U[p].lv)l[2]=r(l[2])}
+/* v0.28: Ausbau ist teurer geworden – dafür machen die Stufen mehr (Stufe 2 +10 %, 3 +15 %, 4 +30 %, 5 +50 %). Gold-Werte (Bauer, Kräuterfrau, Maler) bleiben. */
+function buffUpg(l,f){const o=l[3],nf=v=>Math.round(v*10)/10;let d=l[1];
+  for(const k of ['dmg','dps','burn','stun','dbuff','weak'])if(typeof o[k]==='number'){const v=nf(o[k]*f);d=d.replace(new RegExp('(^|\\D)'+String(o[k]).replace('.',',')+' Schaden'),'$1'+String(v).replace('.',',')+' Schaden');o[k]=v}
+  if(typeof o.rate==='number')o.rate=Math.round(o.rate/Math.sqrt(f)*100)/100;
+  if(typeof o.slow==='number')o.slow=Math.max(.2,Math.round((1-(1-o.slow)*f)*100)/100);
+  if(typeof o.buff==='number')o.buff=Math.round((1+(o.buff-1)*f)*100)/100;
+  if(typeof o.splash==='number')o.splash=Math.round(o.splash*(1+(f-1)/2));l[1]=d}
+for(const k in UPG){const U=UPG[k];if(k!=='farmer'){buffUpg(U.l2,1.1);for(const p of ['a','b'])U[p].lv.forEach((l,i)=>buffUpg(l,[1.15,1.3,1.5][i]))}}
 function nextUpg0(u,path){if(u.lvl>=5)return null;if(u.lvl===1)return UPG[u.type].l2;return UPG[u.type][path||u.path].lv[u.lvl-2]}
-function nextUpg(u,path){const n=nextUpg0(u,path);if(!n)return n;const m=1-VILB().upg;return m<1?[n[0],n[1],Math.round(n[2]*m/5)*5,n[3]]:n}
+const TIER_MUL={2:1,3:1.1,4:1.3,5:1.8}; /* v0.28: höhere Stufen deutlich teurer */
+function nextUpg(u,path){const n=nextUpg0(u,path);if(!n)return n;const m=(1-VILB().upg)*(TIER_MUL[u.lvl+1]||1);return m!==1?[n[0],n[1],Math.round(n[2]*m/5)*5,n[3]]:n}
+/* v0.28: pro Truppenart höchstens eine Stufe 5 je Pfad; wer eine Stufe 5 hat, macht die übrigen dieser Art 5 % schwächer */
+function t5Taken(type,path,except){return units.some(o=>o!==except&&o.type===type&&o.lvl>=5&&o.path===path)}
+function t5Malus(u){return u.lvl<5&&units.some(o=>o!==u&&o.type===u.type&&o.lvl>=5)}
 
 /* ===== Zustand ===== */
 const cv=document.getElementById('c');let ctx=cv.getContext('2d');
@@ -1595,7 +1608,7 @@ function heroTick(dt){const h=hero,S=h;if(!h.placed)return;h.acd=Math.max(0,h.ac
   for(const u of units){if(h.type==='grok'&&Math.hypot(u.x-h.x,u.y-h.y)<=S.auraR)u.buf*=1+S.aura;if(h.type==='bruk'&&Math.hypot(u.x-h.x,u.y-h.y)<=S.auraR)u.dbuf*=1+S.aura;if(h.type==='lira')u.buf*=1+S.aura;
     if(h.rally>0)u.buf*=1.3;if(h.song>0)u.dbuf*=1.5}
   h.dbuf=(h.song>0?1.5:1)*(h.rage>0?2:1);
-  if(h.type==='kira')for(const d of dinos)if(d.hp>0&&Math.hypot(d.x-h.x,d.y-d.hy-h.y+6)<=S.range){if(!(d.weakT>0)||d.weakV<S.aura)d.weakV=S.aura;d.weakT=Math.max(d.weakT||0,.15)}
+  if(h.type==='kira')for(const d of dinos)if(d.hp>0&&Math.hypot(d.x-h.x,d.y-d.hy-h.y+6)<=S.range){d.markT=.2;if(!(d.weakT>0)||d.weakV<S.aura)d.weakV=S.aura;d.weakT=Math.max(d.weakT||0,.15)}
   h.swing-=dt;h.cd-=dt*(h.rage>0?2.5:1);if(h.cd>0)return;
   const ts=frontDinos(h.x,h.y-6,S.range,!!S.air,S.multi);if(!ts.length){h.cd=0;return}h.cd=S.rate;const t0=ts[0];h.dir=t0.x>=h.x?1:-1;
   if(h.type==='kira'){for(const t of ts){const sx=h.x+6*h.dir,sy=h.y-12,T=S.gun?Math.max(.06,Math.hypot(t.x-sx,t.y-sy)/(S.gun>=2?600:300)):Math.max(.22,Math.hypot(t.x-sx,t.y-5-sy)/150);
@@ -1782,7 +1795,7 @@ function spawnTick(dt){
 function startRound(n){const r=makeRound(n);wave.n=n;wave.q=r.q;wave.mul=r.mul;wave.on=true;wave.t=.3;updateRound();
   if(n<ROUNDS){banner('RUNDE '+n);sfx('round')}else if(n>ROUNDS)banner('???','secret')}
 let secretEsc=false;
-function endRound(){const n=wave.n,bonus=5+2*n;wave.on=false;wave.t=4;addGold(bonus);
+function endRound(){const n=wave.n,bonus=5+Math.round(1.9*n);wave.on=false;wave.t=4;addGold(bonus);
   for(const u of units)if(u.type==='herb'){const h=Math.min(u.heal,VHP-vhp);if(h>0){vhp+=h;floats.push({txt:'+'+h,x:VIL.x-3,y:VIL.y-34,life:1.2,col:'#7fe05a',nocoin:1})}if(u.rgold){addGold(u.rgold);floats.push({txt:'+'+u.rgold,x:u.x-2,y:u.y-24,life:1.2})}u.earned+=u.rgold||0}sfx('harvest');if(seq.name==='boss'&&n<ROUNDS)playMusic(M.theme);
   floats.push({txt:'+'+bonus,x:VIL.x-4,y:VIL.y-34,life:1.4});
   if(n>ROUNDS){winGame('legend');return}
@@ -1876,7 +1889,7 @@ function newUnitTick(u,dt){const T=u.type;u.swing-=dt;
   if(T==='drum'){if(Math.random()<dt*1.2)fx.push({x:u.x+(Math.random()-.5)*12,y:u.y-18,vx:(Math.random()-.5)*6,vy:-14,life:.8,c:'#ffd23f',float:1});u.swing=((time*3+u.ph)|0)%2?.1:0;return}
   if(T==='shaman'||T==='shroom'){const L=frontDinos(u.x,u.y-6,u.range,true,99);
     for(const d of L){if(T==='shaman'){const v=Math.min(1,u.slow+(d.boss?.15:0));d.slowV=d.slowT>0?Math.min(d.slowV,v):v;d.slowT=.2}
-      if(u.weak){d.weakV=d.weakT>0?Math.max(d.weakV,u.weak):u.weak;d.weakT=.2}if(u.dps)hitDino(d,u.dps*dt,false,u,true)}
+      if(u.weak){d.weakV=d.weakT>0?Math.max(d.weakV,u.weak):u.weak;d.weakT=.2;if(T==='shroom')d.psnT=.25;else d.curT=.25}if(u.dps){hitDino(d,u.dps*dt,false,u,true);d.psnT=.25}}
     if(Math.random()<dt*(T==='shroom'?6:3)){const a=Math.random()*6.28,r=Math.random()*u.range;fx.push({x:u.x+Math.cos(a)*r,y:u.y-6+Math.sin(a)*r*.6,vx:0,vy:-6,life:.6,c:T==='shroom'?'#9aff6a':'#7ad8ff',float:1})}
     u.swing=L.length?.1:0;return}
   if(T==='bee'){if(Math.random()<dt*10){const a=Math.random()*6.28,r=Math.random()*u.range;fx.push({x:u.x+Math.cos(a)*r,y:u.y-6+Math.sin(a)*r*.6,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*20,life:.3,c:'#ffd23f',float:1})}
@@ -1933,7 +1946,7 @@ function update(dt){
     if(!a){d.gone=true;hurtVillage(d);if(over)return;continue}
     d.x=a[0]-a[3]*d.jit;d.y=a[1]+2+a[2]*d.jit;if(Math.abs(a[2])>.3)d.dir=a[2]>0?1:-1}
 
-  for(const u of units){u.buf=1;u.dbuf=1}
+  for(const u of units){u.buf=1;u.dbuf=t5Malus(u)?.95:1}
   for(const q of units)if(q.type==='drum'||(q.type==='paint'&&q.dbuff))for(const u of units)if(u!==q&&Math.hypot(u.x-q.x,u.y-q.y)<=q.range){if(q.type==='drum')u.buf=Math.max(u.buf,q.buff);else u.dbuf=Math.max(u.dbuf,1+q.dbuff)}
   TM=0;heroTick(dt);
   for(const u of units){TM=u.tm||0;if(u.stunT>0){u.stunT-=dt;continue}if(NT[u.type]){newUnitTick(u,dt*u.buf);continue}
@@ -2010,15 +2023,35 @@ function drawRiderOut(u){scaled(Math.round(u.rx),Math.round(u.ry),()=>drawRiderO
 function drawRiderOut0(u){const fr=((time*9)|0)%2,RID=unitSpr('rider',u.lvl,u.path);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(Math.round(u.rx)-7,Math.round(u.ry)-1,15,2);ctx.drawImage(RID[fr*2+(u.rdir<0?1:0)],Math.round(u.rx)-12,Math.round(u.ry)-18)}
 const BOSS_SC=1.6;
 function drawDino(d){const x=Math.round(d.x),y=Math.round(d.y);if(d.boss&&!NOSC){ctx.save();ctx.translate(x,y);ctx.scale(SC*BOSS_SC,SC*BOSS_SC);ctx.translate(-x,-y);drawDino0(d);ctx.restore()}else scaled(x,y,()=>drawDino0(d))}
-function drawDino0(d){if(d.hid)ctx.globalAlpha=.3;drawDino1(d);ctx.globalAlpha=1;const x=Math.round(d.x),y=Math.round(d.y);
+/* v0.28 sichtbare Zustände an den Dinos: Färbung + Teilchen am Körper und kleine Symbole über dem Kopf */
+const STICON={burn:['.o.','ooo','oyo','yyy'],slow:['b.b','.w.','b.b'],stun:['.y.','yyy','.y.'],psn:['.g.','ggg','ggg','.g.'],cur:['ppp','pwp','.p.']};
+const STCOL={o:'#ff6a1a',y:'#ffe060',b:'#7ad8ff',w:'#ffffff',g:'#5fd04a',p:'#c87aff'};
+function drawStatus(d,x,y){const h=d.h,w=Math.max(6,d.w),cy=y-(d.fly?FLY_ALT:h/2),top=Math.round(y-(d.fly?FLY_ALT+h/2:h)),t=time,R2=(c,px,py,ww,hh)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(px),Math.round(py),ww||1,hh||1)};
+  const tint=(c,a)=>{if(!d._im)return;const im=d._im;im.__t=im.__t||{};const T=im.__t[c]||(im.__t[c]=tintC(im,c));ctx.globalAlpha=Math.max(0,Math.min(1,a*1.6));ctx.drawImage(T,d._ix,d._iy);ctx.globalAlpha=1};
+  const on=[];if(d.psnT>0)d.psnT-=1/120;if(d.curT>0)d.curT-=1/120;if(d.markT>0)d.markT-=1/120;
+  if(d.burnT>0){on.push('burn');tint('#ff4a10',.25+.15*Math.sin(t*22));
+    for(let k=0;k<3;k++){const ph=(t*2.6+k*.33+d.ph)%1,fx=x-w/2+3+((k*5+((d.ph*100)|0))%Math.max(1,w-5)),fy=cy+h*.2-ph*(h*.7+5);
+      R2(ph<.35?'#ffe060':ph<.7?'#ff9a1a':'#ff3b10',fx,fy,2,ph<.5?3:2)}
+    if(Math.random()<.12)fx2push(x,top,'#ffb03a')}
+  if(d.slowT>0&&(d.slowV||1)<1){on.push('slow');tint('#7ad8ff',.32);const fy=(d.fly?cy+h/2:y)-1;for(let k=0;k<3;k++){const fx=x-w/2+2+k*(w-4)/2;R2('#e8f8ff',fx,fy-1,2,2);R2('#7ad8ff',fx-1,fy,4,1)}}
+  if(d.stunT>0){on.push('stun');for(let k=0;k<3;k++){const a=t*6+k*2.1,sx=x+Math.cos(a)*(w/2+2),sy=top-2+Math.sin(a)*2;R2('#ffe060',sx-1,sy,3,1);R2('#ffe060',sx,sy-1,1,3)}}
+  if(d.psnT>0){on.push('psn');tint('#5fd04a',.2+.1*Math.sin(t*8));for(let k=0;k<2;k++){const ph=(t*1.4+k*.5+d.ph)%1;R2('#7fe05a',x-w/4+k*w/2,top+h*.4-ph*9,2,2)}}
+  if(d.curT>0){on.push('cur');tint('#a85aff',.18);for(let k=0;k<2;k++){const ph=(t*1.2+k*.5+d.ph)%1;R2('#c87aff',x-w/4+k*w/2,top+h*.4-ph*9,2,2)}}
+  if(d.markT>0){const mx=x,my=Math.round(cy);ctx.fillStyle='#ff4a3a';ctx.fillRect(mx-4,my,3,1);ctx.fillRect(mx+2,my,3,1);ctx.fillRect(mx,my-4,1,3);ctx.fillRect(mx,my+2,1,3)}
+  /* Symbole über dem Kopf (mit dunklem Rand) */
+  if(on.length){let ix=Math.round(x-(on.length*5-1)/2);const iy=top-(d.stunT>0?12:8)-(d.ab?6:0);
+    for(const k of on){const I=STICON[k];ctx.fillStyle='#1a120c';ctx.fillRect(ix-1,iy-1,5,I.length+2);
+      I.forEach((r,ry)=>{for(let rx=0;rx<3;rx++)if(r[rx]!=='.'){ctx.fillStyle=STCOL[r[rx]];ctx.fillRect(ix+rx,iy+ry,1,1)}});ix+=5}}}
+function fx2push(x,y,c){fx.push({x:x+(Math.random()-.5)*6,y,vx:(Math.random()-.5)*6,vy:-12-Math.random()*8,life:.5,c,float:1})}
+function drawDino0(d){if(d.hid)ctx.globalAlpha=.3;drawDino1(d);ctx.globalAlpha=1;const x=Math.round(d.x),y=Math.round(d.y);drawStatus(d,x,y);
   if(d.sh>0){ctx.strokeStyle='rgba(122,216,255,.7)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,y-(d.fly?FLY_ALT:d.h/2),d.w/2+2,d.h/2+2,0,0,6.29);ctx.stroke()}
   if(d.ab){const c=ABN[d.ab][1],ix=x,iy=Math.round(y-(d.fly?FLY_ALT+d.h/2:d.h)-5);ctx.fillStyle='#1a120c';ctx.fillRect(ix-2,iy-2,5,5);ctx.fillStyle=c;
     if(d.ab==='heal'||d.ab==='regen'){ctx.fillRect(ix,iy-1,1,3);ctx.fillRect(ix-1,iy,3,1)}else ctx.fillRect(ix-1,iy-1,3,3)}}
 function drawDino1(d){const x=Math.round(d.x),y=Math.round(d.y),S=DS[d.t],sw=Math.round(d.w*.6);ctx.fillStyle='rgba(0,0,0,.25)';
   if(d.fly){ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(x-(sw>>1),y-1,sw,2);ctx.fillRect(x-(sw>>2),y-3,sw>>1,6);
-    const fr=((time*6+d.ph*10)|0)%2,hv=Math.round(Math.sin(time*3+d.ph*6)*1.5);ctx.drawImage((d.flash>0?S.fl:S.f)[fr*2+(d.dir<0?1:0)],x-(d.w>>1),y-FLY_ALT-(d.h>>1)+hv);return}
+    const fr=((time*6+d.ph*10)|0)%2,hv=Math.round(Math.sin(time*3+d.ph*6)*1.5);d._im=S.f[fr*2+(d.dir<0?1:0)];d._ix=x-(d.w>>1);d._iy=y-FLY_ALT-(d.h>>1)+hv;ctx.drawImage((d.flash>0?S.fl:S.f)[fr*2+(d.dir<0?1:0)],d._ix,d._iy);return}
   ctx.fillRect(x-(sw>>1),y-1,sw,2);
-  const fr=((time*(d.sp>28?10:7)+d.ph*10)|0)%2;ctx.drawImage((d.flash>0?S.fl:S.f)[fr*2+(d.dir<0?1:0)],x-(d.w>>1),y-d.h+2-fr)}
+  const fr=((time*(d.sp>28?10:7)+d.ph*10)|0)%2;d._im=S.f[fr*2+(d.dir<0?1:0)];d._ix=x-(d.w>>1);d._iy=y-d.h+2-fr;ctx.drawImage((d.flash>0?S.fl:S.f)[fr*2+(d.dir<0?1:0)],d._ix,d._iy)}
 /* besiegter Dino kippt um und verblasst (Flieger stürzen ab) */
 function drawCorpse(c){const S=DS[c.t],k=1-c.life/.6;ctx.save();ctx.globalAlpha=Math.min(1,c.life*3);
   const gy=c.fly?c.y-FLY_ALT*SC*(1-k):c.y;ctx.translate(Math.round(c.x),Math.round(gy));ctx.scale(SC*(c.bs||1),SC*(c.bs||1));ctx.rotate(-c.dir*k*Math.PI/2);ctx.drawImage(S.f[c.dir<0?1:0],-(c.w>>1),-c.h+2);ctx.restore()}
@@ -2290,7 +2323,7 @@ const VUP=[
   {id:'korn',n:'Kornspeicher',d:'Bauern +10 % Ernte je Stufe',fx:l=>'Ernte +'+(l*10)+' %',cost:[40,70,110,160,220]}];
 function VILB(){const v=SV.vil;return {gold:v.lager*20,hp:v.wall*2,unit:v.werk*.04,upg:v.forge*.04,farm:v.korn*.1}}
 function vilTotal(){return VUP.reduce((a,b)=>a+SV.vil[b.id],0)}
-function farmG(u){return Math.round(u.gold*(1+VILB().farm))}
+function farmG(u){return Math.round(u.gold*(1+VILB().farm)*(t5Malus(u)?.95:1))}
 for(const k in UNITS)UNITS[k].cost0=UNITS[k].cost;
 function vilCosts(){const B=VILB();VHP=20+B.hp;for(const k in UNITS)UNITS[k].cost=Math.max(5,Math.round(UNITS[k].cost0*(1-B.unit)/5)*5)}vilCosts();
 function applyVil(){vilCosts();buildBar()}
@@ -2666,17 +2699,18 @@ function renderInfo(){if(!sel||screen!=='game'){info.hidden=true;return}const u=
   document.getElementById('iimg').src=iconFor(u.type,u.lvl,u.path);document.getElementById('iname').textContent=u.name.toUpperCase();
   document.getElementById('ilvl').innerHTML='STUFE '+u.lvl+' · '+ERA[u.lvl-1].toUpperCase()+' '+[1,2,3,4,5].map(k=>'<i class="'+(k>u.lvl?'':k<3?'on':'p'+u.path)+'"></i>').join('')+(u.path?'<span id="ipath" style="color:'+PCOL[u.path]+'">'+UPG[u.type][u.path].name+'</span>':'');
   document.getElementById('istats').innerHTML=unitStats(u).map(q=>'<div class="row"><span class="lb">'+q[0]+'</span><span class="v">'+q[1]+'</span>'+(q[2]?'<span class="bar">'+[1,2,3,4,5].map(k=>'<i'+(k<=q[2]?' class="on"':'')+'></i>').join('')+'</span>':'')+'</div>').join('')
-    +'<div class="ds">'+(u.pierce?'Durchschlägt Panzer.':u.bossX?'Doppelter Schaden gegen Bosse.':DESC[u.type])+'</div>';
-  const key=u.type+u.lvl+(u.path||'')+'|'+[u.lvl===2?'a':'',u.lvl===2?'b':u.path].map(q=>{const n=nextUpg(u,q||undefined);return n?gold>=n[2]:''}).join();
+    +'<div class="ds">'+(t5Malus(u)?'<span style="color:#ff8a7a">−5 %, weil es schon eine Stufe 5 gibt. </span>':'')+(u.pierce?'Durchschlägt Panzer.':u.bossX?'Doppelter Schaden gegen Bosse.':DESC[u.type])+'</div>';
+  const key=u.type+u.lvl+(u.path||'')+(u.lvl===4&&t5Taken(u.type,u.path,u)?'T':'')+'|'+[u.lvl===2?'a':'',u.lvl===2?'b':u.path].map(q=>{const n=nextUpg(u,q||undefined);return n?gold>=n[2]:''}).join();
   if(iupg.dataset.k!==key){iupg.dataset.k=key;iupg.innerHTML=upgHTML(u)}
   document.getElementById('isell').innerHTML='VERKAUFEN<br>+'+Math.floor(u.spent*.6)}
 const iupg=document.getElementById('iupg');
 function upgBtn(u,path,lab,cls){const n=nextUpg(u,path);return '<button class="ub '+cls+(gold<n[2]?' poor':'')+'" data-p="'+(path||'')+'">'+(lab?'<span class="pn">'+lab+'</span>':'')+'<b>'+n[0]+'</b><span class="pc"><img src="'+COINURL+'" alt="">'+n[2]+'</span><span class="dd">'+n[1]+'</span></button>'}
 function upgHTML(u){if(u.lvl>=5)return '<div class="max">HÖCHSTE STUFE!</div>';
+  if(u.lvl===4&&t5Taken(u.type,u.path,u))return '<div class="max t5">STUFE 5 SCHON VERGEBEN<br><small>Pro Truppe gibt es nur eine Stufe 5 je Pfad.</small></div>';
   if(u.lvl===1)return '<div class="ut">AUSBAU → STUFE 2</div>'+upgBtn(u,null,'','');
   if(u.lvl===2)return '<div class="ut">PFAD WÄHLEN → STUFE 3</div><div class="two">'+upgBtn(u,'a',UPG[u.type].a.name,'pa')+upgBtn(u,'b',UPG[u.type].b.name,'pb')+'</div>';
   return '<div class="ut">AUSBAU → STUFE '+(u.lvl+1)+'</div>'+upgBtn(u,u.path,UPG[u.type][u.path].name,'p'+u.path)}
-function buyUpg(path){const u=sel;if(!u||over)return;const P=u.lvl===1?null:(u.path||path);if(u.lvl>=2&&!P)return;const n=nextUpg(u,P||undefined);if(!n)return;
+function buyUpg(path){const u=sel;if(!u||over)return;const P=u.lvl===1?null:(u.path||path);if(u.lvl>=2&&!P)return;if(u.lvl===4&&t5Taken(u.type,P,u)){flashTip('Stufe 5 gibt es pro Pfad nur einmal');return}const n=nextUpg(u,P||undefined);if(!n)return;
   if(gold<n[2]){flashTip('Nicht genug Gold');return}
   gold-=n[2];u.spent+=n[2];Object.assign(u,n[3]);u.lvl++;if(P)u.path=P;updateGold();if(u.lvl>=5)SV.st.lvl5++;
   sfx('upgrade');fx.push({beam:1,x:u.x,y:u.y,life:.7,c:P?NEON[P][0]:'#ffd23f'});
