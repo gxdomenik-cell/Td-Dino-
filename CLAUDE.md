@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 18.12.2026 · Version 0.37 · Arbeitstitel „Urzeit-Wacht“
+Stand: 18.12.2026 · Version 0.38 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -16,7 +16,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.37 |
+| `index.html` | das komplette Spiel, Version 0.38 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 | `manifest.webmanifest`, `icon-32/64/180/192/512.png` | App-Icon und App-Beschreibung (v0.29): „Zum Home-Bildschirm“ startet das Spiel als Vollbild-App |
@@ -24,6 +24,8 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settings → Pages den Branch `main` und den Ordner `/ (root)` wählen.
 
 ## Entscheidungen von Sandra (fest)
+
+0. **Balance macht Sandra selbst (seit v0.38, fest):** Keine eigenen Stärke-/Balance-Tests mehr (keine Bot-Durchläufe, um Schwierigkeit oder Truppenstärke zu beurteilen). Sandra testet und sagt ihre Meinung; Claude ändert Werte nur auf ihre Ansage und fragt nach ihrer Einschätzung. Reine Funktionstests (läuft ohne Fehler) sind weiter erlaubt. Die älteren Bot-Ergebnisse in dieser Datei sind überholt – laut Sandra kam man mit 5 Truppen bis Runde 30 und Bauern waren viel zu stark.
 
 1. **Thema:** Steinzeit-Menschen gegen Dinosaurier. Recherche ergab: Mittelalter gegen Dinos ist frisch und im Trend; Sandra hat Steinzeit gegen Dinos gewählt.
 2. **2D statt 3D**, Pixel-Art im jetzigen Stil (Figuren aus Pixel-Zeichenketten mit dunkler Umrandung). Dieser Stil soll für alle Figuren und Dinos bleiben.
@@ -259,6 +261,10 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
       Test Stufe 10 gegen 10 zähe Dinos (8 s): Grok 130, Bruk 428, Rexa 685, Vulkar 684 Schaden; Fähigkeit: Bruk 1.396, Vulkar 3.503, Rexa 9.252.
     - **Großer Fehler-Check:** Zufalls-Bot auf allen 15 Maps je 30 Runden mit allen 32 Truppen (zufällig platzieren, ausbauen auf a/b/c, Fähigkeiten, verkaufen), allen 6 Helden und Rängen – keine Fehler, keine ungültigen Werte (NaN), keine hängenden Runden. Info-Fenster jeder Truppe auf jeder Stufe/jedem Pfad ohne „undefined/NaN“, alle Menü-Fenster geprüft, Spielstand mit neuen Truppen + Rexa gespeichert und geladen, Mehrspieler mit echten Verbindungen, alle alten Tests grün. Behoben: „→“ wird in der Pixelschrift nicht angezeigt (Kira-Text, Ausbau-Fenster, Home-Bildschirm-Hinweis).
 40. **v0.37:** **Endlos-Modus zeigte nach jeder Runde einen Sieg** („LEGENDÄR!“), weil `endRound` „Runde > 30 → Sieg“ prüfte. Jetzt endet eine Endlos-Runde nur mit „RUNDE n GESCHAFFT“; Banner beim Rundenstart zeigt „RUNDE n“ statt „???“; nach einem Endlos-Boss kehrt die Map-Musik zurück. Getestet: Dünental R31–42 und Gletscher (nach Legendär) R32–43 ohne Sieg-Bildschirm. App-Icon-Links haben eine Versionsnummer (`?v=36`), damit Handys kein altes Bild nehmen; das Icon gibt es nur über die Pages-Adresse, nicht über den Claude-Link.
+41. **v0.38 (Sandra: „viel schwerer“, Bauern zu stark; Balance testet ab jetzt sie):**
+    - **Alle Dinos +53 % Leben:** `XDIFF` 0,95 → 1,45 (gilt für alle Maps, Bosse, Endlos; Sehr schwer/Extrem zusätzlich `WHARD`).
+    - **Bauer schwächer (≈ −45 % Gold pro Sekunde):** Grundwert alle 8 s 5 Gold (vorher 7 s / 8). Stufe 2 7 Gold (11) · Großbauer 9 / 13 / 20 (15 / 22 / 35) · Schnellernte 6,5 s / 5,5 s + 8 / 4,5 s + 9 (5,5 / 4,5 + 12 / 3,5 + 14). Pfad C wächst automatisch mit.
+    - Nicht selbst auf Balance getestet (Sandras Regel 0) – nur Funktionstest.
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -274,7 +280,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.37)
+## Aktueller Stand (v0.38)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
