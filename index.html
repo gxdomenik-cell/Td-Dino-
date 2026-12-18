@@ -58,7 +58,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <h1>URZEIT-WACHT</h1>
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
-    <p class="ver">Test-Version 0.36</p>
+    <p class="ver">Test-Version 0.37</p>
     <p class="ver" id="a2hs" hidden>Tipp: Im Browser auf „Teilen“ und dann „Zum Home-Bildschirm“ – dann startet Urzeit-Wacht als Vollbild-App.</p>
   </div>
 </section>
@@ -2057,13 +2057,14 @@ function spawnTick(dt){if(isClient())return;
   if(wave.q.length){wave.t-=dt;if(wave.t<=0&&dinos.length<60){const e=wave.q.shift();spawnDino(e[0],e[2]);wave.t=e[1]}}
   else if(!dinos.length)endRound()}
 function startRound(n){runKeep(true);const r=makeRound(n);wave.n=n;wave.q=r.q;wave.mul=r.mul;wave.on=true;wave.t=.3;updateRound();
-  if(n<ROUNDS){banner('RUNDE '+n);sfx('round')}else if(n>ROUNDS)banner('???','secret')}
+  if(n<ROUNDS||endless){banner('RUNDE '+n);sfx('round')}else if(n>ROUNDS)banner('???','secret')}
 let secretEsc=false;
 function endRound(){const n=wave.n,bonus=5+Math.round(1.9*n);wave.on=false;wave.t=4;teamGold(bonus);stI('rounds');
   for(const u of units)if(u.type==='herb'){const h=Math.min(u.heal,VHP-vhp);if(h>0){vhp+=h;floats.push({txt:'+'+h,x:VIL.x-3,y:VIL.y-34,life:1.2,col:'#7fe05a',nocoin:1})}if(u.rgold){earnTo(u.owner,u.rgold);floats.push({txt:'+'+u.rgold,x:u.x-2,y:u.y-24,life:1.2})}u.earned+=u.rgold||0}
   for(const u of units)if(u.type==='trade'){const own=(!isMulti()||!u.owner||u.owner===NET.me.id)?gold:(NET.W[u.owner]||0),g=Math.min(u.icap,Math.floor(own*u.int))+(u.tgold||0);if(g>0){earnTo(u.owner,g);u.earned=(u.earned||0)+g;floats.push({txt:'+'+g,x:u.x-2,y:u.y-24,life:1.2})}}
-  sfx('harvest');if(seq.name==='boss'&&n<ROUNDS)playMusic(mapSong());
+  sfx('harvest');if(seq.name==='boss'&&(n<ROUNDS||endless))playMusic(mapSong());
   floats.push({txt:'+'+bonus,x:VIL.x-4,y:VIL.y-34,life:1.4});runKeep(true);
+  if(endless){setTip('<span><b>RUNDE '+n+' GESCHAFFT</b> +'+bonus+'</span>',false);updateRound();return} /* Endlos: kein Sieg nach jeder Runde */
   if(n>ROUNDS){winGame('legend');return}
   if(n===ROUNDS&&cur===SECRET_MAP){wave.t=4;banner('GEHEIME RUNDE!','secret');sfx('secret');updateRound();return}
   if(n>=ROUNDS){winGame();return}setTip('<span><b>RUNDE '+n+' GESCHAFFT</b> +'+bonus+'</span>',false);updateRound()}
