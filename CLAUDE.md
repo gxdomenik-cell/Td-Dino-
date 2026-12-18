@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 18.12.2026 · Version 0.34 · Arbeitstitel „Urzeit-Wacht“
+Stand: 18.12.2026 · Version 0.35 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -15,7 +15,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.34 |
+| `index.html` | das komplette Spiel, Version 0.35 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 | `manifest.webmanifest`, `icon-32/64/180/192/512.png` | App-Icon und App-Beschreibung (v0.29): „Zum Home-Bildschirm“ startet das Spiel als Vollbild-App |
@@ -223,12 +223,29 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     - **QUESTS** (neuer Knopf im Hauptmenü zwischen ERFOLGE und REKORDE, grünes Zahl-Abzeichen = abholbereit): **50 Aufgaben** (`QST`: id, Name, Text, Wert, Ziel, Knochen), Belohnung zusammen 2.750 Knochen (10–250 je Quest). Fertige Quests stehen oben mit grünem **ABHOLEN**, abgeholte grau unten (`SV.q`). Im Spiel kurze Meldung „QUEST ERFÜLLT!“ (`checkQuests`). Themen: Dinos besiegen (50–5.000), Bosse (1–25), Flieger, gepanzerte Dinos, Truppen platzieren, Ausbauten, Stufe 5, Truppen-Fähigkeiten, Helden-Fähigkeit, Held Stufe 10, Runden überstehen, Gold verdienen, Bauern-Ernte, Spiele/Siege, je Schwierigkeit ein Sieg, 5/15 Maps gewonnen, 3 Goldmedaillen, Endlos Runde 40, LOS!, Dorf-Ausbau, Truppen/Helden freischalten, Online-Spiel.
       Neue Zähler in `SV.st`: `fly, arm, placed, upg, ab, hab, rounds, harv, los, online` (`stI()`; Aktionen anderer Spieler zählen beim Gastgeber nicht mit, `NET.remote`).
     - **Truppen 5 % teurer** (Gold im Spiel): `cost0 = round(Grundpreis × 1,05)`, der Werkstatt-Rabatt rundet jetzt auf ganze Gold statt auf 5. Beispiele: Bogenschütze 63, Bauer 84, Schwertkämpfer 74, Steinwerfer 95, Dino-Reiter 126, Säbelzahn-Bändiger 147. Ausbau-Preise unverändert.
-    - Offen: **10 neue Charaktere** – Sandra wählt aus Vorschlägen aus.
 37. **v0.34 (Sandras Wünsche):**
     - **Truppen-Ränge** im Hauptmenü unter TRUPPEN: jede freigeschaltete Truppe hat Rang 0–5 (`SV.tr`), gekauft mit Knochen (`RCOST` 15/30/50/80/120, zusammen 295 je Truppe), gilt dauerhaft in jedem Spiel. Pro Rang **+8 % Schaden, +5 % Tempo, +3 % Reichweite** (Bauer: +6 % Ernte, +5 % Tempo). Code: `RK(typ)`, `rankRange(u,werte)` (nach `makeUnit` und jedem `Object.assign` eines Ausbaus), Schaden/Tempo über `u.dbuf`/`u.buf` in der Truppen-Schleife, Ernte in `farmG`. Anzeige: Rang-Balken, Bonus-Text, grüner Knopf „RANG n · x KNOCHEN“ (`.rup`).
     - **Sehr schwer und Extrem viel härter:** `WHARD=[1,1,1,1.35,1.8]` multipliziert die Rundenstärke in `budget()` je Schwierigkeit. In der Map-Auswahl steht bei diesen Gruppen „Truppen-Ränge nötig: im Menü unter TRUPPEN“.
       Bot (nur die 5 Starttruppen, ohne Held): **Rang 0 verliert auf allen 6 Maps** (Vulkan R19, Aschewüste R19, Lavafall R30, Gletscher R10, Tundra R13, Eishöhle R13); **Rang 5 gewinnt alle** mit 5–8 Leben (Gletscher sogar bis in die geheime Runde).
     - **WEITER-Knopf im Hauptmenü entfernt** – Weiterspielen über die zuletzt gespielte Map-Karte („WEITER · R…“ → Fenster mit WEITERSPIELEN / NEU STARTEN).
+38. **11 neue Truppen (v0.35, Sandras Auswahl aus 15 Vorschlägen; abgelehnt: Felsroller, Teerwerfer, Holzfäller, Tierflüsterin).** Jetzt 32 Truppen (5 Start + 27 freischaltbar). Alle mit 3 Pfaden (C mit Fähigkeit), eigenem Aussehen (`NT`, ab Stufe 4 Metall/Neon), Rängen und Info-Werten. Gold = Grundpreis × 1,05.
+
+    | Truppe (key) | Gold | Knochen | Fähigkeit | Pfad A / B / C (Fähigkeit) |
+    | --- | --- | --- | --- | --- |
+    | Blasrohr-Jägerin (`blow`) | 65 | 50 | Giftpfeile, Gift stapelt sich (0,5/s je Pfeil, bis 3-fach, 4 s), trifft Flieger | Giftmischerin (bis 2/s, 8-fach) / Schnellfeuer (bis 3 Dinos) / Giftschützin (Salve) |
+    | Töpferin (`pot`) | 80 | 50 | Tonkrug zerspringt in 4 Splitter auf Dinos im Umkreis | Splitterkrug (bis 12 Splitter) / Schwerer Krug (bis 6 Schaden je Splitter) / Brennmeisterin (Explosion) |
+    | Knochenschnitzer (`bone`) | 85 | 60 | Truppen in Reichweite durchschlagen Panzer (`pierceA`) | Knochenspitzen (+10–30 % Schaden) / Knochenspeere (wirft selbst, bis 8) / Ahnenschnitzer (Kriegsruf) |
+    | Eiswerferin (`ice`) | 95 | 70 | friert getroffenen Dino 1 s ein (Bosse ¼), danach kurz langsam | Tiefkühlung (bis 3,2 s) / Eissplitter (friert alle im Einschlag) / Frostmeisterin (Eiszeit) |
+    | Muschelhorn-Bläserin (`horn`) | 95 | 80 | alle 6 s: Dinos in Reichweite 20 px zurück (Bosse ¼, Unaufhaltsame nicht) | Sturmhorn (bis 60 px) / Schnelles Horn (bis alle 2,5 s) / Donnerhorn (Beben) |
+    | Sterndeuterin (`seer`) | 90 | 80 | macht getarnte Dinos sichtbar; Truppen in Reichweite 10 % Volltreffer (doppelter Schaden, `critA`) | Glücksstern (bis 45 %) / Himmelsauge (riesige Reichweite) / Orakel (Kriegsruf) |
+    | Tauschhändler (`trade`) | 100 | 90 | Zinsen nach jeder Runde: 5 % des Golds, max. 25 | Zinsen (bis 12 %, max. 120) / Handelsweg (+35 Gold/Runde) / Großhändler (Erntefest) |
+    | Wolfshüter (`wolf`) | 110 | 90 | Wölfe jagen Dinos im Umkreis von 72 px ums **Dorf** (letzte Verteidigung, `guard`) | Wolfsrudel (bis 4 Dinos) / Alpha-Wolf (bis 20, doppelt gegen Bosse) / Rudelmutter (Salve) |
+    | Bernsteinsammlerin (`amber`) | 110 | 100 | schließt Dino 3 s in Bernstein ein + nimmt 25 % mehr Schaden (Bosse nur gebremst) | Dicker Bernstein (bis 6,5 s) / Bernsteinregen (bis 4 Dinos) / Harzmeisterin (Eiszeit) |
+    | Wettermacher (`storm`) | 130 | 110 | alle 3 s ein Blitz auf einen zufälligen Dino **irgendwo auf der Karte** | Kettenblitz (bis 5 Blitze) / Donnerkeil (bis 25 + betäubt) / Sturmrufer (Volltreffer) |
+    | Sternenrufer (`star`) | 150 | 130 | alle 20 s ein riesiger Meteor (25 Schaden, Radius 26) | Großer Meteor (bis 100, Radius 40) / Meteorschauer (bis alle 7 s) / Sternenhüter (Volltreffer) |
+
+    Code: Werte in `UNITS`/`UPG`/`PC3`, Verhalten in `newUnitTick` (seer, bone, storm, wolf, horn, trade) bzw. über `shoot` mit neuen Geschossen `dart`, `ice`, `pot`, `amber`, `meteor` (Treffer in `kindHit`, Zeichnung in `render`). Gift-Stapel `d.pk/pkT/pkD`, Bernstein `d.ambT` (orange Einfärbung), Blitz `bolt()`, Wolf-Bild `WOLFS`, Zinsen in `endRound`. Fähigkeits-Grundschaden ist jetzt bei 12 gedeckelt (sonst wäre der Meteor-Volltreffer 3.600). Quest „Voller Stamm“ verlangt jetzt alle 27 (150 Knochen).
+    Test (jede Truppe auf 5a/5b/5c gegen 10 zähe Dinos, 8 s): alle Pfade wirken, keine Fehler.
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -244,7 +261,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.34)
+## Aktueller Stand (v0.35)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
