@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 18.12.2026 · Version 0.38 · Arbeitstitel „Urzeit-Wacht“
+Stand: 18.12.2026 · Version 0.39 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -16,7 +16,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.38 |
+| `index.html` | das komplette Spiel, Version 0.39 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 | `manifest.webmanifest`, `icon-32/64/180/192/512.png` | App-Icon und App-Beschreibung (v0.29): „Zum Home-Bildschirm“ startet das Spiel als Vollbild-App |
@@ -265,6 +265,10 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     - **Alle Dinos +53 % Leben:** `XDIFF` 0,95 → 1,45 (gilt für alle Maps, Bosse, Endlos; Sehr schwer/Extrem zusätzlich `WHARD`).
     - **Bauer schwächer (≈ −45 % Gold pro Sekunde):** Grundwert alle 8 s 5 Gold (vorher 7 s / 8). Stufe 2 7 Gold (11) · Großbauer 9 / 13 / 20 (15 / 22 / 35) · Schnellernte 6,5 s / 5,5 s + 8 / 4,5 s + 9 (5,5 / 4,5 + 12 / 3,5 + 14). Pfad C wächst automatisch mit.
     - Nicht selbst auf Balance getestet (Sandras Regel 0) – nur Funktionstest.
+42. **v0.39 (Sandra: „grüner Pfad für jeden viel zu overpowered“):** Pfad C abgeschwächt, nicht selbst auf Balance getestet (Regel 0).
+    - Werte-Zuwachs Stufe 3/4/5: ×1,15 / ×1,3 / ×1,5 (vorher ×1,3 / ×1,6 / ×2,1), Reichweite ×1,06 / ×1,1 / ×1,15 (vorher ×1,12 / ×1,15 / ×1,22) – jetzt wie Pfad A/B.
+    - Preise Pfad C ×1,25 gegenüber Pfad A.
+    - Fähigkeiten: Nachladen ×1,5 (`ABCD` 45–90 s); Salve 5 s doppelt (vorher 6 s dreifach); Explosion 6×/10× Grundschaden (12×/22×); Volltreffer 15×/30× (35×/70×); Beben betäubt 1/1,5 s, Bosse 0,3/0,5 s, 3× Schaden (2/3 s, 0,7/1,2 s, 5×); Kriegsruf +30 % für 6/8 s (+50 %, 8/10 s); Eiszeit auf 60 %/50 % für 4/5 s, Bosse 80 % (35 %/25 %, 6/8 s, Bosse 60 %); Erntefest 40/80 Gold (70/140); Heiltrank 2/4 Leben (3/6).
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -280,7 +284,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.38)
+## Aktueller Stand (v0.39)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).

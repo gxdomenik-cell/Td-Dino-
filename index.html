@@ -58,7 +58,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <h1>URZEIT-WACHT</h1>
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
-    <p class="ver">Test-Version 0.38</p>
+    <p class="ver">Test-Version 0.39</p>
     <p class="ver" id="a2hs" hidden>Tipp: Im Browser auf „Teilen“ und dann „Zum Home-Bildschirm“ – dann startet Urzeit-Wacht als Vollbild-App.</p>
   </div>
 </section>
@@ -1719,31 +1719,31 @@ const PC3={archer:['Feuerschütze','Feuerbogen','Pfeilhagel','Sonnenbogen','voll
   seer:['Orakel','Sternenblick','Sternenlied','Himmelsorakel','rally'],bone:['Ahnenschnitzer','Ahnenknochen','Knochenruf','Ahnengeist','rally'],trade:['Großhändler','Handelskarren','Marktfest','Goldener Markt','harvest'],
   wolf:['Rudelmutter','Leitwolf','Rudelsturm','Mondrudel','volley'],horn:['Donnerhorn','Bebenhorn','Donnerstoß','Urhorn','quake'],pot:['Brennmeisterin','Brennofen','Scherbenregen','Tonsturm','nova'],
   star:['Sternenhüter','Sternenpfad','Sternenschlag','Kometenkönig','snipe'],amber:['Harzmeisterin','Harzkruste','Bernsteinzeit','Ewiger Bernstein','freeze'],bear:['Höhlenbär','Bärenkralle','Erdstoß','Urbär','quake'],tamer:['Rudelführer','Rudelruf','Rudelangriff','Säbelzahn-Rudel','nova']};
-const ABK={volley:'6 s lang dreifach schnell',nova:'großer Schaden an allen Dinos in Reichweite',snipe:'Riesentreffer auf den stärksten Dino',quake:'betäubt alle Dinos in der Nähe',
-  rally:'alle Truppen 8 s schneller',freeze:'alle Dinos auf der Karte stark gebremst',harvest:'sofort Gold',heal:'Dorf bekommt Leben zurück'};
+const ABK={volley:'5 s lang doppelt so schnell',nova:'großer Schaden an allen Dinos in Reichweite',snipe:'Riesentreffer auf den stärksten Dino',quake:'betäubt alle Dinos in der Nähe',
+  rally:'alle Truppen 6 s schneller',freeze:'alle Dinos auf der Karte gebremst',harvest:'sofort Gold',heal:'Dorf bekommt Leben zurück'};
 /* v0.36: Beschreibung des grünen Pfads aus den Werten, die sich wirklich ändern (kein „Reichweite“ beim Bauern) */
 const CTXT=[['dmg','mehr Schaden'],['dps','stärkeres Gift'],['pdps','stärkeres Gift'],['burn','heißeres Feuer'],['gold','mehr Ernte'],['heal','mehr Heilung'],['slow','bremst stärker'],['buff','mehr Antrieb'],['crit','mehr Volltreffer'],['int','mehr Zinsen'],['frz','friert länger'],['push','stößt weiter'],['shards','mehr Splitter'],['mR','größerer Einschlag'],['gbonus','mehr Gold'],['weak','schwächt stärker'],['dbuff','stärkt Truppen'],['guard','größerer Schutzkreis'],['trapMax','mehr Fallen'],['rate','schneller'],['range','mehr Reichweite']];
 function cDesc(n,old){const L=[];for(const [k,t] of CTXT)if(n[k]!=null&&n[k]!==old[k]&&!L.includes(t))L.push(t);return L.slice(0,2).join(', ')}
 for(const k in PC3){const U=UPG[k],B=Object.assign({},UNITS[k],U.l2[3]),P=PC3[k],ab=P[4],o=(f,g)=>{const r={};
     if(B.dmg)r.dmg=Math.round(B.dmg*f*10)/10;if(B.dps)r.dps=Math.round(B.dps*f*10)/10;if(B.range)r.range=Math.round(B.range*g);if(B.burn)r.burn=Math.round(B.burn*f*10)/10;
     if(B.buff)r.buff=Math.round((1+(B.buff-1)*f)*100)/100;if(B.heal)r.heal=B.heal+(f>=2?3:f>1.5?2:1);if(B.slow)r.slow=Math.max(.25,Math.round((1-(1-B.slow)*f)*100)/100);if(k==='farmer'){r.gold=Math.round(B.gold*(f>=2?1.45:f>1.5?1.25:1.12));r.rate=Math.round(B.rate/(1+(f-1)/4)*10)/10}if(B.gbonus)r.gbonus=Math.round(B.gbonus*(1+(f-1)/2)*100)/100;if(B.weak)r.weak=Math.round(B.weak*(1+(f-1)/2)*100)/100;if(B.guard)r.guard=Math.round(B.guard*g);if(k==='bone')r.dbuff=Math.round((f-1)*.3*100)/100;if(B.trapMax)r.trapMax=B.trapMax+(f>=2?2:f>1.5?1:0);if(B.pdps)r.pdps=Math.round(B.pdps*f*10)/10;if(B.frz)r.frz=Math.round(B.frz*(1+(f-1)/2)*10)/10;if(B.crit)r.crit=Math.round(B.crit*f*100)/100;if(B.int)r.int=Math.round(B.int*(1+(f-1)/2)*100)/100,r.icap=Math.round(B.icap*f);if(B.push)r.push=Math.round(B.push*f);if(B.shards)r.shards=Math.round(B.shards*(1+(f-1)/2));if(B.mR)r.mR=Math.round(B.mR*(1+(f-1)/3));return r};
-  const o3=o(1.3,1.12),o4=o(1.6,1.15),o5=o(2.1,1.22);
-  U.c={name:P[0],lv:[[P[1],cDesc(o3,B)||'stärker',U.a.lv[0][2],o3],
-    [P[2],'FÄHIGKEIT: '+P[2]+' – '+ABK[ab],U.a.lv[1][2],Object.assign(o4,{abk:ab,abl:1,abn:P[2]})],
-    [P[3],(cDesc(o5,o4)||'stärker')+', Fähigkeit stärker',U.a.lv[2][2],Object.assign(o5,{abk:ab,abl:2,abn:P[2]})]]};}
+  const o3=o(1.15,1.06),o4=o(1.3,1.1),o5=o(1.5,1.15); /* v0.39: Sandra – Pfad C war viel zu stark (vorher 1.3/1.6/2.1) */
+  U.c={name:P[0],lv:[[P[1],cDesc(o3,B)||'stärker',Math.round(U.a.lv[0][2]*1.25/5)*5,o3],
+    [P[2],'FÄHIGKEIT: '+P[2]+' – '+ABK[ab],Math.round(U.a.lv[1][2]*1.25/5)*5,Object.assign(o4,{abk:ab,abl:1,abn:P[2]})],
+    [P[3],(cDesc(o5,o4)||'stärker')+', Fähigkeit stärker',Math.round(U.a.lv[2][2]*1.25/5)*5,Object.assign(o5,{abk:ab,abl:2,abn:P[2]})]]};}
 PCLOTH.c=['#3f9a2a','#1e5a12'];NEON.c=['#7fff3a','#d8ffb0','#2a8a0a'];PCOL.c='#7fe05a';
-const ABCD={volley:30,nova:32,snipe:28,quake:34,rally:40,freeze:45,harvest:55,heal:60};
+const ABCD={volley:45,nova:48,snipe:42,quake:50,rally:60,freeze:65,harvest:80,heal:90}; /* v0.39: Nachladen ×1,5 */
 /* Fähigkeit auslösen */
 function useAbility(u){if(!u||!u.abk||over||(u.abcd||0)>0)return;stI('ab');if(isClient()){netSend({a:'ab',id:u.id});u.abcd=99;return}const L=u.abl||1,k=u.abk,R=(u.range||40)*1.3,D=Math.min(12,Math.max(u.dmg||0,(u.dps||0)*2,2));u.abcd=ABCD[k]-(L>1?6:0);
   const inR=r=>dinos.filter(d=>d.hp>0&&d.d>0&&Math.hypot(d.x-u.x,d.y-d.hy-u.y+6)<=r);
-  if(k==='volley'){u.volT=6}
-  else if(k==='nova'){for(const d of inR(R))hitDino(d,D*(L>1?22:12),false,u);fx.push({boom:1,x:u.x,y:u.y-6,life:.25});for(let q=0;q<24;q++){const a=q/24*6.28;fx.push({x:u.x,y:u.y-6,vx:Math.cos(a)*R*2,vy:Math.sin(a)*R*1.2,life:.5,c:NEON.c[q%2],float:1})}shake(.2,1)}
-  else if(k==='snipe'){const t=dinos.filter(d=>d.hp>0&&d.d>0).sort((a,b)=>b.hp-a.hp)[0];if(t){hitDino(t,D*(L>1?70:35),false,u);for(let q=0;q<14;q++){const f=q/14;fx.push({x:u.x+(t.x-u.x)*f,y:u.y-14+(t.y-t.hy-u.y+14)*f,life:.35,c:q%2?'#ffffff':NEON.c[0]})}}}
-  else if(k==='quake'){for(const d of inR(R*1.2)){if(d.ab!=='charge')d.stunT=Math.max(d.stunT||0,d.boss?(L>1?1.2:.7):(L>1?3:2));hitDino(d,D*5,false,u)}shake(.35,2);for(let q=0;q<16;q++)dust(u.x+(Math.random()-.5)*R*2,u.y+(Math.random()-.5)*R*.8,2,'#c8a878')}
-  else if(k==='rally'){for(const o of units)o.ralT=L>1?10:8;banner('KRIEGSRUF!','')}
-  else if(k==='freeze'){for(const d of dinos){if(d.ab==='charge')continue;d.slowV=d.boss?.6:(L>1?.25:.35);d.slowT=L>1?8:6}banner('EISZEIT!','')}
-  else if(k==='harvest'){const g=L>1?140:70;addGold(g);floats.push({txt:'+'+g,x:u.x-4,y:u.y-24,life:1.4})}
-  else if(k==='heal'){const h=Math.min(L>1?6:3,VHP-vhp);vhp+=h;floats.push({txt:'+'+h,x:VIL.x-3,y:VIL.y-34,life:1.4,col:'#7fe05a',nocoin:1})}
+  if(k==='volley'){u.volT=5}
+  else if(k==='nova'){for(const d of inR(R))hitDino(d,D*(L>1?10:6),false,u);fx.push({boom:1,x:u.x,y:u.y-6,life:.25});for(let q=0;q<24;q++){const a=q/24*6.28;fx.push({x:u.x,y:u.y-6,vx:Math.cos(a)*R*2,vy:Math.sin(a)*R*1.2,life:.5,c:NEON.c[q%2],float:1})}shake(.2,1)}
+  else if(k==='snipe'){const t=dinos.filter(d=>d.hp>0&&d.d>0).sort((a,b)=>b.hp-a.hp)[0];if(t){hitDino(t,D*(L>1?30:15),false,u);for(let q=0;q<14;q++){const f=q/14;fx.push({x:u.x+(t.x-u.x)*f,y:u.y-14+(t.y-t.hy-u.y+14)*f,life:.35,c:q%2?'#ffffff':NEON.c[0]})}}}
+  else if(k==='quake'){for(const d of inR(R*1.2)){if(d.ab!=='charge')d.stunT=Math.max(d.stunT||0,d.boss?(L>1?.5:.3):(L>1?1.5:1));hitDino(d,D*3,false,u)}shake(.35,2);for(let q=0;q<16;q++)dust(u.x+(Math.random()-.5)*R*2,u.y+(Math.random()-.5)*R*.8,2,'#c8a878')}
+  else if(k==='rally'){for(const o of units)o.ralT=L>1?8:6;banner('KRIEGSRUF!','')}
+  else if(k==='freeze'){for(const d of dinos){if(d.ab==='charge')continue;d.slowV=d.boss?.8:(L>1?.5:.6);d.slowT=L>1?5:4}banner('EISZEIT!','')}
+  else if(k==='harvest'){const g=L>1?80:40;addGold(g);floats.push({txt:'+'+g,x:u.x-4,y:u.y-24,life:1.4})}
+  else if(k==='heal'){const h=Math.min(L>1?4:2,VHP-vhp);vhp+=h;floats.push({txt:'+'+h,x:VIL.x-3,y:VIL.y-34,life:1.4,col:'#7fe05a',nocoin:1})}
   sfx(k==='heal'||k==='harvest'?'upgrade':k==='snipe'?'laser':k==='nova'||k==='quake'?'blast':k==='freeze'?'freeze':'ability');flashTip(u.abn+'!');updAbar(true)}
 /* Fähigkeiten-Knöpfe links über dem Helden-Knopf */
 let abarKey='';
@@ -2242,7 +2242,7 @@ function update(dt){
     if(!a){d.gone=true;hurtVillage(d);if(over)return;continue}
     d.x=a[0]-a[3]*d.jit;d.y=a[1]+2+a[2]*d.jit;if(Math.abs(a[2])>.3)d.dir=a[2]>0?1:-1}
 
-  for(const u of units){const rk=RK(u.type);u.critA=0;u.pierceA=false;u.buf=1+.05*rk;u.dbuf=(t5Malus(u)?.95:1)*(1+.08*rk);if(u.abcd>0)u.abcd-=dt;if(u.volT>0){u.volT-=dt;u.buf*=3}if(u.ralT>0){u.ralT-=dt;u.buf*=1.5}}
+  for(const u of units){const rk=RK(u.type);u.critA=0;u.pierceA=false;u.buf=1+.05*rk;u.dbuf=(t5Malus(u)?.95:1)*(1+.08*rk);if(u.abcd>0)u.abcd-=dt;if(u.volT>0){u.volT-=dt;u.buf*=2}if(u.ralT>0){u.ralT-=dt;u.buf*=1.3}}
   for(const q of units)if(q.type==='drum'||q.type==='seer'||q.type==='bone'||(q.type==='paint'&&q.dbuff))for(const u of units)if(u!==q&&Math.hypot(u.x-q.x,u.y-q.y)<=q.range){if(q.type==='drum')u.buf=Math.max(u.buf,q.buff);else if(q.type==='seer')u.critA=Math.max(u.critA,q.crit);else{if(q.type==='bone')u.pierceA=true;if(q.dbuff)u.dbuf=Math.max(u.dbuf,1+q.dbuff)}}
   TM=0;heroTick(dt);
   for(const u of units){TM=u.tm||0;if(u.stunT>0){u.stunT-=dt;continue}if(NT[u.type]){newUnitTick(u,dt*u.buf);continue}
