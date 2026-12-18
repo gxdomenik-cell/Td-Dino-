@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 18.12.2026 · Version 0.33 · Arbeitstitel „Urzeit-Wacht“
+Stand: 18.12.2026 · Version 0.34 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -15,7 +15,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.33 |
+| `index.html` | das komplette Spiel, Version 0.34 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 | `manifest.webmanifest`, `icon-32/64/180/192/512.png` | App-Icon und App-Beschreibung (v0.29): „Zum Home-Bildschirm“ startet das Spiel als Vollbild-App |
@@ -218,12 +218,17 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
 36. **v0.33 (Sandras Wünsche):**
     - **Spielstand speichern (nur allein, nicht online):** Ein laufendes Spiel wird je Map gemerkt (`SV.runs[map]`, wird mit dem Profil auch online gesichert). Gespeichert wird **an den Rundengrenzen** (`runKeep`: vor jeder Runde in `startRound`, nach jeder Runde in `endRound`) und beim Verlassen über MENÜ oder beim Schließen/Wechseln der App (`visibilitychange`/`pagehide` → `runOnHide`, sofort online hochladen). Zwischen den Runden wird der aktuelle Stand gespeichert, mitten in einer Runde der Stand vom Rundenbeginn (die Runde wird wiederholt). Gemerkt werden Runde, Gold, Leben, besiegte Dinos, Endlos-Modus, Held (Art, Platz, Stufe, EP) und alle Truppen (Art, Platz geräteunabhängig über `toC`/`fromC`, Stufe, Pfad, Ausgaben, Kills, Zielwahl) – `runSnap()`/`applyRun()`; Ausbauten werden beim Laden über `nextUpg0` nachgebaut.
       **Verloren → Spielstand gelöscht** (`runDrop` in `loseGame`), ebenso nach einem Sieg (wer UNENDLICH WEITER spielt, bekommt ab der nächsten Runde wieder einen Spielstand).
-      Weiterspielen: Map-Karten zeigen „WEITER · R12“; Antippen öffnet das Fenster „SPIELSTAND GEFUNDEN“ (`#resume`) mit WEITERSPIELEN / NEU STARTEN / ZURÜCK. Im Hauptmenü erscheint links neben SPIELEN der orange Knopf **WEITER** (letzter Spielstand, `#hcont`, `lastRun()`).
+      Weiterspielen: Map-Karten zeigen „WEITER · R12“; Antippen öffnet das Fenster „SPIELSTAND GEFUNDEN“ (`#resume`) mit WEITERSPIELEN / NEU STARTEN / ZURÜCK. (Der WEITER-Knopf im Hauptmenü aus v0.33 ist seit v0.34 wieder weg – Sandras Wunsch: Weiterspielen nur über die Map-Karte.)
       EP/Knochen: Beim Verlassen über MENÜ gibt es die Belohnung wie bisher sofort; beim Weiterspielen zählen danach nur neue Runden/Dinos (`PAID`, `runPaid`).
     - **QUESTS** (neuer Knopf im Hauptmenü zwischen ERFOLGE und REKORDE, grünes Zahl-Abzeichen = abholbereit): **50 Aufgaben** (`QST`: id, Name, Text, Wert, Ziel, Knochen), Belohnung zusammen 2.750 Knochen (10–250 je Quest). Fertige Quests stehen oben mit grünem **ABHOLEN**, abgeholte grau unten (`SV.q`). Im Spiel kurze Meldung „QUEST ERFÜLLT!“ (`checkQuests`). Themen: Dinos besiegen (50–5.000), Bosse (1–25), Flieger, gepanzerte Dinos, Truppen platzieren, Ausbauten, Stufe 5, Truppen-Fähigkeiten, Helden-Fähigkeit, Held Stufe 10, Runden überstehen, Gold verdienen, Bauern-Ernte, Spiele/Siege, je Schwierigkeit ein Sieg, 5/15 Maps gewonnen, 3 Goldmedaillen, Endlos Runde 40, LOS!, Dorf-Ausbau, Truppen/Helden freischalten, Online-Spiel.
       Neue Zähler in `SV.st`: `fly, arm, placed, upg, ab, hab, rounds, harv, los, online` (`stI()`; Aktionen anderer Spieler zählen beim Gastgeber nicht mit, `NET.remote`).
     - **Truppen 5 % teurer** (Gold im Spiel): `cost0 = round(Grundpreis × 1,05)`, der Werkstatt-Rabatt rundet jetzt auf ganze Gold statt auf 5. Beispiele: Bogenschütze 63, Bauer 84, Schwertkämpfer 74, Steinwerfer 95, Dino-Reiter 126, Säbelzahn-Bändiger 147. Ausbau-Preise unverändert.
     - Offen: **10 neue Charaktere** – Sandra wählt aus Vorschlägen aus.
+37. **v0.34 (Sandras Wünsche):**
+    - **Truppen-Ränge** im Hauptmenü unter TRUPPEN: jede freigeschaltete Truppe hat Rang 0–5 (`SV.tr`), gekauft mit Knochen (`RCOST` 15/30/50/80/120, zusammen 295 je Truppe), gilt dauerhaft in jedem Spiel. Pro Rang **+8 % Schaden, +5 % Tempo, +3 % Reichweite** (Bauer: +6 % Ernte, +5 % Tempo). Code: `RK(typ)`, `rankRange(u,werte)` (nach `makeUnit` und jedem `Object.assign` eines Ausbaus), Schaden/Tempo über `u.dbuf`/`u.buf` in der Truppen-Schleife, Ernte in `farmG`. Anzeige: Rang-Balken, Bonus-Text, grüner Knopf „RANG n · x KNOCHEN“ (`.rup`).
+    - **Sehr schwer und Extrem viel härter:** `WHARD=[1,1,1,1.35,1.8]` multipliziert die Rundenstärke in `budget()` je Schwierigkeit. In der Map-Auswahl steht bei diesen Gruppen „Truppen-Ränge nötig: im Menü unter TRUPPEN“.
+      Bot (nur die 5 Starttruppen, ohne Held): **Rang 0 verliert auf allen 6 Maps** (Vulkan R19, Aschewüste R19, Lavafall R30, Gletscher R10, Tundra R13, Eishöhle R13); **Rang 5 gewinnt alle** mit 5–8 Leben (Gletscher sogar bis in die geheime Runde).
+    - **WEITER-Knopf im Hauptmenü entfernt** – Weiterspielen über die zuletzt gespielte Map-Karte („WEITER · R…“ → Fenster mit WEITERSPIELEN / NEU STARTEN).
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -239,7 +244,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.33)
+## Aktueller Stand (v0.34)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
