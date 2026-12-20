@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 20.12.2026 · Version 0.47 · Arbeitstitel „Urzeit-Wacht“
+Stand: 20.12.2026 · Version 0.48 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -16,7 +16,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.47 |
+| `index.html` | das komplette Spiel, Version 0.48 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 | `version.json` | aktuelle Versionsnummer; laufende Spiele prüfen sie alle 3 Minuten und laden ein Update von selbst (v0.43) |
@@ -308,6 +308,18 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     - **Rangliste** (Endlos-Modus, nur Online-Profile): nach jedem Endlos-Spiel `uw_submit_score` (PIN-Prüfung, nur Verbesserungen zählen, Plausibilitäts-Prüfung) → Platz → `SV.lbBest`; Fenster RANGLISTE mit Map, Schwierigkeit, ALLEIN/ONLINE und Top 10 (`uw_top`).
     - **Freunde:** Jeder Spieler hat einen festen **Freundes-Code** (6 Zeichen, `SV.fc`, aus dem Profilnamen berechnet). Hinzufügen per Code (`uw_friend`, sonst über die Live-Anzeige). Live-Status über Supabase Realtime: eigener Kanal `uw-f-<CODE>` mit Presence (Name, Bild, „im Menü“ / „spielt Wald · SCHWER · Runde 12“ / „in einer Lobby“, offene Lobby), Freunde lauschen darauf (`frWatch`). **EINLADEN** öffnet bei Bedarf eine Lobby und schickt eine Einladung; der Freund bekommt das Fenster „… lädt dich ein – BEITRETEN“ (`#invite`). Ist ein Freund in einer offenen Lobby: **BEITRETEN**. Grünes Abzeichen = Freunde online.
     - **Sandra muss `supabase-v047.sql` einmal ausführen** (sonst: Rangliste zeigt „noch nicht eingerichtet“, Freunde nur findbar, wenn sie gerade online sind). Lokal mit Postgres 16 getestet; Freunde/Einladen mit echten Verbindungen getestet.
+51. **v0.48 Neue Charaktere (Sandras Auswahl 1, 2, 3, 9, 10 und Held C).** Jetzt 37 Truppen (5 Start + 32 freischaltbar) und 7 Helden. Alle Truppen mit 3 Pfaden (C mit Fähigkeit), eigenem Aussehen (`NT`), Meister-Skin, Rängen, Info-Werten. Nicht selbst auf Balance getestet (Regel 0) – nur Funktionstest.
+
+    | Truppe (key) | Gold | Knochen | Level | Fähigkeit | Pfad A / B / C (Fähigkeit) |
+    | --- | --- | --- | --- | --- | --- |
+    | Grubengräberin (`pit`) | 85 | 70 | 10 | gräbt bis 2 Gruben auf den Weg (alle 4 s); Bodendino steckt 1 s fest (Bosse 30 %), danach kurz langsam; jede Grube hält 4 Dinos | Fallgruben (länger fest + Pfähle 2/4/8 Schaden) / Viele Gruben (3/4/6 Gruben, schneller) / Erdmeisterin (Beben) |
+    | Federtänzerin (`dance`) | 90 | 80 | 13 | Truppen in Reichweite +15 % Reichweite | Weiter Tanz (bis +35 %) / Kriegstanz (Truppen schneller) / Geistertänzerin (Kriegsruf) |
+    | Sonnenspiegel-Weise (`mirror`) | 110 | 90 | 16 | Lichtstrahl auf einen Dino, wird mit der Zeit stärker (bis 4-fach), trifft Flieger | Brennglas (stärkerer Strahl) / Sonnenfeuer (bis 12-fach, lädt schneller) / Sonnenpriesterin (Volltreffer) |
+    | Stammesälteste (`elder`) | 100 | 90 | 20 | Ausbau von Truppen in ihrer Reichweite −10 % | Weisheit (bis −30 %) / Stammesrat (−12 % + Truppen bis +30 % Schaden) / Stammesmutter (Erntefest) |
+    | Knochen-Balliste (`ballista`) | 140 | 110 | 24 | Riesenbolzen (6 Schaden) fliegt durch alle Bodendinos in einer Linie bis zum Kartenrand, Reichweite 6 Felder | Schwere Bolzen (bis 30) / Schnellspanner (bis alle 1,6 s) / Belagerer (Salve) |
+
+    **Held Tok, der Erfinder** (`tok`, 450 Knochen, ab Stammes-Level 22, Farbe blau): Schleuder (trifft Flieger), baut von selbst **Steintürme** neben sich (1 Turm, ab Stufe 3/6/9 bis 4; Abstand 12 s → 8,4 s), die mit 1–5,5 Schaden schleudern. Fähigkeit **Belagerungsmaschine** (60 s, Ansage „KATAPULT!“): 12 s lang alle 0,45 s ein Felsbrocken auf den stärksten Bodendino (8 × Stufe Schaden, Fläche 16 px), ein Katapult steht neben ihm. Türme blockieren Bauplätze („Hier steht ein Turm“); beim Drehen des Handys werden sie neu gebaut.
+    Code: Gruben `pits` (Auslösen nach den Fallen, `d.pitT` gegen Mehrfach-Treffer), Bolzen `bolts`, Strahl `u.bt`/`u.bm` (Zeichnung in `render`), Reichweite-Aura über `u.range0` (in `rankRange`) × `u.rb`, Rabatt `elderDisc(u)` in `nextUpg`, Tok: `heroStats('tok')`, `HDEF.tok`, `tokSpot`, `TURRET`, `drawTurret`, `h.turrets`, `h.siege`, Geschoss-Art `rock`. Neue Werte in `buffUpg` (`bdps`) und Pfad C (`o()`: stuck, pitMax, bdps, rbuf, disc). `level-wand.png` neu.
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -323,7 +335,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.47)
+## Aktueller Stand (v0.48)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
