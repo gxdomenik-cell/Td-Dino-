@@ -197,7 +197,7 @@ img.av{image-rendering:pixelated}
   <div id="htop"><div id="hlvl" class="chip" role="button" tabindex="0" aria-label="Profil"><img class="hav av" id="hav" alt=""><div><div class="hn"><span class="sync" id="hsync"></span><span id="hpn">DEIN STAMM</span><span class="lv" id="hlv">1</span></div><div class="xp"><i id="hxp"></i></div><div class="xt" id="hxt"></div></div></div>
     <div id="hbone" class="chip" title="Knochen"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f4ecd8" d="M2 3h3v1h1v1h4V4h1V3h3v3h-1v4h1v3h-3v-1h-1v-1H6v1H5v1H2v-3h1V6H2z"/></svg><span id="hbn" class="bonesn">0</span><small>KNOCHEN</small></div>
     <button class="snd"></button><button id="hset" aria-label="Einstellungen"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 1h2v2h1v1h1V3h2v2h-1v1h1v1h2v2h-2v1h-1v1h1v2h-2v-1h-1v1H9v2H7v-2H6v-1H5v1H3v-2h1v-1H3V9H1V7h2V6h1V5H3V3h2v1h1V3h1zm0 5v1H6v2h1v1h2V9h1V7H9V6z"/></svg></button></div>
-  <div id="hext"><button data-p="chal" aria-label="Herausforderungen"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7fe05a" d="M2 3h12v11H2z"/><path fill="#1a1008" d="M3 6h10v7H3z"/><path fill="#f4ecd8" d="M4 1h2v4H4zm6 0h2v4h-2z"/><path fill="#ffd23f" d="M7 8h2v1h1v2H9v1H7v-1H6V9h1z"/></svg><span>TÄGLICH</span><i class="badge new" id="hchn" hidden>!</i></button><button data-p="col" aria-label="Sammlung"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#c87aff" d="M3 1h10v2h2v10h-2v2H3v-2H1V3h2z"/><path fill="#ffd23f" d="M7 4h2v3h3v2H9v3H7V9H4V7h3z"/></svg><span>SKINS</span><i class="badge new" id="hcoln" hidden>!</i></button></div>
+  <div id="hext"><button data-p="chal" aria-label="Herausforderungen"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7fe05a" d="M2 3h12v11H2z"/><path fill="#1a1008" d="M3 6h10v7H3z"/><path fill="#f4ecd8" d="M4 1h2v4H4zm6 0h2v4h-2z"/><path fill="#ffd23f" d="M7 8h2v1h1v2H9v1H7v-1H6V9h1z"/></svg><span>TÄGLICH</span><i class="badge new" id="hchn" hidden>!</i></button><button data-p="sea" aria-label="Saison"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff9a3c" d="M7 1h2v2h2v2h2v2h-2v2h2v2h-2v2H9v2H7v-2H5v-2H3V9h2V7H3V5h2V3h2z"/><path fill="#ffd23f" d="M7 5h2v6H7z"/></svg><span>SAISON</span><i class="badge" id="hsean">0</i></button><button data-p="col" aria-label="Sammlung"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#c87aff" d="M3 1h10v2h2v10h-2v2H3v-2H1V3h2z"/><path fill="#ffd23f" d="M7 4h2v3h3v2H9v3H7V9H4V7h3z"/></svg><span>SKINS</span><i class="badge new" id="hcoln" hidden>!</i></button></div>
   <div id="hlogo">URZEIT-WACHT<small>STEINZEIT GEGEN DINOS</small></div>
   <div id="hnav"><div id="hside">
     <button data-p="troops" style="--i:0"><img id="hicoT" alt=""><span>TRUPPEN</span></button>
@@ -615,6 +615,12 @@ img.av{image-rendering:pixelated}
 .chc{align-items:flex-start}.chth{width:120px;image-rendering:pixelated;box-shadow:0 0 0 2px var(--edge)}.chc b{display:block;margin:4px 0}.chr{display:block;font-size:7px;color:#ff9a7a;margin:3px 0;line-height:1.6}
 .chgo{margin-top:6px;padding:9px 14px;font-size:8px;background:#3f9a2a;color:#fff}
 @media (max-width:520px){.chc{flex-direction:column}.chth{width:100%}}
+
+/* v0.47 Saison */
+.seah{display:flex;align-items:center;gap:12px;font-size:8px;margin-bottom:10px}.seah b{font-weight:normal;color:#fff;display:block;margin-bottom:6px}
+.seag{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}.seat{background:#1a1008;box-shadow:inset 0 0 0 2px #4a3420;padding:6px 4px;text-align:center;font-size:6px;line-height:1.5;display:grid;gap:3px}
+.seat b{font-weight:normal;font-size:10px;color:#c8b088}.seat.ok{box-shadow:inset 0 0 0 2px #3f9a2a;background:#1e2a10}.seat.ok b{color:#7fe05a}.seat.sp{box-shadow:inset 0 0 0 2px #ffd23f}.seat.sp span{color:#ffd23f}
+#hext #hsean{background:#c0501c;color:#fff}
 </style>
 <script>
 'use strict';
@@ -2136,6 +2142,19 @@ function evTick(dt){if(!EV||!wave.on)return;EVT+=dt;
   if(EV==='quake'&&EVT-EVQ>=5){EVQ=EVT;shake(.4,2);for(const d of dinos)if(d.hp>0&&!d.fly&&!d.boss&&d.ab!=='charge')d.stunT=Math.max(d.stunT||0,1.2);for(let k=0;k<14;k++)dust(Math.random()*W,Math.random()*H,2,'#c8a878')}
   if(EV==='storm'){for(const d of dinos)if(d.fly&&d.hp>0){d.slowT=.2;d.slowV=Math.min(d.slowV||1,.6)}if(Math.random()<dt*40)fx.push({x:Math.random()*W,y:-4,vx:-30,vy:160,life:1.4,c:'#a8c8e8',float:1})}
   if(EV==='gold'&&Math.random()<dt*6)fx.push({x:Math.random()*W,y:-4,vx:0,vy:50,life:2.5,c:'#ffd23f',float:1})}
+/* ===== v0.47 Saisons: 4 Wochen, 30 Stufen à 100 Saison-Punkte ===== */
+const SEA_EPOCH=Date.UTC(2026,11,14),SEA_LEN=28*864e5,SEA_TIERS=30,SEA_PER=100;
+const seaId=()=>Math.floor((Date.now()-SEA_EPOCH)/SEA_LEN)+1,seaLeft=()=>Math.max(0,Math.ceil((SEA_EPOCH+seaId()*SEA_LEN-Date.now())/864e5));
+const SEA_SPECIAL={15:'Flammenrahmen',20:'Skin Schatten-Krieger',30:'Skins Lava-Grok + Frost-Steinwerfer'};
+const seaBones=t=>(15+5*t)*(t%5===0?2:1);
+function seaCur(){if(!SV.sea||SV.sea.id!==seaId())SV.sea={id:seaId(),pts:0,tier:0};return SV.sea}
+function addSP(n){if(n<=0)return;const S=seaCur();S.pts+=Math.round(n);const nt=Math.min(SEA_TIERS,Math.floor(S.pts/SEA_PER));
+  for(let t=S.tier+1;t<=nt;t++){SV.bones+=seaBones(t);if(screen==='game')setTip('<span><b>SAISON-STUFE '+t+'!</b> +'+seaBones(t)+' Knochen'+(SEA_SPECIAL[t]?' · '+SEA_SPECIAL[t]:'')+'</span>',false)}
+  if(nt>S.tier){S.tier=nt;SV.sTop=Math.max(SV.sTop||0,nt);sfx('upgrade')}save()}
+function seaHTML(){const S=seaCur(),f=S.tier>=SEA_TIERS?100:Math.round((S.pts%SEA_PER)/SEA_PER*100);
+  return '<p>Saison '+S.id+' · noch '+seaLeft()+' Tage. Saison-Punkte gibt es für jedes Spiel (besiegte Dinos, Runden, Siege) und für Herausforderungen. Jede Stufe bringt Knochen – auf Stufe 15, 20 und 30 gibt es besondere Belohnungen.</p>'
+    +'<div class="seah"><span class="lvb">'+S.tier+'</span><div style="flex:1"><b>STUFE '+S.tier+' / '+SEA_TIERS+'</b><div class="pb"><i style="width:'+f+'%"></i></div>'+(S.tier<SEA_TIERS?(S.pts%SEA_PER)+' / '+SEA_PER+' Punkte bis Stufe '+(S.tier+1):'Saison abgeschlossen!')+'</div></div>'
+    +'<div class="seag">'+Array.from({length:SEA_TIERS},(_,i)=>{const t=i+1,sp=SEA_SPECIAL[t];return '<div class="seat'+(t<=S.tier?' ok':'')+(sp?' sp':'')+'"><b>'+t+'</b><span>'+(sp?sp:'+'+seaBones(t)+' Kn.')+'</span></div>'}).join('')+'</div>'}
 /* ===== v0.47 Skins, Rahmen, Meisterschaft: nur Aussehen, selten und schwer zu bekommen ===== */
 const RAR={s:['SELTEN','#5ab0ff'],e:['EPISCH','#c87aff'],l:['LEGENDÄR','#ffd23f']};
 const seasonTop=()=>SV.sTop||0,emMax=()=>Math.max(0,...[SV.best,SV.mp.best].flatMap(B=>Object.values(B).map(b=>b&&b.em?Math.max(...b.em):0))),
@@ -2785,7 +2804,7 @@ let gameRecorded=false;
 function recordGame(won,kind){if(gameRecorded||!M)return null;gameRecorded=true;const BB=BEST(NET.inGame),r=Math.min(wave.n,ROUNDS),b=BB[cur]||{};
   if(!PAID.g)SV.st.games++;if(won)SV.st.wins++;
   BB[cur]={dw:(b.dw||0)|(won?1<<DIFF:0),r:Math.max(b.r||0,r),w:!!(b.w||won),l:Math.max(b.l||0,won?vhp:0),f:!!(b.f||(won&&vhp>=VHP)),legend:!!(b.legend||kind==='legend')};
-  const nr=Math.max(0,r-PAID.r),xp=Math.max(0,kills-PAID.k)+nr*5+(won?100:0)+(kind==='legend'?200:0),bones=EMODE?0:nr+(won?25:0)+(kind==='legend'?50:0);SV.bones+=bones;const up=addXP(xp);save();checkAch();return {xp,bones,up}}
+  const nr=Math.max(0,r-PAID.r),xp=Math.max(0,kills-PAID.k)+nr*5+(won?100:0)+(kind==='legend'?200:0),bones=EMODE?0:nr+(won?25:0)+(kind==='legend'?50:0);SV.bones+=bones;const up=addXP(xp);addSP(Math.max(0,kills-PAID.k)/5+(EMODE?wave.n:nr)*2+(won?50:0));save();checkAch();return {xp,bones,up}}
 function fullOf(b){return !!(b&&b.w&&(b.f||(!('f' in b)&&b.l>=20)))}
 /* v0.44: Rahmen je Map – Bronze = Leicht geschafft, Silber = Mittel, Gold = Schwer; alle Maps einer Sterne-Gruppe auf allen 3 Stufen = Rot (Sequenz).
    Einzelspieler (SV.best) und Multiplayer (SV.mp.best) werden getrennt gezählt. */
@@ -2910,7 +2929,7 @@ function renderHubScene(dt){hubBuild();const g=hctx,L=HS.L,{w,h,gy,front,X}=L,py
 const hub=document.getElementById('hub'),hcv=document.getElementById('hcv'),hctx=hcv.getContext('2d'),hpanel=document.getElementById('hpanel');
 function frameCls(){const f=SV.frame&&SV.frames[SV.frame]&&FRAMES[SV.frame];return f?' pfr':''}
 function frameStyle(){const f=SV.frame&&SV.frames[SV.frame]&&FRAMES[SV.frame];return f?'--c1:'+f.c[0]+';--c2:'+f.c[1]:''}
-function renderHub(){checkQuests();checkSkins();{const e=document.getElementById('hchn');if(e)e.hidden=chalDone('d')}{const a=document.getElementById('hav');a.className='hav av'+frameCls();a.style.cssText=frameStyle()}if(newsUnseen()||SV.migInfo||(SV.lvUp&&SV.lvUp.length))setTimeout(()=>{if(screen!=='hub'||!hpanel.hidden)return;if(newsUnseen())openPanel('news');else if(SV.migInfo||(SV.lvUp&&SV.lvUp.length))openPanel('lvup')},600);const L=lvlOf(SV.xp),P=curProf();document.getElementById('hlv').textContent='LV '+L.l;if(P){document.getElementById('hav').src=avatarURL(P.av);document.getElementById('hpn').textContent=P.name;setSync(syncState||(P.online&&cloudOn()?'wait':'off'))}document.getElementById('hxp').style.width=Math.round(L.cur/L.need*100)+'%';
+function renderHub(){checkQuests();checkSkins();{const e=document.getElementById('hsean');if(e)e.textContent=seaCur().tier}{const e=document.getElementById('hchn');if(e)e.hidden=chalDone('d')}{const a=document.getElementById('hav');a.className='hav av'+frameCls();a.style.cssText=frameStyle()}if(newsUnseen()||SV.migInfo||(SV.lvUp&&SV.lvUp.length))setTimeout(()=>{if(screen!=='hub'||!hpanel.hidden)return;if(newsUnseen())openPanel('news');else if(SV.migInfo||(SV.lvUp&&SV.lvUp.length))openPanel('lvup')},600);const L=lvlOf(SV.xp),P=curProf();document.getElementById('hlv').textContent='LV '+L.l;if(P){document.getElementById('hav').src=avatarURL(P.av);document.getElementById('hpn').textContent=P.name;setSync(syncState||(P.online&&cloudOn()?'wait':'off'))}document.getElementById('hxp').style.width=Math.round(L.cur/L.need*100)+'%';
   document.getElementById('hxt').textContent=L.cur+' / '+L.need+' EP';updBones();
   document.getElementById('hachn').textContent=ACH.filter(a=>SV.ach[a.id]).length+'/'+ACH.length;document.getElementById('hicoT').src=iconFor('archer',5,'a');document.getElementById('hicoV').src=vIcon('werk',3);document.getElementById('hicoH').src=heroIcon(SV.hero,0);HS.key='';document.getElementById('hviln').hidden=!vilCanBuy();{const qn=qOpen().length,e=document.getElementById('hqn');e.hidden=!qn;e.textContent=qn;}
   [...cards.querySelectorAll('.card')].forEach(c=>{const i=+c.dataset.i;let r=c.querySelector('.rec');if(!r){r=document.createElement('div');r.className='rec';c.querySelector('.ds').after(r)}r.textContent=recText(i);const fr=frameOf(i,false);for(let q=0;q<5;q++)c.classList.toggle('fr'+q,q===fr);c.title=fr?'Rahmen: '+MEDAL_TXT[fr]:'';let rs=c.querySelector('.cres');if(!rs){rs=document.createElement('span');rs.className='cres';c.appendChild(rs)}const R=SV.runs[i];rs.hidden=!R;if(R)rs.textContent='WEITER · R'+R.n});
@@ -2925,6 +2944,7 @@ function openPanel(k){const B=document.getElementById('hbody');let t='',h='';
              :curLvl()<(LVREQ[o]||1)?'<br><span class="lvlock">GESPERRT · AB STAMMES-LEVEL '+LVREQ[o]+'</span>'
              :'<br><button class="unl" data-u="'+o+'"'+(SV.bones<BONES[o]?' disabled':'')+' style="margin-top:6px;padding:7px 8px;font-size:7px">FREISCHALTEN · '+BONES[o]+' KNOCHEN</button>')+'</div></div>'}).join('')+'</div>'}
   else if(k==='set'){t='EINSTELLUNGEN';h=setHTML()}
+  else if(k==='sea'){t='SAISON '+seaCur().id;h=seaHTML()}
   else if(k==='chal'){t='HERAUSFORDERUNGEN';h=chalHTML()}
   else if(k==='col'){const nOwn=Object.keys(SKINS).filter(i=>SV.skins[i]).length+Object.keys(FRAMES).filter(i=>SV.frames[i]).length,nAll=Object.keys(SKINS).length+Object.keys(FRAMES).length;t='SAMMLUNG '+nOwn+'/'+nAll;
      const card=(id,S,prev,own,on,kind)=>'<div class="hc skc'+(own?'':' lock')+(on?' on':'')+'" style="--rc:'+RAR[S.r][1]+'">'+prev+'<div style="flex:1"><span class="rar">'+RAR[S.r][0]+'</span><b>'+S.n+'</b>'+(own?'':'<span class="skhow">'+S.how+'</span>')
