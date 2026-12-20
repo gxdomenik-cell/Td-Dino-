@@ -58,7 +58,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <h1>URZEIT-WACHT</h1>
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
-    <p class="ver">Test-Version 0.39</p>
+    <p class="ver">Test-Version 0.40</p>
     <p class="ver" id="a2hs" hidden>Tipp: Im Browser auf „Teilen“ und dann „Zum Home-Bildschirm“ – dann startet Urzeit-Wacht als Vollbild-App.</p>
   </div>
 </section>
@@ -545,6 +545,11 @@ img.av{image-rendering:pixelated}
 /* v0.34 Truppen-Ränge */
 .rk{display:flex;align-items:center;gap:6px;margin:5px 0 3px;color:var(--gold)}.rup{margin-top:6px;padding:7px 8px;font-size:7px;background:#3f9a2a;color:#fff}.rup:disabled{background:#4a3a2a;color:#a89a80}
 .tier{flex-wrap:wrap}.tierh{display:block;width:100%;font-size:7px;color:#ff9a7a;margin-top:4px;letter-spacing:0}
+
+/* v0.40 Name ändern */
+.pfname{display:flex;gap:8px}.pfname input{flex:1;min-width:0;font:inherit;font-size:10px;padding:9px 8px;background:#1a1008;color:#fff;border:0;box-shadow:inset 0 0 0 2px #6a4a2a}
+.pfname input:focus{outline:none;box-shadow:inset 0 0 0 2px #ffd23f}.pfname button{padding:9px 10px;font-size:7px;background:#3f9a2a;color:#fff}
+#pfnmmsg{font-size:7px;color:#ffd23f;min-height:9px;line-height:1.5}
 </style>
 <script>
 'use strict';
@@ -3009,11 +3014,17 @@ function bindSet(){const B=document.getElementById('hbody');
   B.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(k==='mode'){cycleSnd()}else if(k==='auto'){AUTO=!AUTO;try{localStorage.setItem('uw_auto',AUTO?'1':'0')}catch(_){}renderAuto()}else{SET[k]=SET[k]?0:1;saveSet();if(k==='vib')vib(60)}sfx('click');openPanel('set')})}
 function enterHub(){if(curProf())goHub();else showLogin()}
 /* Profil-Fenster im Hauptmenü */
+/* v0.40: Profil umbenennen – Spielstand wandert auf dem Gerät zum neuen Namen */
+function renameLocal(oldK,nk,n){const P=PROF.list[oldK];P.name=n;
+  if(nk!==oldK){try{const d=localStorage.getItem(SAVE_KEY+':'+oldK);if(d!=null)localStorage.setItem(SAVE_KEY+':'+nk,d);localStorage.removeItem(SAVE_KEY+':'+oldK)}catch(_){}
+    PROF.list[nk]=P;delete PROF.list[oldK];if(PROF.active===oldK)PROF.active=nk}
+  saveProf();save()}
 function profileHTML(){const P=curProf();if(!P)return '';const L=lvlOf(SV.xp);
   const st=P.online&&cloudOn()?'<span style="color:#7fe05a">Online gespeichert.</span> Melde dich auf jedem Gerät mit <span style="color:#fff">'+P.name+'</span> und deiner PIN an.'
     :cloudOn()?'Nur auf diesem Gerät gespeichert.<br><button id="pfup" style="margin-top:6px;padding:8px 10px;font-size:7px">ONLINE SICHERN</button>'
     :'Nur auf diesem Gerät gespeichert (Online-Speicher noch nicht eingerichtet).';
   return '<div class="hc pfhead">'+avImg(P.av)+'<div><b>'+P.name+'</b>Stammes-Level '+L.l+' · '+SV.bones+' Knochen<br>'+st+'</div></div>'
+    +'<div class="lgl">NAME ÄNDERN</div><div class="pfname"><input id="pfnm" maxlength="12" autocomplete="off" spellcheck="false" value="'+P.name+'" aria-label="Neuer Name"><button id="pfnmok">SPEICHERN</button></div><div id="pfnmmsg" role="status"></div>'
     +'<div class="lgl">PROFILBILD ÄNDERN</div><div id="pfav">'+AVS.map((a,i)=>'<button data-a="'+i+'"'+(i===P.av?' class="on"':'')+' aria-label="Profilbild '+(i+1)+'">'+avImg(i)+'</button>').join('')+'</div>'
     +'<div class="pfbtns"><button id="pfsw">PROFIL WECHSELN</button><button id="pfnew">NEUES PROFIL</button><button id="pfdel">VON DIESEM GERÄT ENTFERNEN</button></div>'}
 function bindProfile(){const P=curProf();if(!P)return;
@@ -3022,6 +3033,17 @@ function bindProfile(){const P=curProf();if(!P)return;
   document.getElementById('pfnew').onclick=()=>{hpanel.hidden=true;fadeTo(()=>showLogin('new'))};
   const d=document.getElementById('pfdel');d.onclick=()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent=P.online?'WIRKLICH? (ONLINE BLEIBT ES)':'WIRKLICH? ALLES WEG!';return}
     try{localStorage.removeItem(SAVE_KEY+':'+PROF.active)}catch(_){}delete PROF.list[PROF.active];PROF.active=null;saveProf();hpanel.hidden=true;fadeTo(()=>showLogin())};
+  const nm=document.getElementById('pfnm'),nb=document.getElementById('pfnmok'),msg=t=>{document.getElementById('pfnmmsg').textContent=t};
+  nm.onkeydown=e=>{if(e.key==='Enter')nb.click()};
+  nb.onclick=async()=>{const n=nm.value.trim(),oldK=PROF.active,nk=nameKey(n);
+    if(n===P.name){msg('Das ist schon dein Name.');return}
+    if(!NAME_RX.test(n)){msg(CERR.name);return}
+    if(nk!==oldK&&PROF.list[nk]){msg('Diesen Namen gibt es auf diesem Gerät schon.');return}
+    if(P.online&&cloudOn()){nb.disabled=true;nb.textContent='…';
+      let r=null;try{r=await cloudCall('uw_rename',{p_name:P.name,p_pin:P.pin,p_new:n})}catch(e){nb.disabled=false;nb.textContent='SPEICHERN';msg(/404/.test(e.message)?'Online-Umbenennen ist noch nicht eingerichtet (SQL im Supabase-Editor ausführen).':CERR.net);return}
+      nb.disabled=false;nb.textContent='SPEICHERN';
+      if(!r||!r.ok){msg(r&&r.err==='pin'?'Die gespeicherte PIN stimmt nicht – bitte neu anmelden.':CERR[r&&r.err]||'Geht gerade nicht.');return}}
+    renameLocal(oldK,nk,n);sfx('upgrade');renderHub();openPanel('profile');msg('Name geändert!')};
   const up=document.getElementById('pfup');if(up)up.onclick=async()=>{up.disabled=true;up.textContent='…';
     try{const r=await cloudCall('uw_register',{p_name:P.name,p_pin:P.pin,p_avatar:P.av,p_data:SV,p_updated:SV.t||Date.now()});
       if(r.ok){P.online=true;delete P.bad;saveProf();setSync('ok');openPanel('profile')}else{up.textContent=r.err==='taken'?'NAME SCHON VERGEBEN':'GEHT GERADE NICHT';}}catch(_){up.textContent='KEINE VERBINDUNG'}}}
