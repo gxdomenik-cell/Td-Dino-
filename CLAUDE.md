@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 20.12.2026 · Version 0.41 · Arbeitstitel „Urzeit-Wacht“
+Stand: 20.12.2026 · Version 0.42 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -16,7 +16,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.41 |
+| `index.html` | das komplette Spiel, Version 0.42 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 | `level-wand.png` | Übersicht: Startcharaktere und ab welchem Stammes-Level welche Truppe/welcher Held kaufbar ist (v0.41) |
@@ -279,6 +279,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     - **Umstellung für alle Spieler** (einmalig in `normSave`, Merker `SV.mig=41`, auch für Online-Stände): altes Level nach alter Kurve (`oldLvlOf`), EP auf 0 (Level 1), **(altes Level − 1) × 100 Knochen**; Fenster „NEUES LEVEL-SYSTEM“ (`SV.migInfo`).
     - **Level-Belohnungen:** je Aufstieg 40 + 10 × Level Knochen, alle 5 Level +200 (`lvlReward`); Fenster „LEVEL AUF!“ mit allem, was jetzt kaufbar ist (`SV.lvUp`, `openPanel('lvup')`); Ende-Bildschirm zeigt „LEVEL AUF!“.
     - `SV.lvl` wird mitgespeichert (für `supabase-players.sql`).
+45. **v0.42 Schwierigkeit je Map (Teil 2):** Antippen einer Map-Karte öffnet immer das Fenster `#resume` (`pickMap`): Map-Name, ggf. „SPIELSTAND GEFUNDEN“ mit WEITERSPIELEN, darunter **LEICHT** (Gegner −10 %), **MITTEL** (normal), **SCHWER** (Gegner +20 %) mit „GESCHAFFT“ je Stufe; neues Spiel ersetzt einen Spielstand. Code: `DIFF` (0/1/2), `DNAME`, `DMUL=[.9,1,1.2]` in `budget()` (gilt für alle Dinos und Bosse), `loadMap(i,res,df)`, Spielstand merkt `df`, Anzeige „MAP 7 · Wald · SCHWER“. Siege je Stufe als Bitmaske `best[map].dw` (1 Leicht, 2 Mittel, 4 Schwer); alte Siege zählen als Mittel (`normSave`). Online vorerst immer Mittel (`NET.df`, kommt mit Teil 4).
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -294,7 +295,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.41)
+## Aktueller Stand (v0.42)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
