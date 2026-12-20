@@ -58,7 +58,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <h1>URZEIT-WACHT</h1>
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
-    <p class="ver">Test-Version 0.40</p>
+    <p class="ver">Test-Version 0.41</p>
     <p class="ver" id="a2hs" hidden>Tipp: Im Browser auf „Teilen“ und dann „Zum Home-Bildschirm“ – dann startet Urzeit-Wacht als Vollbild-App.</p>
   </div>
 </section>
@@ -550,6 +550,10 @@ img.av{image-rendering:pixelated}
 .pfname{display:flex;gap:8px}.pfname input{flex:1;min-width:0;font:inherit;font-size:10px;padding:9px 8px;background:#1a1008;color:#fff;border:0;box-shadow:inset 0 0 0 2px #6a4a2a}
 .pfname input:focus{outline:none;box-shadow:inset 0 0 0 2px #ffd23f}.pfname button{padding:9px 10px;font-size:7px;background:#3f9a2a;color:#fff}
 #pfnmmsg{font-size:7px;color:#ffd23f;min-height:9px;line-height:1.5}
+
+/* v0.41 Level-System */
+.lvlock{display:inline-block;margin-top:6px;padding:6px 8px;font-size:7px;color:#ff9a7a;background:#1a1008;box-shadow:inset 0 0 0 2px #6a3a2a}
+.lvc{align-items:center}.lvb{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;font-size:14px;color:#1a1008;background:#ffd23f;box-shadow:inset -3px -3px 0 #c8902a,0 0 0 3px var(--edge)}
 </style>
 <script>
 'use strict';
@@ -2093,11 +2097,11 @@ function hurtVillage(d){if(over)return;vib(40);if(isClient()){d.gone=true;return
 function winGame(kind){over=true;runDrop();if(NET.role==='host'&&NET.ch)NET.ch.send({type:'broadcast',event:'over',payload:{win:1,kind:kind||''}});const rw=recordGame(true,kind);playMusic(null);sfx(kind==='legend'?'legend':'win');info.hidden=true;endDrag();setPanel(false);buildType=null;sel=null;ghost=null;updateBar();clearTimeout(tipTimer);tipTimer=null;tip.hidden=true;
   overEl.classList.add('win');overEl.classList.toggle('legend',kind==='legend');
   document.getElementById('overh').textContent=kind==='legend'?'LEGENDÄR!':'DU HAST ES GESCHAFFT!';document.getElementById('goon').hidden=isClient();document.getElementById('again').hidden=isClient();document.getElementById('overend').hidden=false;
-  document.getElementById('overtxt').textContent=(kind==='legend'?'Du hast den geheimen Nachtstachel besiegt! ':kind==='escaped'?'Der geheime Nachtstachel ist entkommen … ':'')+'Das Dorf ist gerettet! Alle '+ROUNDS+' Runden geschafft · Dorf-Leben: '+vhp+'/'+VHP+' · Besiegte Dinos: '+kills;overEl.hidden=false;if(typeof rw!=='undefined'&&rw)document.getElementById('overtxt').textContent+=' · +'+rw.xp+' EP · +'+rw.bones+' Knochen';document.getElementById('goon').focus()}
+  document.getElementById('overtxt').textContent=(kind==='legend'?'Du hast den geheimen Nachtstachel besiegt! ':kind==='escaped'?'Der geheime Nachtstachel ist entkommen … ':'')+'Das Dorf ist gerettet! Alle '+ROUNDS+' Runden geschafft · Dorf-Leben: '+vhp+'/'+VHP+' · Besiegte Dinos: '+kills;overEl.hidden=false;if(typeof rw!=='undefined'&&rw)document.getElementById('overtxt').textContent+=' · +'+rw.xp+' EP · +'+rw.bones+' Knochen'+(rw.up?' · LEVEL AUF!':'');document.getElementById('goon').focus()}
 function loseGame(){over=true;runDrop();if(NET.role==='host'&&NET.ch)NET.ch.send({type:'broadcast',event:'over',payload:{win:0}});const rw=recordGame(false);playMusic(null);sfx('lose');info.hidden=true;if(typeof endDrag==='function')endDrag();setPanel(false);vhit=0;buildType=null;sel=null;ghost=null;updateBar();clearTimeout(tipTimer);tipTimer=null;tip.hidden=true;
   overEl.classList.remove('win','legend');document.getElementById('overh').textContent='DAS DORF IST GEFALLEN';document.getElementById('goon').hidden=true;document.getElementById('overend').hidden=true;document.getElementById('again').hidden=isClient();
   const er=endless?recordEndless():null;
-  document.getElementById('overtxt').textContent=er?'Unendlich-Modus: bis Runde '+wave.n+' gekommen'+(er.best?' – neuer Rekord!':'')+' · +'+er.bones+' Knochen':'Runde '+wave.n+' von '+ROUNDS+' · Besiegte Dinos: '+kills;overEl.hidden=false;if(typeof rw!=='undefined'&&rw)document.getElementById('overtxt').textContent+=' · +'+rw.xp+' EP · +'+rw.bones+' Knochen';
+  document.getElementById('overtxt').textContent=er?'Unendlich-Modus: bis Runde '+wave.n+' gekommen'+(er.best?' – neuer Rekord!':'')+' · +'+er.bones+' Knochen':'Runde '+wave.n+' von '+ROUNDS+' · Besiegte Dinos: '+kills;overEl.hidden=false;if(typeof rw!=='undefined'&&rw)document.getElementById('overtxt').textContent+=' · +'+rw.xp+' EP · +'+rw.bones+' Knochen'+(rw.up?' · LEVEL AUF!':'');
   document.getElementById('again').focus()}
 function addGold(n){gold+=n;if(n>0&&screen==='game')SV.st.gold+=n;updateGold()}
 function dust(x,y,n,c){for(let i=0;i<n;i++)fx.push({x,y,vx:(Math.random()-.5)*50,vy:-10-Math.random()*25,life:.45,c:c||'#b8a890'})}
@@ -2571,7 +2575,7 @@ async function pushCloud(keep){const P=curProf();if(!P||!P.online||!cloudOn()||p
   try{const r=await cloudCall('uw_save',{p_name:P.name,p_pin:P.pin,p_avatar:P.av,p_data:SV,p_updated:SV.t||0},keep);
     if(r.ok)setSync('ok');else if(r.err==='older'){adoptCloud(r);setSync('ok')}else{setSync('err');if(r.err==='pin'||r.err==='unknown'){P.online=false;P.bad=1;saveProf()}}}
   catch(_){setSync('err')}finally{pushing=false}}
-function adoptCloud(r){if(screen==='game')return;SV=normSave(r.data||{});SV.t=r.updated||SV.t;const P=curProf();if(P&&r.avatar!=null){P.av=r.avatar;saveProf()}
+function adoptCloud(r){if(screen==='game')return;SV=normSave(r.data||{});SV.t=r.updated||SV.t;if(SV.migNew)save();const P=curProf();if(P&&r.avatar!=null){P.av=r.avatar;saveProf()}
   try{localStorage.setItem(saveKey(),JSON.stringify(SV))}catch(_){}buildBar();if(screen==='hub'||screen==='select')renderHub()}
 async function pullCloud(){const P=curProf();if(!P)return;if(!P.online||!cloudOn()){setSync('off');return}
   try{const r=await cloudCall('uw_login',{p_name:P.name,p_pin:P.pin});
@@ -2582,18 +2586,31 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&syncState=
 addEventListener('online',()=>{if(syncState==='err'||syncState==='wait')pushCloud(false)});
 
 /* ---- Profil wechseln / anlegen ---- */
-function useProfile(k){PROF.active=k;saveProf();SV=loadSave();updBones();buildBar();applyVil();HS.key='';setSync(curProf().online&&cloudOn()?'wait':'off');pullCloud()}
+function useProfile(k){PROF.active=k;saveProf();SV=loadSave();if(SV.migNew)save();updBones();buildBar();applyVil();HS.key='';setSync(curProf().online&&cloudOn()?'wait':'off');pullCloud()}
 const SAVE_KEY='uw_save';
 function saveKey(){return PROF.active?SAVE_KEY+':'+PROF.active:SAVE_KEY}
 function loadSave(){let d=null;try{d=JSON.parse(localStorage.getItem(saveKey()))}catch(_){}return normSave(d||{})}
 function normSave(d){
   const r={v:1,tr:d.tr||{},t:d.t||0,xp:d.xp||0,bones:d.bones||0,unl:d.unl||{},gift:d.gift||0,best:d.best||{},ach:d.ach||{},vil:Object.assign({lager:0,wall:0,werk:0,forge:0,korn:0},d.vil||{}),heroes:Object.assign({grok:1},d.heroes||{}),hero:d.hero||'grok',st:Object.assign({kills:0,gold:0,wins:0,games:0,bosses:0,lvl5:0,farm5:0,fly:0,arm:0,placed:0,upg:0,ab:0,hab:0,rounds:0,harv:0,los:0,online:0,hero10:0},d.st||{}),runs:d.runs||{},q:d.q||{}};
-  if(!r.gift){r.gift=1;r.bones+=100}return r}
-let SV=loadSave();updBones();
+  if(!r.gift){r.gift=1;r.bones+=100}
+  r.lvUp=d.lvUp||[];r.migInfo=d.migInfo||null;r.mig=d.mig||0;
+  if(r.mig<41){const ol=oldLvlOf(r.xp);r.mig=41;if(ol>1||r.xp>0){const g=(ol-1)*100;r.bones+=g;r.migInfo={old:ol,bones:g};r.xp=0;r.migNew=1}}
+  return r}
+let SV=loadSave();if(SV.migNew)save();updBones();
 try{const st=matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(!st&&/iPhone|iPad|Android/i.test(navigator.userAgent))document.getElementById('a2hs').hidden=false}catch(_){}
-function save(){SV.t=Date.now();try{localStorage.setItem(saveKey(),JSON.stringify(SV))}catch(_){}schedulePush()}
+function save(){SV.t=Date.now();SV.lvl=lvlOf(SV.xp).l;delete SV.migNew;try{localStorage.setItem(saveKey(),JSON.stringify(SV))}catch(_){}schedulePush()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)try{localStorage.setItem(saveKey(),JSON.stringify(SV))}catch(_){}});
-function lvlOf(xp){let l=1,need=200;while(xp>=need){xp-=need;l++;need=200+100*l}return {l,cur:xp,need}}
+/* v0.41: Level-System – Stufe 2 braucht 3000 EP, jede weitere 500 mehr (Sandras Vorgabe) */
+function lvlOf(xp){let l=1,need=3000;while(xp>=need){xp-=need;l++;need=3000+500*(l-1)}return {l,cur:xp,need}}
+function oldLvlOf(xp){let l=1,need=200;while(xp>=need){xp-=need;l++;need=200+100*l}return l}
+/* ab welchem Stammes-Level man Truppen und Helden kaufen kann (Startcharaktere: die 5 Grundtruppen, Grok) */
+const LVREQ={sling:2,paint:2,scout:3,trap:3,spear:5,torch:5,blow:5,pot:5,shroom:8,boom:8,bone:8,harpoon:10,bee:10,ice:10,drum:13,horn:13,seer:13,
+  shaman:16,falcon:16,trade:16,wolf:16,herb:20,bear:20,amber:20,tamer:24,storm:24,star:28};
+const HLVREQ={grok:1,kira:4,bruk:8,lira:12,rexa:18,vulkar:25};
+const curLvl=()=>lvlOf(SV.xp).l;
+function lvlReward(l){return 40+10*l+(l%5===0?200:0)}
+/* EP gutschreiben, Level-Belohnungen verteilen */
+function addXP(n){const a=curLvl();SV.xp+=n;const b=curLvl();for(let l=a+1;l<=b;l++){const r=lvlReward(l);SV.bones+=r;(SV.lvUp=SV.lvUp||[]).push(l)}return b-a}
 const ACH=[
   {id:'first',n:'Erster Sieg',d:'Gewinne eine Map',ok:()=>SV.st.wins>=1},
   {id:'w0',n:'Dünen-Meister',d:'Gewinne Welt 1',ok:()=>SV.best[0]&&SV.best[0].w},
@@ -2617,7 +2634,7 @@ let gameRecorded=false;
 function recordGame(won,kind){if(gameRecorded||!M)return null;gameRecorded=true;const r=Math.min(wave.n,ROUNDS),b=SV.best[cur]||{};
   if(!PAID.g)SV.st.games++;if(won)SV.st.wins++;
   SV.best[cur]={r:Math.max(b.r||0,r),w:!!(b.w||won),l:Math.max(b.l||0,won?vhp:0),f:!!(b.f||(won&&vhp>=VHP)),legend:!!(b.legend||kind==='legend')};
-  const nr=Math.max(0,r-PAID.r),xp=Math.max(0,kills-PAID.k)+nr*5+(won?100:0)+(kind==='legend'?200:0),bones=nr+(won?25:0)+(kind==='legend'?50:0);SV.xp+=xp;SV.bones+=bones;save();checkAch();return {xp,bones}}
+  const nr=Math.max(0,r-PAID.r),xp=Math.max(0,kills-PAID.k)+nr*5+(won?100:0)+(kind==='legend'?200:0),bones=nr+(won?25:0)+(kind==='legend'?50:0);SV.bones+=bones;const up=addXP(xp);save();checkAch();return {xp,bones,up}}
 function fullOf(b){return !!(b&&b.w&&(b.f||(!('f' in b)&&b.l>=20)))}
 function medalOf(i){const b=SV.best[i];if(!b)return 0;if(b.legend)return 4;if(!b.w)return 0;return fullOf(b)?3:b.l>=10?2:1}
 const MEDAL_TXT=['','Bronze','Silber','Gold','Legendär'];
@@ -2733,25 +2750,32 @@ function renderHubScene(dt){hubBuild();const g=hctx,L=HS.L,{w,h,gy,front,X}=L,py
   /* Glühwürmchen */ for(const f of HS.flies){f.ph+=dt;const x=Math.round(f.x+Math.sin(f.ph*.7)*6),y=Math.round(f.y+Math.sin(f.ph*1.3)*3);g.globalAlpha=Math.max(0,Math.sin(f.ph*2));g.fillStyle='#d8ff7a';g.fillRect(x,y,1,1)}g.globalAlpha=1}
 /* Hauptmenü füllen */
 const hub=document.getElementById('hub'),hcv=document.getElementById('hcv'),hctx=hcv.getContext('2d'),hpanel=document.getElementById('hpanel');
-function renderHub(){checkQuests();const L=lvlOf(SV.xp),P=curProf();document.getElementById('hlv').textContent='LV '+L.l;if(P){document.getElementById('hav').src=avatarURL(P.av);document.getElementById('hpn').textContent=P.name;setSync(syncState||(P.online&&cloudOn()?'wait':'off'))}document.getElementById('hxp').style.width=Math.round(L.cur/L.need*100)+'%';
+function renderHub(){checkQuests();if(SV.migInfo||(SV.lvUp&&SV.lvUp.length))setTimeout(()=>{if(screen==='hub'&&hpanel.hidden&&(SV.migInfo||(SV.lvUp&&SV.lvUp.length)))openPanel('lvup')},600);const L=lvlOf(SV.xp),P=curProf();document.getElementById('hlv').textContent='LV '+L.l;if(P){document.getElementById('hav').src=avatarURL(P.av);document.getElementById('hpn').textContent=P.name;setSync(syncState||(P.online&&cloudOn()?'wait':'off'))}document.getElementById('hxp').style.width=Math.round(L.cur/L.need*100)+'%';
   document.getElementById('hxt').textContent=L.cur+' / '+L.need+' EP';updBones();
   document.getElementById('hachn').textContent=ACH.filter(a=>SV.ach[a.id]).length+'/'+ACH.length;document.getElementById('hicoT').src=iconFor('archer',5,'a');document.getElementById('hicoV').src=vIcon('werk',3);document.getElementById('hicoH').src=heroIcon(SV.hero,0);HS.key='';document.getElementById('hviln').hidden=!vilCanBuy();{const qn=qOpen().length,e=document.getElementById('hqn');e.hidden=!qn;e.textContent=qn;}
   [...cards.querySelectorAll('.card')].forEach(c=>{const i=+c.dataset.i;let r=c.querySelector('.rec');if(!r){r=document.createElement('div');r.className='rec';c.querySelector('.ds').after(r)}r.textContent='REKORD: '+recText(i);let md=c.querySelector('.cmedal');if(!md){md=document.createElement('span');c.appendChild(md)}const mo=medalOf(i);md.className='cmedal medal m'+mo;md.hidden=!mo;md.title=MEDAL_TXT[mo]||'';let rs=c.querySelector('.cres');if(!rs){rs=document.createElement('span');rs.className='cres';c.appendChild(rs)}const R=SV.runs[i];rs.hidden=!R;if(R)rs.textContent='WEITER · R'+R.n});
   {const done=MAPS.filter((m,i)=>SV.best[i]&&SV.best[i].w).length,sp=document.getElementById('selprog');if(sp)sp.innerHTML='GESCHAFFT <b>'+done+'/'+MAPS.length+'</b><i style="width:'+Math.round(done/MAPS.length*100)+'%"></i>'}}
 function openPanel(k){const B=document.getElementById('hbody');let t='',h='';
   if(k==='troops'){t='TRUPPEN · '+avail().length+'/'+(ORDER.length+NEWORDER.length);
-     h='<p>Mit Knochen neue Truppen freischalten und Ränge kaufen – Ränge gelten in jedem Spiel. Für Sehr schwer und Extrem brauchst du sie!</p><div class="hg">'+ORDER.concat(NEWORDER).sort((a,b)=>UNITS[a].cost0-UNITS[b].cost0).map(o=>{const U=UNITS[o],own=!NT[o]||SV.unl[o];
+     h='<p>Startcharaktere hast du von Anfang an. Weitere Truppen gibt es ab einem Stammes-Level (du bist Level '+curLvl()+') für Knochen. Ränge gelten in jedem Spiel.</p><div class="hg">'+ORDER.concat(NEWORDER).sort((a,b)=>UNITS[a].cost0-UNITS[b].cost0).map(o=>{const U=UNITS[o],own=!NT[o]||SV.unl[o];
        return '<div class="hc'+(own?'':' lockt')+'"><img src="'+iconFor(o,own?1:1)+'" alt="" style="'+(own?'':'filter:brightness(.35)')+'"><div style="flex:1"><b>'+U.name+'</b>'+U.cost+' Gold · '+DESC[o]
          +(own?(()=>{const r=RK(o);return '<div class="rk"><span class="pips">'+[0,1,2,3,4].map(i=>'<i'+(i<r?' class="on"':'')+'></i>').join('')+'</span>RANG '+r+'/5</div>'+(r?'<span style="color:#7fe05a">'+rankTxt(o,r)+'</span>':'')
              +(r<5?'<br><button class="rup" data-u="'+o+'"'+(SV.bones<RCOST[r]?' disabled':'')+'>RANG '+(r+1)+' · '+RCOST[r]+' KNOCHEN</button>':'<br><span style="color:var(--gold)">HÖCHSTER RANG!</span>')})()
+             :curLvl()<(LVREQ[o]||1)?'<br><span class="lvlock">GESPERRT · AB STAMMES-LEVEL '+LVREQ[o]+'</span>'
              :'<br><button class="unl" data-u="'+o+'"'+(SV.bones<BONES[o]?' disabled':'')+' style="margin-top:6px;padding:7px 8px;font-size:7px">FREISCHALTEN · '+BONES[o]+' KNOCHEN</button>')+'</div></div>'}).join('')+'</div>'}
   else if(k==='set'){t='EINSTELLUNGEN';h=setHTML()}
+  else if(k==='lvup'){const M=SV.migInfo,U=SV.lvUp||[];t=U.length?'LEVEL AUF!':'NEUES LEVEL-SYSTEM';
+     h=(M?'<div class="hc"><div><b>Neues Level-System!</b>Leveln dauert jetzt länger und lohnt sich mehr. Starke Truppen und Helden gibt es erst ab einem bestimmten Stammes-Level. Du warst Level '+M.old+' – dafür bekommst du <span style="color:var(--gold)">+'+M.bones+' Knochen</span>. Was du schon gekauft hast, behältst du.</div></div>':'')
+       +U.map(l=>{const nt=ORDER.concat(NEWORDER).filter(o=>LVREQ[o]===l),nh=HERO_ORDER.filter(x=>HLVREQ[x]===l&&x!=='grok');
+         return '<div class="hc lvc"><span class="lvb">'+l+'</span><div><b>STAMMES-LEVEL '+l+'!</b><span style="color:var(--gold)">+'+lvlReward(l)+' Knochen</span>'+(l%5===0?' · Meilenstein-Bonus!':'')
+           +(nt.length||nh.length?'<br>Jetzt kaufbar: '+nt.map(o=>UNITS[o].name).concat(nh.map(x=>'Held '+HEROES[x].n)).join(', '):'')+'</div></div>'}).join('');
+     SV.migInfo=null;SV.lvUp=[];save();sfx('upgrade')}
   else if(k==='profile'){t='PROFIL';h=profileHTML()}
   else if(k==='heroes'){t='HELDEN';
      h='<p>Ein Held pro Map. Zieh ihn im Spiel aus der Leiste aufs Feld – er wird durch besiegte Dinos stärker (Stufe 1–10).</p><div class="hg hgh">'+HERO_ORDER.map(id=>{const H=HEROES[id],own=!!SV.heroes[id],on=SV.hero===id;
        return '<div class="hc hh'+(on?' on':'')+'"><div class="hims">'+[0,1,2,3].map(e=>'<img src="'+heroIcon(id,e)+'" alt=""'+(own?'':' style="filter:brightness(.35)"')+'>').join('')+'</div><div style="flex:1"><b style="color:'+H.col+'">'+H.n+' · '+H.t+'</b>'+H.d
          +'<br><span style="color:var(--gold)">Fähigkeit '+H.ab+':</span> '+H.abd+(id==='lira'?' (lädt '+H.cd+' s)':'')+'<br>'
-         +(on?'<span class="sel">AUSGEWÄHLT</span>':own?'<button class="hsel" data-h="'+id+'">AUSWÄHLEN</button>':'<button class="hbuy" data-h="'+id+'"'+(SV.bones<H.bones?' disabled':'')+'>FREISCHALTEN · '+H.bones+' KNOCHEN</button>')+'</div></div>'}).join('')+'</div>'}
+         +(on?'<span class="sel">AUSGEWÄHLT</span>':own?'<button class="hsel" data-h="'+id+'">AUSWÄHLEN</button>':curLvl()<(HLVREQ[id]||1)?'<span class="lvlock">GESPERRT · AB STAMMES-LEVEL '+HLVREQ[id]+'</span>':'<button class="hbuy" data-h="'+id+'"'+(SV.bones<H.bones?' disabled':'')+'>FREISCHALTEN · '+H.bones+' KNOCHEN</button>')+'</div></div>'}).join('')+'</div>'}
   else if(k==='vil'){t='DORF · STUFE '+vilTotal()+'/25';
      h='<p>Die Boni gelten in jedem Spiel.</p><div class="hg">'+VUP.map(b=>{const l=SV.vil[b.id],c=b.cost[l];
        return '<div class="hc vc"><img src="'+vIcon(b.id,l)+'" alt=""'+(l?'':' style="filter:brightness(.4)"')+'><div style="flex:1"><b>'+b.n+'</b><span class="pips">'+[0,1,2,3,4].map(i=>'<i'+(i<l?' class="on"':'')+'></i>').join('')+'</span>'
@@ -2768,10 +2792,10 @@ function openPanel(k){const B=document.getElementById('hbody');let t='',h='';
   if(k==='profile')bindProfile();if(k==='set')bindSet();
   B.querySelectorAll('.qget').forEach(b=>b.onclick=()=>{const q=QST.find(o=>o.id===b.dataset.q);if(!q||SV.q[q.id]||!qDone(q))return;SV.q[q.id]=Date.now();SV.bones+=q.b;save();sfx('coin');const sc=B.scrollTop;renderHub();openPanel('quest');B.scrollTop=sc});
   B.querySelectorAll('.hsel').forEach(b=>b.onclick=()=>{SV.hero=b.dataset.h;save();sfx('place');renderHub();openPanel('heroes')});
-  B.querySelectorAll('.hbuy').forEach(b=>b.onclick=()=>{const id=b.dataset.h,H=HEROES[id];if(SV.bones<H.bones)return;SV.bones-=H.bones;SV.heroes[id]=1;SV.hero=id;save();sfx('upgrade');renderHub();openPanel('heroes')});
+  B.querySelectorAll('.hbuy').forEach(b=>b.onclick=()=>{const id=b.dataset.h,H=HEROES[id];if(SV.bones<H.bones||curLvl()<(HLVREQ[id]||1))return;SV.bones-=H.bones;SV.heroes[id]=1;SV.hero=id;save();sfx('upgrade');renderHub();openPanel('heroes')});
   B.querySelectorAll('.vup').forEach(b=>b.onclick=()=>{const V=VUP.find(q=>q.id===b.dataset.v),l=SV.vil[V.id];if(l>=5||SV.bones<V.cost[l])return;SV.bones-=V.cost[l];SV.vil[V.id]++;save();sfx('upgrade');applyVil();renderHub();openPanel('vil');HS.key=''});
   B.querySelectorAll('.rup').forEach(b=>b.onclick=()=>{const o=b.dataset.u,r=RK(o);if(r>=5||SV.bones<RCOST[r])return;SV.bones-=RCOST[r];SV.tr[o]=r+1;save();sfx('upgrade');const sc=B.scrollTop;renderHub();openPanel('troops');B.scrollTop=sc});
-  B.querySelectorAll('.unl').forEach(b=>b.onclick=()=>{const o=b.dataset.u;if(SV.bones<BONES[o])return;SV.bones-=BONES[o];SV.unl[o]=1;save();sfx('upgrade');buildBar();renderHub();openPanel('troops')});
+  B.querySelectorAll('.unl').forEach(b=>b.onclick=()=>{const o=b.dataset.u;if(SV.bones<BONES[o]||curLvl()<(LVREQ[o]||1))return;SV.bones-=BONES[o];SV.unl[o]=1;save();sfx('upgrade');buildBar();renderHub();openPanel('troops')});
   const rb=document.getElementById('hreset');if(rb)rb.onclick=()=>{if(rb.dataset.sure){try{localStorage.removeItem(saveKey())}catch(_){}SV=loadSave();save();buildBar();renderHub();openPanel('rec')}else{rb.dataset.sure=1;rb.textContent='WIRKLICH LÖSCHEN?'}}}
 document.getElementById('abar').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button[data-i]');if(b)useAbility(units[+b.dataset.i])});
 document.getElementById('hbtn').addEventListener('click',e=>{e.stopPropagation();heroAbility()});
@@ -3289,7 +3313,7 @@ renderSnd();
 document.getElementById('back').onclick=()=>fadeTo(goHub);
 /* Unendlich-Modus: Fortschritt nach dem Sieg (pro geschaffter Zusatzrunde 3 Knochen und 15 EP) */
 function recordEndless(){if(endlessRec||!endless)return null;endlessRec=true;const base=cur===SECRET_MAP?ROUNDS+1:ROUNDS,done=Math.max(0,wave.n-1-base-PAID.e),b=SV.best[cur]=SV.best[cur]||{},best=wave.n>(b.e||0);
-  if(best)b.e=wave.n;const bones=done*3;SV.bones+=bones;SV.xp+=done*15;save();return {bones,best}}
+  if(best)b.e=wave.n;const bones=done*3;SV.bones+=bones;addXP(done*15);save();return {bones,best}}
 document.getElementById('goon').onclick=()=>{if(!over)return;if(NET.role==='host'&&NET.ch)NET.ch.send({type:'broadcast',event:'endless',payload:{}});overEl.hidden=true;over=false;endless=true;endlessRec=false;wave.on=false;wave.t=4;playMusic(mapSong());updateRound();nextKey='';banner('UNENDLICH!','secret');sfx('round');syncBar()};
 document.getElementById('again').onclick=()=>{if(NET.role==='host'&&NET.ch){NET.ch.send({type:'broadcast',event:'start',payload:{map:cur,n:NET.teamN}});netStartGame(cur);return}loadMap(cur)};
 document.getElementById('tosel').onclick=()=>{if(NET.ch){netLeave();fadeTo(goHub);return}fadeTo(()=>show('select'))};
