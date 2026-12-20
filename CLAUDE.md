@@ -19,6 +19,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 | `index.html` | das komplette Spiel, Version 0.41 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
+| `level-wand.png` | Übersicht: Startcharaktere und ab welchem Stammes-Level welche Truppe/welcher Held kaufbar ist (v0.41) |
 | `supabase-players.sql` | Übersicht aller Spieler für Sandra (nur lesen: Name, EP, Level, Knochen, Maps, Truppen, Helden …) |
 | `supabase-rename.sql` | Nachtrag v0.40: Funktion `uw_rename` zum Umbenennen (einmal ausführen; steht auch am Ende von `supabase-setup.sql`) |
 | `manifest.webmanifest`, `icon-32/64/180/192/512.png` | App-Icon und App-Beschreibung (v0.29): „Zum Home-Bildschirm“ startet das Spiel als Vollbild-App |
