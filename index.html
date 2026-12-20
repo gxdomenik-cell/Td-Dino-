@@ -58,7 +58,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <h1>URZEIT-WACHT</h1>
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
-    <p class="ver">Test-Version <span id="verno">0.46</span></p>
+    <p class="ver">Test-Version <span id="verno">0.47</span></p>
     <p class="ver" id="a2hs" hidden>Tipp: Im Browser auf „Teilen“ und dann „Zum Home-Bildschirm“ – dann startet Urzeit-Wacht als Vollbild-App.</p>
   </div>
 </section>
@@ -197,7 +197,7 @@ img.av{image-rendering:pixelated}
   <div id="htop"><div id="hlvl" class="chip" role="button" tabindex="0" aria-label="Profil"><img class="hav av" id="hav" alt=""><div><div class="hn"><span class="sync" id="hsync"></span><span id="hpn">DEIN STAMM</span><span class="lv" id="hlv">1</span></div><div class="xp"><i id="hxp"></i></div><div class="xt" id="hxt"></div></div></div>
     <div id="hbone" class="chip" title="Knochen"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f4ecd8" d="M2 3h3v1h1v1h4V4h1V3h3v3h-1v4h1v3h-3v-1h-1v-1H6v1H5v1H2v-3h1V6H2z"/></svg><span id="hbn" class="bonesn">0</span><small>KNOCHEN</small></div>
     <button class="snd"></button><button id="hset" aria-label="Einstellungen"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 1h2v2h1v1h1V3h2v2h-1v1h1v1h2v2h-2v1h-1v1h1v2h-2v-1h-1v1H9v2H7v-2H6v-1H5v1H3v-2h1v-1H3V9H1V7h2V6h1V5H3V3h2v1h1V3h1zm0 5v1H6v2h1v1h2V9h1V7H9V6z"/></svg></button></div>
-  <div id="hext"><button data-p="chal" aria-label="Herausforderungen"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7fe05a" d="M2 3h12v11H2z"/><path fill="#1a1008" d="M3 6h10v7H3z"/><path fill="#f4ecd8" d="M4 1h2v4H4zm6 0h2v4h-2z"/><path fill="#ffd23f" d="M7 8h2v1h1v2H9v1H7v-1H6V9h1z"/></svg><span>TÄGLICH</span><i class="badge new" id="hchn" hidden>!</i></button><button data-p="sea" aria-label="Saison"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff9a3c" d="M7 1h2v2h2v2h2v2h-2v2h2v2h-2v2H9v2H7v-2H5v-2H3V9h2V7H3V5h2V3h2z"/><path fill="#ffd23f" d="M7 5h2v6H7z"/></svg><span>SAISON</span><i class="badge" id="hsean">0</i></button><button data-p="col" aria-label="Sammlung"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#c87aff" d="M3 1h10v2h2v10h-2v2H3v-2H1V3h2z"/><path fill="#ffd23f" d="M7 4h2v3h3v2H9v3H7V9H4V7h3z"/></svg><span>SKINS</span><i class="badge new" id="hcoln" hidden>!</i></button></div>
+  <div id="hext"><button data-p="chal" aria-label="Herausforderungen"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7fe05a" d="M2 3h12v11H2z"/><path fill="#1a1008" d="M3 6h10v7H3z"/><path fill="#f4ecd8" d="M4 1h2v4H4zm6 0h2v4h-2z"/><path fill="#ffd23f" d="M7 8h2v1h1v2H9v1H7v-1H6V9h1z"/></svg><span>TÄGLICH</span><i class="badge new" id="hchn" hidden>!</i></button><button data-p="sea" aria-label="Saison"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff9a3c" d="M7 1h2v2h2v2h2v2h-2v2h2v2h-2v2H9v2H7v-2H5v-2H3V9h2V7H3V5h2V3h2z"/><path fill="#ffd23f" d="M7 5h2v6H7z"/></svg><span>SAISON</span><i class="badge" id="hsean">0</i></button><button data-p="rank" aria-label="Rangliste"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd23f" d="M6 2h4v12H6z"/><path fill="#d8dce4" d="M1 6h4v8H1z"/><path fill="#c8783a" d="M11 8h4v6h-4z"/></svg><span>RANGLISTE</span></button><button data-p="friends" aria-label="Freunde"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7fe05a" d="M3 2h4v4H3zM1 7h8v6H1z"/><path fill="#5ab0ff" d="M10 3h4v4h-4zM9 8h7v5H9z"/></svg><span>FREUNDE</span><i class="badge new" id="hfrn" hidden>0</i></button><button data-p="col" aria-label="Sammlung"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#c87aff" d="M3 1h10v2h2v10h-2v2H3v-2H1V3h2z"/><path fill="#ffd23f" d="M7 4h2v3h3v2H9v3H7V9H4V7h3z"/></svg><span>SKINS</span><i class="badge new" id="hcoln" hidden>!</i></button></div>
   <div id="hlogo">URZEIT-WACHT<small>STEINZEIT GEGEN DINOS</small></div>
   <div id="hnav"><div id="hside">
     <button data-p="troops" style="--i:0"><img id="hicoT" alt=""><span>TRUPPEN</span></button>
@@ -210,6 +210,7 @@ img.av{image-rendering:pixelated}
   <div id="hpanel" hidden><div class="box" role="dialog" aria-labelledby="hpt"><div class="hh"><h3 id="hpt"></h3><button id="hclose" aria-label="Schließen">X</button></div><div id="hbody"></div></div></div>
 </section>
 
+<div id="invite" hidden><div class="rbox ibox" role="alertdialog" aria-labelledby="invt"><div class="lgl">EINLADUNG</div><h3 id="invt"></h3><p id="invw">Dein laufendes Spiel wird dabei beendet.</p><button id="invok">BEITRETEN</button><button id="invno">NEIN, DANKE</button></div></div>
 <div id="modepick" hidden><div class="rbox mbox" role="dialog" aria-labelledby="mph"><h3 id="mph">SPIELMODUS</h3>
 <button id="mlevel" class="mbig"><b>LEVEL-MODUS</b><small>30 Runden, Boss in Runde 30. Schaffe jede Map auf Leicht, Mittel und Schwer.</small></button>
 <button id="mendl" class="mbig end"><b>ENDLOS-MODUS</b><small>Von Anfang an endlos, alle 5 Runden ein Mini-Boss. Jeder Mini-Boss: +5 Knochen. Für Wellen gibt es keine Knochen.</small></button>
@@ -621,6 +622,23 @@ img.av{image-rendering:pixelated}
 .seag{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}.seat{background:#1a1008;box-shadow:inset 0 0 0 2px #4a3420;padding:6px 4px;text-align:center;font-size:6px;line-height:1.5;display:grid;gap:3px}
 .seat b{font-weight:normal;font-size:10px;color:#c8b088}.seat.ok{box-shadow:inset 0 0 0 2px #3f9a2a;background:#1e2a10}.seat.ok b{color:#7fe05a}.seat.sp{box-shadow:inset 0 0 0 2px #ffd23f}.seat.sp span{color:#ffd23f}
 #hext #hsean{background:#c0501c;color:#fff}
+
+/* v0.47 Rangliste + Freunde */
+#hext{z-index:3}
+@media (orientation:portrait){#hext{top:calc(236px + env(safe-area-inset-top));gap:6px}#hext button{width:60px;padding:5px 2px}#hext svg{width:22px;height:22px}}
+@media (max-height:520px) and (orientation:landscape){#hext{top:calc(62px + env(safe-area-inset-top));flex-direction:row;flex-wrap:wrap;justify-content:flex-end;width:124px;gap:6px}#hext button{width:58px;padding:4px 2px}#hext svg{width:20px;height:20px}}
+.rkbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}#rkmap{font:inherit;font-size:8px;padding:8px;background:#1a1008;color:#fff;border:0;box-shadow:inset 0 0 0 2px #6a4a2a;max-width:100%}
+.rkbar .dbtn{padding:8px 8px;font-size:7px}.rkbar .dbtn.on,#rkmp.on{outline:3px solid #fff;outline-offset:1px}#rkmp{padding:8px 10px;font-size:7px}
+.rkl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rkl li{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#1a1008;box-shadow:inset 0 0 0 2px #4a3420;font-size:8px}
+.rkl li img{width:28px;height:28px}.rkl li b{flex:1;font-weight:normal;color:#fff}.rkl li small{font-size:6px;color:#c8b088}.rkn{width:22px;text-align:center;color:#c8b088}
+.rkl li.t0{box-shadow:inset 0 0 0 2px #ffd23f}.rkl li.t1{box-shadow:inset 0 0 0 2px #d8dce4}.rkl li.t2{box-shadow:inset 0 0 0 2px #c8783a}.rkl li.me{background:#2a3a14}
+.frme{align-items:center}.frme b{display:block;font-weight:normal;color:#7fe05a;margin-bottom:6px}.fcode{display:block;font-size:20px;color:#fff;letter-spacing:4px;margin:4px 0 8px}#frcopy{padding:9px 10px;font-size:7px}
+.fradd{display:flex;gap:8px;margin:10px 0 6px}.fradd input{flex:1;min-width:0;font:inherit;font-size:12px;letter-spacing:3px;text-transform:uppercase;padding:9px 8px;background:#1a1008;color:#fff;border:0;box-shadow:inset 0 0 0 2px #6a4a2a}
+.fradd button{padding:9px 10px;font-size:7px;background:#3f9a2a;color:#fff}#frmsg{font-size:7px;min-height:10px;margin-bottom:6px;line-height:1.5}
+.frc{align-items:center}.frc img.av{width:34px;height:34px}.frc b{display:block;font-weight:normal;color:#fff;margin-bottom:4px}.frst{font-size:7px;color:#8a7a6a;display:flex;align-items:center;gap:5px}.frst i{width:7px;height:7px;background:#6a5a4a}
+.frc.on .frst{color:#7fe05a}.frc.on .frst i{background:#7fe05a;box-shadow:0 0 6px #7fe05a}.frc button{padding:7px 7px;font-size:6px}.frinv{background:#6a2ab0;color:#fff}.frjoin{background:#3f9a2a;color:#fff}.frdel{background:#4a2a1a}
+#invite{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(10,6,4,.72)}#invite[hidden]{display:none}.ibox{box-shadow:0 0 0 3px var(--edge),0 0 0 6px #6a2ab0,0 0 0 9px var(--edge)}
+#invok{background:#3f9a2a;color:#fff;font-size:12px;padding:14px}#invno{font-size:8px;padding:10px}#invw{color:#ff9a7a!important}
 </style>
 <script>
 'use strict';
@@ -2155,6 +2173,51 @@ function seaHTML(){const S=seaCur(),f=S.tier>=SEA_TIERS?100:Math.round((S.pts%SE
   return '<p>Saison '+S.id+' · noch '+seaLeft()+' Tage. Saison-Punkte gibt es für jedes Spiel (besiegte Dinos, Runden, Siege) und für Herausforderungen. Jede Stufe bringt Knochen – auf Stufe 15, 20 und 30 gibt es besondere Belohnungen.</p>'
     +'<div class="seah"><span class="lvb">'+S.tier+'</span><div style="flex:1"><b>STUFE '+S.tier+' / '+SEA_TIERS+'</b><div class="pb"><i style="width:'+f+'%"></i></div>'+(S.tier<SEA_TIERS?(S.pts%SEA_PER)+' / '+SEA_PER+' Punkte bis Stufe '+(S.tier+1):'Saison abgeschlossen!')+'</div></div>'
     +'<div class="seag">'+Array.from({length:SEA_TIERS},(_,i)=>{const t=i+1,sp=SEA_SPECIAL[t];return '<div class="seat'+(t<=S.tier?' ok':'')+(sp?' sp':'')+'"><b>'+t+'</b><span>'+(sp?sp:'+'+seaBones(t)+' Kn.')+'</span></div>'}).join('')+'</div>'}
+/* ===== v0.47 Rangliste (Endlos-Modus) und Freunde (Freundes-Code, online sehen, einladen) ===== */
+const FCA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function fcOf(k){let h=strSeed('uwfc:'+k)>>>0,c='';for(let i=0;i<6;i++){c+=FCA[h%FCA.length];h=((Math.floor(h/FCA.length))^strSeed(c+k))>>>0}return c}
+function lbSubmit(m,d,mp,r,k){const P=curProf();if(!P||!P.online||!cloudOn()||r<1)return;
+  cloudCall('uw_submit_score',{p_name:P.name,p_pin:P.pin,p_map:m,p_diff:d,p_mp:!!mp,p_round:r,p_minis:Math.min(k,Math.floor(r/5)+1)}).then(x=>{if(x&&x.ok){SV.lbBest=Math.min(SV.lbBest||99,x.rank);save();checkSkins();flashTip('Endlos-Rangliste: Platz '+x.rank)}}).catch(()=>{})}
+const RKB={m:2,d:1,mp:false};
+function rankHTML(){const P=curProf();return '<p>Die besten Endlos-Runden je Map und Schwierigkeit.'+(P&&P.online&&cloudOn()?'':' <span style="color:#ff9a7a">Nur Online-Profile kommen in die Rangliste (Profil → ONLINE SICHERN).</span>')+'</p>'
+  +'<div class="rkbar"><select id="rkmap" aria-label="Map">'+MAPS.map((m,i)=>i).sort((a,b)=>mapNo(a)-mapNo(b)).map(i=>'<option value="'+i+'"'+(i===RKB.m?' selected':'')+'>'+mapNo(i)+' · '+MAPS[i].name+'</option>').join('')+'</select>'
+  +[0,1,2].map(d=>'<button data-rd="'+d+'" class="dbtn d'+d+(d===RKB.d?' on':'')+'">'+DNAME[d]+'</button>').join('')+'<button id="rkmp" class="'+(RKB.mp?'on':'')+'">'+(RKB.mp?'ONLINE':'ALLEIN')+'</button></div><div id="rklist">lädt …</div>'}
+async function rankLoad(){const el=document.getElementById('rklist');if(!el)return;if(!cloudOn()){el.textContent='Online-Speicher nicht eingerichtet.';return}
+  try{const L=await cloudCall('uw_top',{p_map:RKB.m,p_diff:RKB.d,p_mp:RKB.mp});const me=(curProf()||{}).name;
+    el.innerHTML=L.length?'<ol class="rkl">'+L.map((x,i)=>'<li class="'+(x.name===me?'me':'')+(i<3?' t'+i:'')+'"><span class="rkn">'+(i+1)+'</span>'+avImg(x.avatar)+'<b>'+x.name+'</b><span>Runde '+x.round+'</span><small>'+x.minis+' Mini-Bosse</small></li>').join('')+'</ol>':'<p>Noch keine Einträge – sei der Erste!</p>'}
+  catch(e){el.innerHTML='<p>'+(/404/.test(e.message)?'Die Rangliste ist noch nicht eingerichtet (SQL im Supabase-Editor ausführen).':'Keine Verbindung.')+'</p>'}}
+const FR={me:null,subs:{},st:{},inv:null,tt:0};
+function frName(){const P=curProf();return P?P.name:'Spieler'}
+function frStatus(){if(screen==='game'&&M)return (NET.inGame?'Online: ':'')+(over?'Spielende':'spielt '+MAPS[cur].name+' · '+DNAME[DIFF]+(EMODE?' · Endlos':'')+' · Runde '+Math.max(1,wave.n));if(screen==='lobby'&&NET.ch)return 'in einer Lobby';return 'im Menü'}
+function frTrack(){if(!FR.me||!FR.ok)return;FR.me.track({n:frName(),av:(curProf()||{}).av|0,st:frStatus(),lb:NET.ch&&!NET.inGame&&NET.players.length<4?NET.code:null}).catch(()=>{})}
+async function frInit(){if(!cloudOn()||!curProf()||FR.me||FR.busy)return;FR.busy=1;try{const S=await loadSB();NET.sb=NET.sb||S.createClient(CLOUD.url,CLOUD.key);
+    const ch=NET.sb.channel('uw-f-'+SV.fc,{config:{presence:{key:SV.fc},broadcast:{self:false}}});ch.on('broadcast',{event:'inv'},({payload})=>frGotInvite(payload));
+    ch.subscribe(st=>{if(st==='SUBSCRIBED'){FR.ok=1;frTrack()}});FR.me=ch;for(const f of SV.friends||[])frWatch(f.c)}catch(_){}FR.busy=0}
+function frStop(){try{if(FR.me)NET.sb.removeChannel(FR.me);for(const c in FR.subs)NET.sb.removeChannel(FR.subs[c])}catch(_){}FR.me=null;FR.ok=0;FR.subs={};FR.st={}}
+function frWatch(c){if(!NET.sb||FR.subs[c])return;const ch=NET.sb.channel('uw-f-'+c,{config:{broadcast:{self:false}}});
+  ch.on('presence',{event:'sync'},()=>{const m=(ch.presenceState()[c]||[])[0];FR.st[c]=m?Object.assign({on:1},m):{on:0};const f=(SV.friends||[]).find(x=>x.c===c);if(f&&m&&m.n&&(f.n!==m.n||f.av!==m.av)){f.n=m.n;f.av=m.av|0;save()}frBadge();if(!hpanel.hidden&&hpanel.dataset.k==='friends')frRender()});
+  ch.subscribe();FR.subs[c]=ch}
+function frBadge(){const e=document.getElementById('hfrn');if(!e)return;const n=Object.values(FR.st).filter(x=>x.on).length;e.hidden=!n;e.textContent=n}
+function friendsHTML(){return '<div class="hc frme"><div style="flex:1"><b>DEIN FREUNDES-CODE</b><span class="fcode">'+SV.fc+'</span>Gib diesen Code deinen Freunden – damit können sie dich hinzufügen.</div><button id="frcopy">KOPIEREN</button></div>'
+  +'<div class="fradd"><input id="frin" maxlength="6" placeholder="CODE" autocomplete="off" spellcheck="false" aria-label="Freundes-Code"><button id="fraddb">HINZUFÜGEN</button></div><div id="frmsg"></div><div id="frlist"></div>'}
+function frRender(){const el=document.getElementById('frlist');if(!el)return;const L=(SV.friends||[]).slice().sort((a,b)=>((FR.st[b.c]||{}).on|0)-((FR.st[a.c]||{}).on|0));
+  el.innerHTML=L.length?L.map(f=>{const s=FR.st[f.c]||{},on=!!s.on,inMy=NET.ch&&NET.players.some(p=>p.name===f.n);
+    return '<div class="hc frc'+(on?' on':'')+'">'+avImg(f.av|0)+'<div style="flex:1"><b>'+f.n+'</b><span class="frst"><i></i>'+(on?s.st||'online':'offline')+'</span></div>'
+      +(on&&s.lb&&s.lb!==NET.code?'<button class="frjoin" data-c="'+f.c+'">BEITRETEN</button>':'')+(on&&!inMy?'<button class="frinv" data-c="'+f.c+'">EINLADEN</button>':'')+'<button class="frdel" data-c="'+f.c+'" aria-label="Entfernen">X</button></div>'}).join('')
+    :'<p>Noch keine Freunde. Gib oben den Code eines Freundes ein.</p>'}
+function frMsg(t,ok){const e=document.getElementById('frmsg');if(e){e.textContent=t;e.style.color=ok?'#7fe05a':'#ff9a7a'}}
+async function frAdd(code){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){frMsg('Der Code hat 6 Zeichen.');return}if(code===SV.fc){frMsg('Das ist dein eigener Code.');return}
+  if((SV.friends||[]).some(f=>f.c===code)){frMsg('Schon in deiner Liste.');return}frMsg('Suche …',true);let n=null,av=0;
+  try{const r=await cloudCall('uw_friend',{p_code:code});if(r&&r.ok){n=r.name;av=r.avatar|0}}catch(_){}
+  if(!n){await frInit();frWatch(code);await new Promise(r=>setTimeout(r,2500));const s=FR.st[code];if(s&&s.on){n=s.n;av=s.av|0}}
+  if(!n){frMsg('Diesen Code gibt es nicht (oder der Spieler war noch nie online).');try{NET.sb.removeChannel(FR.subs[code])}catch(_){}delete FR.subs[code];return}
+  SV.friends=(SV.friends||[]).concat([{c:code,n,av}]);save();frWatch(code);frMsg(n+' ist jetzt dein Freund!',true);sfx('upgrade');frRender()}
+async function frInvite(code){if(!FR.subs[code])return;if(!NET.ch){hpanel.hidden=true;await new Promise(r=>fadeTo(()=>{showLobby();r()}));await netJoin(netCode(),true);await new Promise(r=>setTimeout(r,800))}
+  if(!NET.code)return;FR.subs[code].send({type:'broadcast',event:'inv',payload:{from:SV.fc,n:frName(),lb:NET.code}});flashTip('Einladung gesendet!');lobMsg('Einladung gesendet – warte auf deinen Freund …',true);sfx('place')}
+function frGotInvite(p){if(!p||!p.lb)return;FR.inv=p;const el=document.getElementById('invite');document.getElementById('invt').textContent=p.n+' lädt dich in die Lobby '+p.lb+' ein!';document.getElementById('invw').hidden=!(screen==='game'&&!over);el.hidden=false;sfx('upgrade');vib([60,40,60])}
+function frJoin(code){if(NET.ch&&NET.code===code)return;hpanel.hidden=true;document.getElementById('invite').hidden=true;const go=async()=>{if(NET.ch)await netLeave(true);showLobby();netJoin(code,false)};
+  if(screen==='game'&&!over){over=true}fadeTo(go)}
+setInterval(()=>{if(FR.ok)frTrack()},20000);
 /* ===== v0.47 Skins, Rahmen, Meisterschaft: nur Aussehen, selten und schwer zu bekommen ===== */
 const RAR={s:['SELTEN','#5ab0ff'],e:['EPISCH','#c87aff'],l:['LEGENDÄR','#ffd23f']};
 const seasonTop=()=>SV.sTop||0,emMax=()=>Math.max(0,...[SV.best,SV.mp.best].flatMap(B=>Object.values(B).map(b=>b&&b.em?Math.max(...b.em):0))),
@@ -2753,7 +2816,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&syncState=
 addEventListener('online',()=>{if(syncState==='err'||syncState==='wait')pushCloud(false)});
 
 /* ---- Profil wechseln / anlegen ---- */
-function useProfile(k){PROF.active=k;saveProf();SV=loadSave();if(SV.migNew)save();updBones();buildBar();applyVil();HS.key='';setSync(curProf().online&&cloudOn()?'wait':'off');pullCloud()}
+function useProfile(k){if(typeof frStop==='function')frStop();PROF.active=k;saveProf();SV=loadSave();if(SV.migNew)save();updBones();buildBar();applyVil();HS.key='';setSync(curProf().online&&cloudOn()?'wait':'off');pullCloud()}
 const SAVE_KEY='uw_save';
 function saveKey(){return PROF.active?SAVE_KEY+':'+PROF.active:SAVE_KEY}
 function loadSave(){let d=null;try{d=JSON.parse(localStorage.getItem(saveKey()))}catch(_){}return normSave(d||{})}
@@ -2763,6 +2826,7 @@ function normSave(d){
   for(const k in r.best){const b=r.best[k];if(b&&b.w&&b.dw==null)b.dw=2}
   r.mp=Object.assign({best:{}},d.mp||{});r.skins=d.skins||{};r.skin=d.skin||{};r.hskin=d.hskin||{};r.frames=d.frames||{};r.frame=d.frame||'';r.mast=d.mast||{};r.mastR=d.mastR||{};
   for(const k of ['sTop','dbest','dstreak','dlast','wdone','lbBest','sea','daily','weekly','fc','friends'])if(d[k]!=null)r[k]=d[k];
+  if(!r.fc||!/^[A-Z2-9]{6}$/.test(r.fc))r.fc=fcOf(typeof PROF!=='undefined'&&PROF.active||'x');if(!r.friends)r.friends=[];
   r.lvUp=d.lvUp||[];r.migInfo=d.migInfo||null;r.mig=d.mig||0;
   if(r.mig<41){const ol=oldLvlOf(r.xp);r.mig=41;if(ol>1||r.xp>0){const g=(ol-1)*100;r.bones+=g;r.migInfo={old:ol,bones:g};r.xp=0;r.migNew=1}}
   return r}
@@ -2929,7 +2993,7 @@ function renderHubScene(dt){hubBuild();const g=hctx,L=HS.L,{w,h,gy,front,X}=L,py
 const hub=document.getElementById('hub'),hcv=document.getElementById('hcv'),hctx=hcv.getContext('2d'),hpanel=document.getElementById('hpanel');
 function frameCls(){const f=SV.frame&&SV.frames[SV.frame]&&FRAMES[SV.frame];return f?' pfr':''}
 function frameStyle(){const f=SV.frame&&SV.frames[SV.frame]&&FRAMES[SV.frame];return f?'--c1:'+f.c[0]+';--c2:'+f.c[1]:''}
-function renderHub(){checkQuests();checkSkins();{const e=document.getElementById('hsean');if(e)e.textContent=seaCur().tier}{const e=document.getElementById('hchn');if(e)e.hidden=chalDone('d')}{const a=document.getElementById('hav');a.className='hav av'+frameCls();a.style.cssText=frameStyle()}if(newsUnseen()||SV.migInfo||(SV.lvUp&&SV.lvUp.length))setTimeout(()=>{if(screen!=='hub'||!hpanel.hidden)return;if(newsUnseen())openPanel('news');else if(SV.migInfo||(SV.lvUp&&SV.lvUp.length))openPanel('lvup')},600);const L=lvlOf(SV.xp),P=curProf();document.getElementById('hlv').textContent='LV '+L.l;if(P){document.getElementById('hav').src=avatarURL(P.av);document.getElementById('hpn').textContent=P.name;setSync(syncState||(P.online&&cloudOn()?'wait':'off'))}document.getElementById('hxp').style.width=Math.round(L.cur/L.need*100)+'%';
+function renderHub(){checkQuests();checkSkins();frBadge();{const e=document.getElementById('hsean');if(e)e.textContent=seaCur().tier}{const e=document.getElementById('hchn');if(e)e.hidden=chalDone('d')}{const a=document.getElementById('hav');a.className='hav av'+frameCls();a.style.cssText=frameStyle()}if(newsUnseen()||SV.migInfo||(SV.lvUp&&SV.lvUp.length))setTimeout(()=>{if(screen!=='hub'||!hpanel.hidden)return;if(newsUnseen())openPanel('news');else if(SV.migInfo||(SV.lvUp&&SV.lvUp.length))openPanel('lvup')},600);const L=lvlOf(SV.xp),P=curProf();document.getElementById('hlv').textContent='LV '+L.l;if(P){document.getElementById('hav').src=avatarURL(P.av);document.getElementById('hpn').textContent=P.name;setSync(syncState||(P.online&&cloudOn()?'wait':'off'))}document.getElementById('hxp').style.width=Math.round(L.cur/L.need*100)+'%';
   document.getElementById('hxt').textContent=L.cur+' / '+L.need+' EP';updBones();
   document.getElementById('hachn').textContent=ACH.filter(a=>SV.ach[a.id]).length+'/'+ACH.length;document.getElementById('hicoT').src=iconFor('archer',5,'a');document.getElementById('hicoV').src=vIcon('werk',3);document.getElementById('hicoH').src=heroIcon(SV.hero,0);HS.key='';document.getElementById('hviln').hidden=!vilCanBuy();{const qn=qOpen().length,e=document.getElementById('hqn');e.hidden=!qn;e.textContent=qn;}
   [...cards.querySelectorAll('.card')].forEach(c=>{const i=+c.dataset.i;let r=c.querySelector('.rec');if(!r){r=document.createElement('div');r.className='rec';c.querySelector('.ds').after(r)}r.textContent=recText(i);const fr=frameOf(i,false);for(let q=0;q<5;q++)c.classList.toggle('fr'+q,q===fr);c.title=fr?'Rahmen: '+MEDAL_TXT[fr]:'';let rs=c.querySelector('.cres');if(!rs){rs=document.createElement('span');rs.className='cres';c.appendChild(rs)}const R=SV.runs[i];rs.hidden=!R;if(R)rs.textContent='WEITER · R'+R.n});
@@ -2944,6 +3008,8 @@ function openPanel(k){const B=document.getElementById('hbody');let t='',h='';
              :curLvl()<(LVREQ[o]||1)?'<br><span class="lvlock">GESPERRT · AB STAMMES-LEVEL '+LVREQ[o]+'</span>'
              :'<br><button class="unl" data-u="'+o+'"'+(SV.bones<BONES[o]?' disabled':'')+' style="margin-top:6px;padding:7px 8px;font-size:7px">FREISCHALTEN · '+BONES[o]+' KNOCHEN</button>')+'</div></div>'}).join('')+'</div>'}
   else if(k==='set'){t='EINSTELLUNGEN';h=setHTML()}
+  else if(k==='rank'){t='RANGLISTE';h=rankHTML()}
+  else if(k==='friends'){t='FREUNDE';h=friendsHTML()}
   else if(k==='sea'){t='SAISON '+seaCur().id;h=seaHTML()}
   else if(k==='chal'){t='HERAUSFORDERUNGEN';h=chalHTML()}
   else if(k==='col'){const nOwn=Object.keys(SKINS).filter(i=>SV.skins[i]).length+Object.keys(FRAMES).filter(i=>SV.frames[i]).length,nAll=Object.keys(SKINS).length+Object.keys(FRAMES).length;t='SAMMLUNG '+nOwn+'/'+nAll;
@@ -2983,6 +3049,13 @@ function openPanel(k){const B=document.getElementById('hbody');let t='',h='';
      +'<div class="hc"><div><b>Speicherstand</b>wird auf diesem Gerät gespeichert.<br><button id="hreset" style="margin-top:6px;padding:8px 10px;font-size:7px">FORTSCHRITT LÖSCHEN</button></div></div></div>'}
   document.getElementById('hpt').innerHTML=t+(k!=='ach'&&k!=='rec'&&k!=='profile'&&k!=='set'&&k!=='news'?' <span class="pbone">'+SV.bones+' KNOCHEN</span>':'');B.innerHTML=h;hpanel.hidden=false;
   if(k==='profile')bindProfile();if(k==='set')bindSet();
+  hpanel.dataset.k=k;
+  if(k==='rank'){rankLoad();document.getElementById('rkmap').onchange=e=>{RKB.m=+e.target.value;openPanel('rank')};B.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{RKB.d=+b.dataset.rd;openPanel('rank')});document.getElementById('rkmp').onclick=()=>{RKB.mp=!RKB.mp;openPanel('rank')}}
+  if(k==='friends'){frInit();frRender();document.getElementById('frcopy').onclick=()=>{try{navigator.clipboard.writeText(SV.fc);frMsg('Code kopiert!',true)}catch(_){frMsg('Code: '+SV.fc,true)}};
+    const inp=document.getElementById('frin');document.getElementById('fraddb').onclick=()=>frAdd(inp.value);inp.onkeydown=e=>{if(e.key==='Enter')frAdd(inp.value)};
+    document.getElementById('frlist').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c;
+      if(b.classList.contains('frinv'))frInvite(c);else if(b.classList.contains('frjoin')){const s=FR.st[c];if(s&&s.lb)frJoin(s.lb)}
+      else if(b.classList.contains('frdel')){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SICHER?';return}SV.friends=SV.friends.filter(f=>f.c!==c);try{NET.sb.removeChannel(FR.subs[c])}catch(_){}delete FR.subs[c];delete FR.st[c];save();frRender();frBadge()}}}
   B.querySelectorAll('.chgo').forEach(b=>b.onclick=()=>{const c=makeChal(b.dataset.k);hpanel.hidden=true;EMODE=false;CHAL=c;loadMap(c.map,null,c.df)});
   B.querySelectorAll('.skeq').forEach(b=>b.onclick=()=>{const sc=B.scrollTop;if(b.dataset.h){const S=SKINS[b.dataset.h];SV.hskin[S.h]=SV.hskin[S.h]===b.dataset.h?'':b.dataset.h}else if(b.dataset.u){const S=SKINS[b.dataset.u];SV.skin[S.k]=SV.skin[S.k]===b.dataset.u?'':b.dataset.u;for(const k in ICONS)ICONS[k]=iconFor(k,1,null,mySkin(k));buildBar()}else{SV.frame=SV.frame===b.dataset.f?'':b.dataset.f}save();sfx('upgrade');renderHub();openPanel('col');B.scrollTop=sc});
   B.querySelectorAll('.qget').forEach(b=>b.onclick=()=>{const q=QST.find(o=>o.id===b.dataset.q);if(!q||SV.q[q.id]||!qDone(q))return;SV.q[q.id]=Date.now();SV.bones+=q.b;save();sfx('coin');const sc=B.scrollTop;renderHub();openPanel('quest');B.scrollTop=sc});
@@ -3003,6 +3076,7 @@ hpanel.addEventListener('click',e=>{if(e.target===hpanel)hpanel.hidden=true});
 let EMODE=false,EMB=0;
 function setMode(em){EMODE=!!em;const h=document.querySelector('#select .top h2');if(h)h.textContent=EMODE?'Endlos-Modus · Map wählen':'Wähle deine Map';document.getElementById('select').classList.toggle('emode',EMODE)}
 document.getElementById('hplay').onclick=()=>{document.getElementById('modepick').hidden=false;document.getElementById('mlevel').focus()};
+document.getElementById('invok').onclick=()=>{const p=FR.inv;if(p)frJoin(p.lb)};document.getElementById('invno').onclick=()=>{document.getElementById('invite').hidden=true;FR.inv=null};
 document.getElementById('mlevel').onclick=()=>{document.getElementById('modepick').hidden=true;setMode(false);fadeTo(()=>show('select'))};
 document.getElementById('mendl').onclick=()=>{document.getElementById('modepick').hidden=true;setMode(true);fadeTo(()=>show('select'))};
 document.getElementById('mx').onclick=()=>{document.getElementById('modepick').hidden=true};
@@ -3076,8 +3150,8 @@ function questHTML(){const L=QST.map(q=>({q,v:Math.min(q.v(),q.g),c:!!SV.q[q.id]
     +(c?'<br><span style="color:#7fe05a">ERLEDIGT ✓</span>':'<div class="pb"><i style="width:'+Math.round(v/q.g*100)+'%"></i></div>'+fmtN(v)+' / '+fmtN(q.g))+'</div>'
     +(c?'':'<button class="qget" data-q="'+q.id+'"'+(r===0?'':' disabled')+'>'+(r===0?'ABHOLEN':'')+'<span>+'+q.b+'</span></button>')+'</div>').join('')+'</div>'}
 /* ===== v0.43: Versionen – „NEUE VERSION“-Fenster und automatisches Neuladen bei Updates ===== */
-const VER='0.46';
-const NEWS={'0.46':['Neuer ENDLOS-MODUS: Nach SPIELEN wählst du Level-Modus oder Endlos-Modus','Endlos: alle 5 Runden ein Mini-Boss, jeder bringt 5 Knochen','Auch online spielbar – der Gastgeber wählt den Modus in der Lobby'],'0.45':['Multiplayer: Jeder Spieler bringt seinen eigenen Helden mit','Held in der Lobby auswählen – Rexa und Vulkar gibt es nur einmal pro Lobby','Ein farbiger Strich unter dem Helden zeigt, wem er gehört'],'0.44':['Rahmen um jede Map: Bronze (Leicht), Silber (Mittel), Gold (Schwer)','Alle Maps einer Sterne-Gruppe auf allen Stufen geschafft: roter Rahmen – Sequenz abgeschlossen!','Multiplayer hat einen eigenen Fortschritt und eine Schwierigkeitswahl in der Lobby'],'0.43':['Neue Version: Das Spiel lädt Updates jetzt von selbst','Schwierigkeit wählen: LEICHT, MITTEL oder SCHWER auf jeder Map','Neues Level-System mit Level-Belohnungen']};
+const VER='0.47';
+const NEWS={'0.47':['TÄGLICH: jeden Tag und jede Woche eine neue Herausforderung mit Sonderregel und Bonus-Knochen','SAISON: 30 Stufen voller Belohnungen – alle 4 Wochen neu','SKINS + Rahmen: selten und schwer zu bekommen, mit eigenen Effekten · Meisterschaft je Truppe','FREUNDE: Freundes-Code, sehen wer online ist und was er spielt, sofort einladen · RANGLISTE für den Endlos-Modus · zufällige Ereignisse wie Nebel oder Goldregen'],'0.46':['Neuer ENDLOS-MODUS: Nach SPIELEN wählst du Level-Modus oder Endlos-Modus','Endlos: alle 5 Runden ein Mini-Boss, jeder bringt 5 Knochen','Auch online spielbar – der Gastgeber wählt den Modus in der Lobby'],'0.45':['Multiplayer: Jeder Spieler bringt seinen eigenen Helden mit','Held in der Lobby auswählen – Rexa und Vulkar gibt es nur einmal pro Lobby','Ein farbiger Strich unter dem Helden zeigt, wem er gehört'],'0.44':['Rahmen um jede Map: Bronze (Leicht), Silber (Mittel), Gold (Schwer)','Alle Maps einer Sterne-Gruppe auf allen Stufen geschafft: roter Rahmen – Sequenz abgeschlossen!','Multiplayer hat einen eigenen Fortschritt und eine Schwierigkeitswahl in der Lobby'],'0.43':['Neue Version: Das Spiel lädt Updates jetzt von selbst','Schwierigkeit wählen: LEICHT, MITTEL oder SCHWER auf jeder Map','Neues Level-System mit Level-Belohnungen']};
 function newsUnseen(){try{return localStorage.getItem('uw_ver')!==VER}catch(_){return false}}
 let updPending=null;
 async function checkUpdate(){if(updPending||!/^https?:/.test(location.protocol))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
@@ -3088,7 +3162,7 @@ function tryUpdate(){if(!updPending)return;const busy=(screen==='game'&&!over)||
   location.replace(location.pathname+'?v='+updPending)}
 setInterval(checkUpdate,180000);setTimeout(checkUpdate,8000);
 addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
-function goHub(){tryUpdate();if(!curProf()){showLogin();return}renderHub();hpanel.hidden=true;show('hub');pullCloud()}
+function goHub(){tryUpdate();setTimeout(frInit,1500);if(!curProf()){showLogin();return}renderHub();hpanel.hidden=true;show('hub');pullCloud()}
 /* ===== Anmeldefenster ===== */
 const lgctx=document.getElementById('lgcv').getContext('2d');
 let lgMode='new',lgAv=0,lgBusy=false;
@@ -3553,13 +3627,13 @@ function startMap(i,built){if(!built||true){SPEED=SET.spd2&&!isClient()?2:1;cons
   document.getElementById('mstars').innerHTML='<span class="stars">'+starsHTML(MAPS[i].w??i)+'</span><span id="rnd"></span>';updateRound();show('game');updateGold();setPanel(false);
   setTip('<span>'+(AUTO?'Held und Truppen auf die Karte ziehen!':'Truppen aufstellen, dann LOS!')+'</span>',false);if(RESUME){const R=RESUME;RESUME=null;applyRun(R)}}
 function updBones(){document.querySelectorAll('.bonesn').forEach(e=>e.textContent=SV.bones)}
-function show(id){screen=id;updBones();if(updPending&&(id==='hub'||id==='select'))setTimeout(tryUpdate,400);if(id!=='game'){const nr=document.getElementById('nextr');if(nr)nr.hidden=true}if(id==='start'||id==='select'||id==='hub'||id==='login')playMusic('menu');if(id==='select')renderHub();else if(id==='game'&&M&&!over)playMusic(mapSong());document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='game')fit()}
+function show(id){screen=id;updBones();if(typeof FR!=='undefined'&&FR.ok)setTimeout(frTrack,300);if(updPending&&(id==='hub'||id==='select'))setTimeout(tryUpdate,400);if(id!=='game'){const nr=document.getElementById('nextr');if(nr)nr.hidden=true}if(id==='start'||id==='select'||id==='hub'||id==='login')playMusic('menu');if(id==='select')renderHub();else if(id==='game'&&M&&!over)playMusic(mapSong());document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='game')fit()}
 document.getElementById('play').onclick=startLoading;
 renderSnd();
 document.getElementById('back').onclick=()=>fadeTo(goHub);
 /* Unendlich-Modus: Fortschritt nach dem Sieg (pro geschaffter Zusatzrunde 3 Knochen und 15 EP) */
 function recordEndless(){if(endlessRec||!endless)return null;endlessRec=true;
-  if(EMODE){const BB=BEST(NET.inGame),b=BB[cur]=BB[cur]||{};b.em=b.em||[0,0,0];const best=wave.n>(b.em[DIFF]||0);if(best)b.em[DIFF]=wave.n;save();return {bones:EMB*5,best,em:1}}const base=cur===SECRET_MAP?ROUNDS+1:ROUNDS,done=Math.max(0,wave.n-1-base-PAID.e),BB=BEST(NET.inGame),b=BB[cur]=BB[cur]||{},best=wave.n>(b.e||0);
+  if(EMODE){const BB=BEST(NET.inGame),b=BB[cur]=BB[cur]||{};b.em=b.em||[0,0,0];const best=wave.n>(b.em[DIFF]||0);if(best)b.em[DIFF]=wave.n;save();lbSubmit(cur,DIFF,NET.inGame,wave.n,EMB);return {bones:EMB*5,best,em:1}}const base=cur===SECRET_MAP?ROUNDS+1:ROUNDS,done=Math.max(0,wave.n-1-base-PAID.e),BB=BEST(NET.inGame),b=BB[cur]=BB[cur]||{},best=wave.n>(b.e||0);
   if(best)b.e=wave.n;const bones=done*3;SV.bones+=bones;addXP(done*15);save();return {bones,best}}
 document.getElementById('goon').onclick=()=>{if(!over)return;if(NET.role==='host'&&NET.ch)NET.ch.send({type:'broadcast',event:'endless',payload:{}});overEl.hidden=true;over=false;endless=true;endlessRec=false;wave.on=false;wave.t=4;playMusic(mapSong());updateRound();nextKey='';banner('UNENDLICH!','secret');sfx('round');syncBar()};
 document.getElementById('again').onclick=()=>{if(NET.role==='host'&&NET.ch){NET.ch.send({type:'broadcast',event:'start',payload:{map:cur,n:NET.teamN,df:NET.df??1,em:NET.em|0}});netStartGame(cur);return}loadMap(cur)};

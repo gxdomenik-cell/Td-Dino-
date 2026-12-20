@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 20.12.2026 · Version 0.46 · Arbeitstitel „Urzeit-Wacht“
+Stand: 20.12.2026 · Version 0.47 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -16,11 +16,12 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.46 |
+| `index.html` | das komplette Spiel, Version 0.47 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 | `version.json` | aktuelle Versionsnummer; laufende Spiele prüfen sie alle 3 Minuten und laden ein Update von selbst (v0.43) |
 | `level-wand.png` | Übersicht: Startcharaktere und ab welchem Stammes-Level welche Truppe/welcher Held kaufbar ist (v0.41) |
+| `supabase-v047.sql` | Nachtrag v0.47: Endlos-Rangliste (`uw_scores`, `uw_submit_score`, `uw_top`) + Freund per Code finden (`uw_friend`) – **einmal ausführen** |
 | `supabase-players.sql` | Übersicht aller Spieler für Sandra (nur lesen: Name, EP, Level, Knochen, Maps, Truppen, Helden …) |
 | `supabase-rename.sql` | Nachtrag v0.40: Funktion `uw_rename` zum Umbenennen (einmal ausführen; steht auch am Ende von `supabase-setup.sql`) |
 | `manifest.webmanifest`, `icon-32/64/180/192/512.png` | App-Icon und App-Beschreibung (v0.29): „Zum Home-Bildschirm“ startet das Spiel als Vollbild-App |
@@ -298,6 +299,15 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     - **Knochen nur für Mini-Bosse:** je +5 (`miniBones`, sofort gutgeschrieben, online per Ereignis `mb` an alle), keine Knochen für Wellen/Ende; EP wie gewohnt. Bestwert je Map und Schwierigkeit `best[map].em=[L,M,S]` (online in `SV.mp`), Ende-Text „Endlos-Modus: Runde n erreicht · k Mini-Bosse · +5k Knochen“. Kein Spielstand-Speichern im Endlos-Modus.
     - **Online:** Gastgeber wählt in der Lobby MODUS (`#lbmode`, `NET.em`), wird mit `map`/`start` verschickt.
     - Getestet: Modus-Auswahl, 31 Runden ohne Sieg, 6 Mini-Bosse = 30 Knochen, Rekord gespeichert; online sieht der Mitspieler den Modus und bekommt für den Mini-Boss ebenfalls 5 Knochen.
+50. **v0.47 Langzeit-Motivation (Sandras Auswahl 1, 2, 3, 4, 5, 8 + Freunde):** Neue Knöpfe rechts im Hauptmenü (`#hext`): TÄGLICH, SAISON, RANGLISTE, FREUNDE, SKINS.
+    - **Herausforderungen** (`makeChal`, `CHAL`, `RULES`): täglich (Map aus Leicht–Sehr schwer, zufällige Schwierigkeit, 1 Regel, 40 Knochen + 5 je Serientag bis +30) und wöchentlich (ab Montag, beliebige Map, SCHWER, 2 Regeln, 150 Knochen); für alle gleich (Zufall aus dem Datum). Regeln: Nur Fernkämpfer, Schnelle Dinos (+30 %), Ohne Held, Knappe Kasse (½ Startgold), Kein Ackerbau, Zähe Dinos (+25 %). Serie `SV.dstreak/dbest`, Wochen gesamt `SV.wdone`. Kein Spielstand-Speichern, kein UNENDLICH WEITER.
+    - **Zufällige Ereignisse** (`EVS`, `startEvent` ~22 % je Runde ab Runde 3, auch online vom Gastgeber): Meteoritenschauer, Nebel (Reichweite ×0,75 über `EVR` in `frontDinos`), Goldregen (doppeltes Gold), Erdbeben (Bodendinos alle 5 s betäubt), Sturm (Flieger gebremst).
+    - **Saisons** (`seaId`, `addSP`): 4 Wochen ab 14.12.2026, 30 Stufen à 100 Punkte; Punkte je Spiel = Dinos/5 + 2 × Runde + 50 Sieg, Tages-Aufgabe +60, Wochen-Aufgabe +200. Jede Stufe (15 + 5 × Stufe) Knochen, jede 5. doppelt; Stufe 15 Flammenrahmen, 20 Schatten-Krieger, 30 Lava-Grok + Frost-Steinwerfer. `SV.sTop` = höchste je erreichte Stufe.
+    - **Skins** (`SKINS`, Seltenheit `RAR` selten/episch/legendär): Farbe (Palette), leuchtender Umriss in Skin-Farbe, eigene Teilchen (`skinFx`: Glut, Schnee, Schatten, Sterne, Gold) und Geschossfarbe (`projNeon`). 7 Helden-Skins, 7 besondere Truppen-Skins, dazu für **jede** Truppe ein goldener Meister-Skin (2.500 Dinos). Bedingungen u. a. Saison-Stufe, 7-Tage-Serie, 4 Wochen-Aufgaben, Sequenzen, 10 Siege auf SCHWER, Stammes-Level 30, 50 Mini-Bosse, Endlos R75/R100, Ranglisten-Platz. **Profilrahmen** (`FRAMES`): Knochen (5.000 gesammelt), Flammen, Eis, Meister, Gold (alle Maps auf SCHWER), Champion (Platz 1). Ausrüsten in SKINS (`SV.skin`, `SV.hskin`, `SV.frame`); online sehen alle die Skins (Aktion/Snapshot tragen `sk`).
+    - **Meisterschaft** (`SV.mast`, nur eigene Truppen): Abzeichen bei 100/500/1.000/2.500 besiegten Dinos (+20/50/100/250 Knochen, `checkSkins`), Anzeige im TRUPPEN-Fenster.
+    - **Rangliste** (Endlos-Modus, nur Online-Profile): nach jedem Endlos-Spiel `uw_submit_score` (PIN-Prüfung, nur Verbesserungen zählen, Plausibilitäts-Prüfung) → Platz → `SV.lbBest`; Fenster RANGLISTE mit Map, Schwierigkeit, ALLEIN/ONLINE und Top 10 (`uw_top`).
+    - **Freunde:** Jeder Spieler hat einen festen **Freundes-Code** (6 Zeichen, `SV.fc`, aus dem Profilnamen berechnet). Hinzufügen per Code (`uw_friend`, sonst über die Live-Anzeige). Live-Status über Supabase Realtime: eigener Kanal `uw-f-<CODE>` mit Presence (Name, Bild, „im Menü“ / „spielt Wald · SCHWER · Runde 12“ / „in einer Lobby“, offene Lobby), Freunde lauschen darauf (`frWatch`). **EINLADEN** öffnet bei Bedarf eine Lobby und schickt eine Einladung; der Freund bekommt das Fenster „… lädt dich ein – BEITRETEN“ (`#invite`). Ist ein Freund in einer offenen Lobby: **BEITRETEN**. Grünes Abzeichen = Freunde online.
+    - **Sandra muss `supabase-v047.sql` einmal ausführen** (sonst: Rangliste zeigt „noch nicht eingerichtet“, Freunde nur findbar, wenn sie gerade online sind). Lokal mit Postgres 16 getestet; Freunde/Einladen mit echten Verbindungen getestet.
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -313,7 +323,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.46)
+## Aktueller Stand (v0.47)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
