@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 21.12.2026 · Version 0.49 · Arbeitstitel „Urzeit-Wacht“
+Stand: 21.12.2026 · Version 0.50 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -16,7 +16,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.49 |
+| `index.html` | das komplette Spiel, Version 0.50 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 | `version.json` | aktuelle Versionsnummer; laufende Spiele prüfen sie alle 3 Minuten und laden ein Update von selbst (v0.43) |
@@ -327,6 +327,11 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     - Faktoren: Schleuderer 0,85 (B 0,72) · Speerwerferin 0,85 (B 0,72) · Harpune 0,72 (B 0,85) · Blasrohr 0,85 (C 1,52) · Eiswerferin 1,75 (A 1,75, B 0,85, C 1,75) · Spiegel 1,15 (B 1,75) · Bogen C 1,75 · Steinwerfer A 0,72 · Schwert A 0,52, B 0,61 · Reiter C 1,15 · Späherin C 1,52 · Fackel A 0,61, B 0,85, C 1,75 · Pilze B 0,52, C 1,75 · Bumerang A 0,61, B 0,52 · Bienen A 0,72, C 1,75 · Säbelzahn A 0,85 · Töpferin B 0,52 · Wetter A 0,72, C 0,61 · Sternenrufer A/B 0,52 · Balliste A/B 0,52, C 0,85 · Bauer A 0,85 (Ernte).
     - Nach 4 Schritten noch außerhalb des Bands (Sandra fragen): zu stark Schwert A, Pilze B, Bumerang B, Balliste A/B, Sternenrufer A/B, Bärenkrieger B; zu schwach Eiswerferin (alle), Bogen C, Bienen C, Spiegel B.
     - Testskripte (nicht im Repo): `fair.js` (Messung), `probe.js` (Art + Wirtschaft), `driver.py` (Ablauf), Ergebnisse `res_L1.json`/`res_L5.json`.
+53. **v0.50 Stufe-1-Stärke nach Rollen + Owner-Konto (Sandras Wünsche):**
+    - **Regel (Sandra):** Im Test ohne Ausbau (400 Gold, Dünental LEICHT + Wasserstelle MITTEL, 6 Läufe, Flieger kosten keine Leben) schafft **keine Truppe mehr als 7 Runden**, und Truppen mit Zusatznutzen sind schwächer als reine Kämpfer:
+      **A – nur Schaden, nur Boden** (Ziel 6–7): Schwert, Speer, Harpune, Säbelzahn, Balliste, Reiter, Fallen · **B – Schaden + Extra** (Flieger, Fläche, Gift, Dorfschutz; Ziel 5–6): Bogen, Schleuder, Späherin, Falknerin, Bumerang, Bienen, Töpferin, Steinwerfer, Sternenrufer, Spiegel, Wolfshüter, Blasrohr · **C – Schaden + starke Wirkung** (friert, betäubt, Brand, schwächt, ganze Karte; Ziel 4–5): Eiswerferin, Bärenkrieger, Fackel, Pilze, Wettermacher. Ergebnis: A 6,5–7, B 5,3–6, C 4,5–5 Runden.
+    - Umsetzung: neuer `TUNE`-Schlüssel **`1` = nur Stufe 1** (in `applyTune`): Schaden in `UNITS` wird verkleinert, der alte Wert wird in Stufe 2 (`UPG.l2`) fest eingetragen → **Ausbauten bleiben unverändert**, nur die unausgebaute Truppe ist schwächer (Faktoren 0,12 Wetter bis 0,8 Reiter). Auch der Text `info` („2 Schaden“) passt sich an. Unterstützer und Gold-Truppen unverändert (machen allein keinen Schaden).
+    - **Owner-Konto:** Sandra hat online das Profil **„Owner“** angelegt (PIN kennt nur sie; steht NICHT im Code). Bestätigt der Server beim Abgleich (`pullCloud` → `uw_login` ok) den Namen „Owner“, ruft das Spiel `ownerGrant()` auf: Knochen immer wieder auf 999.999 aufgefüllt, alle Truppen + Helden, alle Ränge 5, Dorf 5, alle Skins + Rahmen, Stammes-Level 30. Ein reines Geräte-Profil „Owner“ ohne Server bekommt nichts (getestet). Maps/Rekorde/Quests werden nicht geschenkt.
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -342,7 +347,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.49)
+## Aktueller Stand (v0.50)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
