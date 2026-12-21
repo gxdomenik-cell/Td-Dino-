@@ -58,7 +58,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <h1>URZEIT-WACHT</h1>
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
-    <p class="ver">Test-Version <span id="verno">0.48</span></p>
+    <p class="ver">Test-Version <span id="verno">0.49</span></p>
     <p class="ver" id="a2hs" hidden>Tipp: Im Browser auf „Teilen“ und dann „Zum Home-Bildschirm“ – dann startet Urzeit-Wacht als Vollbild-App.</p>
   </div>
 </section>
@@ -1864,6 +1864,27 @@ for(const k in PC3){const U=UPG[k],B=Object.assign({},UNITS[k],U.l2[3]),P=PC3[k]
     [P[3],(cDesc(o5,o4)||'stärker')+', Fähigkeit stärker',Math.round(U.a.lv[2][2]*1.25/5)*5,Object.assign(o5,{abk:ab,abl:2,abn:P[2]})]]};}
 PCLOTH.c=['#3f9a2a','#1e5a12'];NEON.c=['#7fff3a','#d8ffb0','#2a8a0a'];PCOL.c='#7fe05a';
 const ABCD={volley:45,nova:48,snipe:42,quake:50,rally:60,freeze:65,harvest:80,heal:90}; /* v0.39: Nachladen ×1,5 */
+/* ===== v0.49 Feinabstimmung (Sandras faire Regeln: gleiches Gold, Vergleich mit dem Mittelwert ±30 %, 3 Läufe auf 2 Maps).
+   TUNE[truppe] = {0: Faktor Grundwert (alle Stufen), a/b/c: Faktor des Pfads ab Stufe 3}. Wirkt auf Schaden (dmg, dps, pdps, bdps, burn);
+   Truppen ohne Schaden: auf ihre Wirkung (Tempo-Antrieb, Reichweite, Bremsen, Rabatt, Ernte …). Die Werte im Info-Fenster stimmen danach. ===== */
+let TUNE={"sling":{"0":0.85,"b":0.722},"spear":{"0":0.85,"b":0.722},"harpoon":{"0":0.722,"b":0.85},"blow":{"0":0.85,"c":1.52},"ice":{"0":1.748,"a":1.748,"b":0.85,"c":1.748},"mirror":{"0":1.15,"b":1.748},"archer":{"c":1.748},"thrower":{"a":0.722},"sword":{"a":0.522,"b":0.614},"rider":{"c":1.15},"scout":{"c":1.52},"torch":{"a":0.614,"b":0.85,"c":1.748},"shroom":{"b":0.522,"c":1.748},"boom":{"a":0.614,"b":0.522},"bee":{"a":0.722,"c":1.748},"tamer":{"a":0.85},"pot":{"b":0.522},"storm":{"a":0.722,"c":0.614},"star":{"a":0.522,"b":0.522},"ballista":{"a":0.522,"b":0.522,"c":0.85},"farmer":{"a":0.85}};
+const TK_DMG=['dmg','dps','pdps','bdps','burn'],TK_EFF={buff:1,rbuf:1,slow:2,disc:0,crit:0,weak:0,dbuff:0,gbonus:0,frz:0,stuck:0,push:0,heal:0,gold:0,int:0,icap:0,tgold:0,rgold:0};
+const TUNE0=(()=>{const o={};for(const k in UPG){const U=UPG[k],L=[UNITS[k],U.l2[3]];for(const p of ['a','b','c'])if(U[p])for(const l of U[p].lv)L.push(l[3]);o[k]=L.map(x=>JSON.stringify(x))}return o})();
+const TUNED0=(()=>{const o={};for(const k in UPG){const U=UPG[k],L=[U.l2[1]];for(const p of ['a','b','c'])if(U[p])for(const l of U[p].lv)L.push(l[1]);o[k]=L}return o})();
+function tuneScale(o,k,f){const r=v=>Math.round(v*100)/100;if(TK_DMG.includes(k))return r(o*f);const m=TK_EFF[k];if(m===1)return r(1+(o-1)*f);if(m===2)return Math.max(.2,r(1-(1-o)*f));return k==='icap'||k==='tgold'||k==='rgold'||k==='gold'?Math.max(1,Math.round(o*f)):r(o*f)}
+function applyTune(){for(const k in TUNE0){const U=UPG[k],objs=[UNITS[k],U.l2[3]],txt=[U.l2];for(const p of ['a','b','c'])if(U[p])for(const l of U[p].lv){objs.push(l[3]);txt.push(l)}
+    TUNE0[k].forEach((j,i)=>{const src=JSON.parse(j),o=objs[i];for(const key of TK_DMG.concat(Object.keys(TK_EFF)))if(key in o&&!(key in src))delete o[key];Object.assign(o,src)});TUNED0[k].forEach((t,i)=>txt[i][1]=t)}
+  for(const k in TUNE){const T=TUNE[k],U=UPG[k];if(!U)continue;const hasD=o=>TK_DMG.some(x=>o[x]>0);
+    const scaleObj=(o,f,eff)=>{for(const key of (eff?Object.keys(TK_EFF):TK_DMG))if(typeof o[key]==='number')o[key]=tuneScale(o[key],key,f)};
+    const f0=T[0]||1;if(f0!==1){const all=[UNITS[k],U.l2[3]];for(const p of ['a','b','c'])if(U[p])for(const l of U[p].lv)all.push(l[3]);
+      const anyD=all.some(hasD);for(const o of all)scaleObj(o,f0,!anyD)}
+    for(const p of ['a','b','c']){const fp=T[p];if(!fp||fp===1||!U[p])continue;const effs=[];let e=Object.assign({},UNITS[k],U.l2[3]);for(const l of U[p].lv){e=Object.assign({},e,l[3]);effs.push(e)}
+      const anyD=effs.some(hasD),prev=Object.assign({},UNITS[k],U.l2[3]);U[p].lv.forEach((l,i)=>{const e=effs[i];for(const key of (anyD?TK_DMG:Object.keys(TK_EFF)))if(typeof e[key]==='number'&&e[key]>0){let nv=tuneScale(e[key],key,fp);if(anyD&&prev[key]>0){const pr=prev.rate||1,er=e.rate||1;nv=Math.max(nv,Math.round(prev[key]/pr*er*100)/100)}prev[key]=nv;const ov=l[3][key];l[3][key]=nv;
+        }prev.rate=e.rate||prev.rate})}}
+  /* Texte der Ausbau-Stufen: „x Schaden“ auf den neuen Wert setzen */
+  for(const k in TUNE0){const U=UPG[k],objs=[U.l2],src=TUNE0[k].slice(1);for(const p of ['a','b','c'])if(U[p])for(const l of U[p].lv)objs.push(l);
+    objs.forEach((l,i)=>{const o0=JSON.parse(src[i]).dmg,n=l[3].dmg;if(o0!=null&&n!=null&&n!==o0)l[1]=l[1].replace(new RegExp('(^|\\D)'+String(o0).replace('.',',')+' Schaden'),'$1'+String(Math.round(n*10)/10).replace('.',',')+' Schaden')})}}
+applyTune();
 /* Fähigkeit auslösen */
 function useAbility(u){if(!u||!u.abk||over||(u.abcd||0)>0)return;stI('ab');if(isClient()){netSend({a:'ab',id:u.id});u.abcd=99;return}const L=u.abl||1,k=u.abk,R=(u.range||40)*1.3,D=Math.min(12,Math.max(u.dmg||0,(u.dps||0)*2,(u.bdps||0)*3,2));u.abcd=ABCD[k]-(L>1?6:0);
   const inR=r=>dinos.filter(d=>d.hp>0&&d.d>0&&Math.hypot(d.x-u.x,d.y-d.hy-u.y+6)<=r);
@@ -3232,8 +3253,8 @@ function questHTML(){const L=QST.map(q=>({q,v:Math.min(q.v(),q.g),c:!!SV.q[q.id]
     +(c?'<br><span style="color:#7fe05a">ERLEDIGT ✓</span>':'<div class="pb"><i style="width:'+Math.round(v/q.g*100)+'%"></i></div>'+fmtN(v)+' / '+fmtN(q.g))+'</div>'
     +(c?'':'<button class="qget" data-q="'+q.id+'"'+(r===0?'':' disabled')+'>'+(r===0?'ABHOLEN':'')+'<span>+'+q.b+'</span></button>')+'</div>').join('')+'</div>'}
 /* ===== v0.43: Versionen – „NEUE VERSION“-Fenster und automatisches Neuladen bei Updates ===== */
-const VER='0.48';
-const NEWS={'0.48':['5 NEUE TRUPPEN: Grubengräberin, Federtänzerin, Sonnenspiegel-Weise, Stammesälteste, Knochen-Balliste','NEUER HELD: Tok, der Erfinder – baut Steintürme und ruft ein Katapult','Alle mit 3 Pfaden, ab Stammes-Level 10 bis 24 mit Knochen kaufbar'],'0.47':['TÄGLICH: jeden Tag und jede Woche eine neue Herausforderung mit Sonderregel und Bonus-Knochen','SAISON: 30 Stufen voller Belohnungen – alle 4 Wochen neu','SKINS + Rahmen: selten und schwer zu bekommen, mit eigenen Effekten · Meisterschaft je Truppe','FREUNDE: Freundes-Code, sehen wer online ist und was er spielt, sofort einladen · RANGLISTE für den Endlos-Modus · zufällige Ereignisse wie Nebel oder Goldregen'],'0.46':['Neuer ENDLOS-MODUS: Nach SPIELEN wählst du Level-Modus oder Endlos-Modus','Endlos: alle 5 Runden ein Mini-Boss, jeder bringt 5 Knochen','Auch online spielbar – der Gastgeber wählt den Modus in der Lobby'],'0.45':['Multiplayer: Jeder Spieler bringt seinen eigenen Helden mit','Held in der Lobby auswählen – Rexa und Vulkar gibt es nur einmal pro Lobby','Ein farbiger Strich unter dem Helden zeigt, wem er gehört'],'0.44':['Rahmen um jede Map: Bronze (Leicht), Silber (Mittel), Gold (Schwer)','Alle Maps einer Sterne-Gruppe auf allen Stufen geschafft: roter Rahmen – Sequenz abgeschlossen!','Multiplayer hat einen eigenen Fortschritt und eine Schwierigkeitswahl in der Lobby'],'0.43':['Neue Version: Das Spiel lädt Updates jetzt von selbst','Schwierigkeit wählen: LEICHT, MITTEL oder SCHWER auf jeder Map','Neues Level-System mit Level-Belohnungen']};
+const VER='0.49';
+const NEWS={'0.49':['Truppen fair abgestimmt: Zu starke Pfade schwächer (z. B. Balliste A/B, Schwert A, Pilze B, Sternenrufer), zu schwache stärker (z. B. Eiswerferin, Bogen C, Fackel C)','Kein Ausbau macht schwächer: jede Stufe macht mindestens so viel Schaden pro Sekunde wie die vorige'],'0.48':['5 NEUE TRUPPEN: Grubengräberin, Federtänzerin, Sonnenspiegel-Weise, Stammesälteste, Knochen-Balliste','NEUER HELD: Tok, der Erfinder – baut Steintürme und ruft ein Katapult','Alle mit 3 Pfaden, ab Stammes-Level 10 bis 24 mit Knochen kaufbar'],'0.47':['TÄGLICH: jeden Tag und jede Woche eine neue Herausforderung mit Sonderregel und Bonus-Knochen','SAISON: 30 Stufen voller Belohnungen – alle 4 Wochen neu','SKINS + Rahmen: selten und schwer zu bekommen, mit eigenen Effekten · Meisterschaft je Truppe','FREUNDE: Freundes-Code, sehen wer online ist und was er spielt, sofort einladen · RANGLISTE für den Endlos-Modus · zufällige Ereignisse wie Nebel oder Goldregen'],'0.46':['Neuer ENDLOS-MODUS: Nach SPIELEN wählst du Level-Modus oder Endlos-Modus','Endlos: alle 5 Runden ein Mini-Boss, jeder bringt 5 Knochen','Auch online spielbar – der Gastgeber wählt den Modus in der Lobby'],'0.45':['Multiplayer: Jeder Spieler bringt seinen eigenen Helden mit','Held in der Lobby auswählen – Rexa und Vulkar gibt es nur einmal pro Lobby','Ein farbiger Strich unter dem Helden zeigt, wem er gehört'],'0.44':['Rahmen um jede Map: Bronze (Leicht), Silber (Mittel), Gold (Schwer)','Alle Maps einer Sterne-Gruppe auf allen Stufen geschafft: roter Rahmen – Sequenz abgeschlossen!','Multiplayer hat einen eigenen Fortschritt und eine Schwierigkeitswahl in der Lobby'],'0.43':['Neue Version: Das Spiel lädt Updates jetzt von selbst','Schwierigkeit wählen: LEICHT, MITTEL oder SCHWER auf jeder Map','Neues Level-System mit Level-Belohnungen']};
 function newsUnseen(){try{return localStorage.getItem('uw_ver')!==VER}catch(_){return false}}
 let updPending=null;
 async function checkUpdate(){if(updPending||!/^https?:/.test(location.protocol))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();

@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 20.12.2026 · Version 0.48 · Arbeitstitel „Urzeit-Wacht“
+Stand: 21.12.2026 · Version 0.49 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -16,7 +16,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.48 |
+| `index.html` | das komplette Spiel, Version 0.49 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 | `version.json` | aktuelle Versionsnummer; laufende Spiele prüfen sie alle 3 Minuten und laden ein Update von selbst (v0.43) |
@@ -320,6 +320,13 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
 
     **Held Tok, der Erfinder** (`tok`, 450 Knochen, ab Stammes-Level 22, Farbe blau): Schleuder (trifft Flieger), baut von selbst **Steintürme** neben sich (1 Turm, ab Stufe 3/6/9 bis 4; Abstand 12 s → 8,4 s), die mit 1–5,5 Schaden schleudern. Fähigkeit **Belagerungsmaschine** (60 s, Ansage „KATAPULT!“): 12 s lang alle 0,45 s ein Felsbrocken auf den stärksten Bodendino (8 × Stufe Schaden, Fläche 16 px), ein Katapult steht neben ihm. Türme blockieren Bauplätze („Hier steht ein Turm“); beim Drehen des Handys werden sie neu gebaut.
     Code: Gruben `pits` (Auslösen nach den Fallen, `d.pitT` gegen Mehrfach-Treffer), Bolzen `bolts`, Strahl `u.bt`/`u.bm` (Zeichnung in `render`), Reichweite-Aura über `u.range0` (in `rankRange`) × `u.rb`, Rabatt `elderDisc(u)` in `nextUpg`, Tok: `heroStats('tok')`, `HDEF.tok`, `tokSpot`, `TURRET`, `drawTurret`, `h.turrets`, `h.siege`, Geschoss-Art `rock`. Neue Werte in `buffUpg` (`bdps`) und Pfad C (`o()`: stuck, pitMax, bdps, rbuf, disc). `level-wand.png` neu.
+52. **v0.49 Faire Abstimmung aller Truppen (Sandra hat den Stärketest ausdrücklich verlangt – Ausnahme von Regel 0, Regeln von ihr bestätigt):**
+    - **Test-Regeln:** Jede Truppe allein, **gleiches Gold** (Stufe 1: 400 Gold → so viele wie bezahlbar; Pfade: 2.500 Gold → eine auf Stufe 5, Rest weitere bis Stufe 4), 3 Läufe auf **Dünental (LEICHT)** und **Wasserstelle (MITTEL)** (beide nur 1 Eingang), Endlos bis Runde 80, Pfad-C-Fähigkeit sofort bei Bereitschaft. **Flieger kosten im Test keine Leben** (sonst verlieren reine Boden-Truppen unabhängig von ihrem Schaden). Wertung: Runden, bis das Dorf fällt. **Band:** ±30 % um den Mittelwert aller Kämpfer (Stufe 1: 10,3 Runden, Stufe 5: 14,3) – darüber schwächer, darunter stärker, in Schritten von 15 %, höchstens 4 Schritte.
+    - Unterstützer (Vergleich mit einem Bogenschützen zum gleichen Preis) waren zu ungenau (Zufall größer als Wirkung) → **nicht geändert**. Wirtschaft (Bauer, Händler) über Rückzahl-Zeit: nur Großbauer (Pfad A) −15 % Ernte. Unempfindlich auf Schaden und darum nicht geändert: Bärenkrieger B (Stärke kommt vom Betäuben), Fallenstellerin C, Sternenrufer C.
+    - Umsetzung: `TUNE` (Faktor je Truppe: `0` = Grundwert für alle Stufen, `a/b/c` = Pfad) + `applyTune()` direkt nach `ABCD`: ändert die echten Werte in `UNITS`/`UPG` (Schaden: dmg, dps, pdps, bdps, burn) und die Texte „x Schaden“. **Kein Ausbau macht schwächer:** jede Stufe hat mindestens den Schaden pro Sekunde der vorigen (`prev`), deshalb wirkt eine Abschwächung bei Pfaden ohne eigenen Schaden (z. B. Balliste B, Sternenrufer B) vor allem auf Stufe 5.
+    - Faktoren: Schleuderer 0,85 (B 0,72) · Speerwerferin 0,85 (B 0,72) · Harpune 0,72 (B 0,85) · Blasrohr 0,85 (C 1,52) · Eiswerferin 1,75 (A 1,75, B 0,85, C 1,75) · Spiegel 1,15 (B 1,75) · Bogen C 1,75 · Steinwerfer A 0,72 · Schwert A 0,52, B 0,61 · Reiter C 1,15 · Späherin C 1,52 · Fackel A 0,61, B 0,85, C 1,75 · Pilze B 0,52, C 1,75 · Bumerang A 0,61, B 0,52 · Bienen A 0,72, C 1,75 · Säbelzahn A 0,85 · Töpferin B 0,52 · Wetter A 0,72, C 0,61 · Sternenrufer A/B 0,52 · Balliste A/B 0,52, C 0,85 · Bauer A 0,85 (Ernte).
+    - Nach 4 Schritten noch außerhalb des Bands (Sandra fragen): zu stark Schwert A, Pilze B, Bumerang B, Balliste A/B, Sternenrufer A/B, Bärenkrieger B; zu schwach Eiswerferin (alle), Bogen C, Bienen C, Spiegel B.
+    - Testskripte (nicht im Repo): `fair.js` (Messung), `probe.js` (Art + Wirtschaft), `driver.py` (Ablauf), Ergebnisse `res_L1.json`/`res_L5.json`.
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -335,7 +342,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.48)
+## Aktueller Stand (v0.49)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
