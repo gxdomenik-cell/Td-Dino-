@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 21.12.2026 · Version 0.51 · Arbeitstitel „Urzeit-Wacht“
+Stand: 21.12.2026 · Version 0.52 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -16,7 +16,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.51 |
+| `index.html` | das komplette Spiel, Version 0.52 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 | `version.json` | aktuelle Versionsnummer; laufende Spiele prüfen sie alle 3 Minuten und laden ein Update von selbst (v0.43) |
@@ -337,6 +337,11 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     - „Abgleich-System“: Faktor je Pfad (`TUNE[t].a/b/c`, Schaden) in Schritten (Verhältnis Ziel/Ergebnis, 0,55–1,5 je Schritt, 6 Runden). Reagiert ein Pfad kaum auf Schaden, wird zusätzlich die **Wirkung** geregelt: neuer Schlüssel `as/bs/cs` (Betäuben, Einfrieren, Bremsen, Schwächen, Festhalten, Zurückstoßen) – z. B. Bärenkrieger B Betäuben ×0,21.
     - **Nicht einstellbar** (zurück auf den Stand vor 54, Sandra fragen): Balliste A/B, Bumerang A, Sternenrufer A/B, Wettermacher A/C (zu stark: treffen viele Dinos/ganze Karte/durchbohren alles) und Dino-Reiter B (zu schwach). Dafür müsste man die Mechanik ändern (z. B. weniger Ziele). Knapp außerhalb: Schwert A 19,5, Falknerin C 15,2, Fallen C 13, Bär B/C 13,5/12,7, Fackel A 12,7, Reiter C 12,2, Eis C 7.
     - **Owner:** `startRound` füllt das Gold auf 999.999 auf, wenn `OWNER` (vom Server bestätigt) und nicht online im Team; `lbSubmit` schickt für Owner nichts an die Rangliste; `useProfile` setzt `OWNER` zurück.
+55. **v0.52 Abgleich fertig (Sandra: „mach die Abgleiche so, dass es passt“):** **72 von 74 ausgebauten Pfaden** liegen in ihrer Gruppe (A 14–16, B 12–14, C 10–12 Runden); Bärenkrieger C 12,5 und Falknerin C 14,5 liegen 0,5 darüber (Messrauschen).
+    - Neue Stellschrauben in `applyTune`: **`TUNE[t][2]`** = Schaden von Stufe 2 der ganzen Truppe (nie unter Stufe 1; genutzt bei Wettermacher, Balliste, Sternenrufer, je 0,2–0,3), **`am/bm/cm`** = Mechanik je Pfad (Ziele `multi`, Einschlag `mR`/`splash`, `shards`, `pierceN`, neues **`bpn`** = wie viele Dinos ein Balliste-Bolzen höchstens durchbohrt, Standard 99). Ziele sinken innerhalb eines Pfads nie von Stufe zu Stufe.
+    - **Schutzregel genauer:** Jede Stufe macht mindestens den **Gesamtschaden pro Sekunde über alle Ziele** (Schaden × Ziele ÷ Tempo) der vorigen. Mehrfach-Pfade dürfen dadurch pro Ziel weniger Schaden machen, behalten aber ihre Ziele.
+    - Ausbau-Texte werden angepasst: „x Schaden“, Zahl der Ziele („trifft 3 Dinos“, „alle in Reichweite“ → „bis n Dinos“), „betäubt x s“, „durchbohrt n“.
+    - Endgültige Faktoren stehen in `TUNE` (Testskripte `l5fix*.py` im Scratchpad, nicht im Repo).
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -352,7 +357,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.51)
+## Aktueller Stand (v0.52)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).
