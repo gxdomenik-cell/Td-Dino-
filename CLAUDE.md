@@ -1,6 +1,6 @@
 # Urzeit-Wacht – Projektübergabe
 
-Stand: 22.12.2026 · Version 0.53 · Arbeitstitel „Urzeit-Wacht“
+Stand: 22.12.2026 · Version 0.54 · Arbeitstitel „Urzeit-Wacht“
 
 Tower-Defense-Spiel in 2D-Pixel-Art: Ein Steinzeit-Stamm verteidigt sein Dorf gegen Dinosaurier. Das ganze Spiel ist **eine einzige Datei `index.html`** (HTML + CSS + JavaScript, keine Build-Tools) und läuft über **GitHub Pages**, auf Handy und PC.
 
@@ -16,7 +16,7 @@ Sprache für Spiel, Texte und Kommunikation mit Sandra: **Deutsch**.
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html` | das komplette Spiel, Version 0.53 |
+| `index.html` | das komplette Spiel, Version 0.54 |
 | `CLAUDE.md` | diese Übergabe |
 | `supabase-setup.sql` | Einrichtung des Online-Speichers (einmal im Supabase-SQL-Editor ausführen) |
 | `version.json` | aktuelle Versionsnummer; laufende Spiele prüfen sie alle 3 Minuten und laden ein Update von selbst (v0.43) |
@@ -353,6 +353,12 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     - **Anzeige:** oben links `#vsbar` mit Bild, Name, Runde und Leben des Gegners (`vsst` jede Sekunde); rutscht unter die Boss-Leiste, wenn ein Boss da ist.
     - **Ende:** Dorf fällt → `vsEnd(false)` + `vsover` an den Gegner → dort „GEWONNEN!“. MENÜ = Aufgabe; Verbindung weg/Gegner weg → Sieg. Belohnung: Sieg +50 Knochen, Niederlage +15, beide EP = Dinos + 5 × Runde; kein Map-Fortschritt, keine Rangliste. Gastgeber hat **REVANCHE** (startet beide neu).
     - Getestet mit echten Verbindungen (PC-Gastgeber gegen iPhone, dazu ein Dritter): alles oben genannte inkl. gleiche Wellen (Runden 1/2/5/12 identisch), Boss kommt beim Gegner an, Warten auf den Gegner, Revanche, Aufgabe. Alter Team-Multiplayer (`mp3`) und Einzelspiel-Tests weiter grün. **Preise der Angebote nicht auf Balance getestet** – Sandra testet.
+58. **v0.54 VERSUS 2 GEGEN 2 (Sandras Wahl: gemeinsame Map je Team · Schicken trifft das andere Team, Preis ×1,5 · Wellen +50 %):**
+    - `NET.vs`: 0 = normal, 1 = 1 gegen 1, **2 = 2 gegen 2**. Lobby: vierter Modus-Knopf, jeder Spieler hat ein Team `R`/`B` in der Presence (`NET.myTeam`, automatisch auf das kleinere Team `vsAutoTeam`, Knopf **TEAM WECHSELN** `#lbtsw`), Spielerkarten mit „TEAM ROT/BLAU“. START erst bei genau 2 + 2. Der Lobby-Gastgeber schickt den Modus zweimal (sonst verpasst ihn, wer gerade beitritt).
+    - **Start (`vs2Start`/`vs2Launch`):** Der Gastgeber schickt Teams (`tm`), Team-Rechner (`th`: Lobby-Gastgeber bzw. der zuerst Gekommene) und Namen. Jeder wechselt in den Kanal seines Teams (`uw-lobby-CODE`+`R`/`B`) – dort läuft alles wie im **Team-Multiplayer** (Team-Rechner = host, Partner = client, Kassen, Helden). Zusätzlich Kanal **`uw-vs-CODE`** (`VS.ch`, `vsJoinCh`) für `vsdone`/`vsgo`/`vsst`/`vssend`/`vsover` mit Feld `team`.
+    - Runden-Takt gibt der Rechner von Team ROT vor (`vsMaster()`); Schlüssel sind die Teams (`vsMe()`/`vsOpp()`). Gleiche Wellen über `VS.code` (Lobby-Code). `teamMul()` = 1,5 im 2v2. Geschickte Dinos spawnt nur der Team-Rechner, der Partner sieht die Ansage. Partner kauft per Aktion `vsbuy` (bezahlt aus seiner Kasse, `asPlayer`).
+    - Ende: Team-Rechner verliert → `vsover` → Partner „VERLOREN“, anderes Team „GEWONNEN“. Team-Rechner weg → sein Team verliert; ganzes Gegnerteam weg → Sieg. Kein REVANCHE im 2v2. Belohnung wie 1v1 (+50 / +15 Knochen, `SV.vs`).
+    - Getestet mit 4 echten Verbindungen (PC, iPhone, 2 × PC): Teams, START-Sperre, Wechsel in die Team-Kanäle, gleiche Wellen, gleichzeitige Runden, Partner schickt (Preis 66 statt 44), Ende bei allen vier richtig. 1v1 und alter Team-Multiplayer weiter grün. Preise/Stärke nicht auf Balance getestet.
 16. **Sound und Musik (v0.13, Sandras Wahl):** alles live im Browser erzeugt (keine Audiodateien), Retro-Klang. Musik: eigenes Stück fürs Menü, je Welt eins (Steinzeit-Trommeln, Flöte, Tonleiter der Welt), schnelle Boss-Musik ab Boss-Auftritt. Effekte für alle Aktionen. **Ton-Knopf** (Lautsprecher) auf dem Startbildschirm oben rechts und im Spiel neben MENÜ: AN (Musik + Effekte) → FX (nur Effekte) → AUS, wird gespeichert. Klang von Sandra bestätigt.
 13. **Level-System (Sandras Wahl):** Aufstieg **mit Gold** über den AUSBAUEN-Knopf im Info-Fenster, **5 Stufen**, **Werte + Aussehen** ändern sich, **zwei Pfade wie bei BTD 6**: Stufe 2 ist für alle gleich, bei Stufe 3 wählt man Pfad A (orange) oder B (blau) und baut darauf bis Stufe 5 weiter. Verkaufen bringt 60 % von allem, was in die Truppe gesteckt wurde (`spent`).
 
@@ -368,7 +374,7 @@ Veröffentlichen: `index.html` ins Hauptverzeichnis des Repos, dann unter Settin
     1 **Steinzeit** (Holz, Fell) · 2 **Metall** (Stahl-Stirnband, Stahlbogen, Bronzeklinge, Eisenkugel) · 3 **Maschine** (Weste in Pfadfarbe, Stahl-Schulterplatten, Schutzbrille mit Leuchtpunkt, erste Leuchtteile an den Waffen) · 4 **Hightech** (Chrom-Rüstung, Helm mit Leuchtkamm, Neon-Visier und Neon-Gürtel, Neon-Waffen; Pfeile werden Laserpfeile, Steine Plasmakugeln, Schwerthiebe leuchten; Sockel aus Metall mit Neon-Lichtern; Reittier-Dino mit Chrom-Panzer) · 5 **Zukunft** (weißes Chrom, Antenne, Brust-Leuchtstreifen, Energie-Aura in Pfadfarbe statt Gold). Neonfarben: Pfad A orange, Pfad B cyan. Punkte unter der Truppe zeigen die Stufe.
 14. **30 Runden je Map, Boss in Runde 30.** Runde 1 nur der schwächste Dino der Welt (Welt 1: nur Dodos), dann kommen nach und nach stärkere dazu, später fallen die schwachen weg. Nach jeder Runde 4 Sek. Pause und Bonus-Gold (10 + 3 × Runde). Nach Runde 30: Sieg-Bildschirm „Das Dorf ist gerettet!“. Das Schwierigkeits-Verhältnis der Maps bleibt: Welt 1 leicht … Welt 4 knapp.
 
-## Aktueller Stand (v0.53)
+## Aktueller Stand (v0.54)
 
 - Startbildschirm mit animierter Pixel-Szene; Map-Auswahl mit Vorschaubildern, Sternen und Schwierigkeit.
 - 5 Maps, prozedural gezeichnet (Boden, Wege, Deko, Dorf mit Höhle, Zelten und Lagerfeuer), Dino-Fußspuren an den Eingängen, Partikel je Map (Sand, Blätter, Glut, Schnee, Vulkanrauch).

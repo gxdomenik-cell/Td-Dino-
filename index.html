@@ -58,7 +58,7 @@ button{transition:transform .08s,filter .12s}button:active{transform:translateY(
     <h1>URZEIT-WACHT</h1>
     <p class="sub">Der Stamm gegen die Dinos</p>
     <button id="play">PLAY</button>
-    <p class="ver">Test-Version <span id="verno">0.53</span></p>
+    <p class="ver">Test-Version <span id="verno">0.54</span></p>
     <p class="ver" id="a2hs" hidden>Tipp: Im Browser auf „Teilen“ und dann „Zum Home-Bildschirm“ – dann startet Urzeit-Wacht als Vollbild-App.</p>
   </div>
 </section>
@@ -242,7 +242,7 @@ img.av{image-rendering:pixelated}
       <div class="lbjoinrow"><input id="lbin" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE"><button id="lbjoin">BEITRETEN</button></div></div>
     <div id="lbroom" hidden><div class="lbcode">LOBBY-CODE<b id="lbcode"></b></div>
       <div id="lbplayers"></div>
-      <div class="lgl" style="margin-top:10px">DEIN HELD</div><div id="lbhero"></div><div id="lbteam"></div><div id="lbsel"></div><div id="lbhost"><div class="lgl">MAP WÄHLEN</div><div id="lbmaps"></div><div class="lgl">MODUS</div><div id="lbmode"></div><div class="lgl">SCHWIERIGKEIT</div><div id="lbdiff"></div><button id="lbgo" class="lbbig">START</button></div>
+      <div class="lgl" style="margin-top:10px">DEIN HELD</div><div id="lbhero"></div><button id="lbtsw" hidden>TEAM WECHSELN</button><div id="lbteam"></div><div id="lbsel"></div><div id="lbhost"><div class="lgl">MAP WÄHLEN</div><div id="lbmaps"></div><div class="lgl">MODUS</div><div id="lbmode"></div><div class="lgl">SCHWIERIGKEIT</div><div id="lbdiff"></div><button id="lbgo" class="lbbig">START</button></div>
       <p id="lbwait">Warte, bis der Gastgeber startet …</p>
       <button id="lbleave">LOBBY VERLASSEN</button></div>
     <p id="lbmsg" role="status"></p>
@@ -549,6 +549,7 @@ img.av{image-rendering:pixelated}
 .vso button{padding:8px 6px;font-size:7px;min-width:74px}.vso button:disabled{opacity:.45}
 #vsbar{position:absolute;z-index:6;top:calc(var(--hudh) + 6px);left:calc(var(--hudw,0px) + 8px);display:flex;align-items:center;gap:6px;padding:4px 8px;background:rgba(26,16,8,.85);box-shadow:0 0 0 2px #8a2a8a;font-size:7px;color:#fff;pointer-events:none}
 #vsbar[hidden]{display:none}#vsbar img.av{width:22px;height:22px}#vsbar>div{display:grid;gap:3px}#vsbar .hb{width:64px;height:5px;background:#5a1a1a}#vsbar .hb i{display:block;height:100%;background:#5fd04a}#vsbar .vt{color:#e07ae0}
+#lbtsw{display:block;margin:6px auto;padding:10px 16px;font-size:8px;background:#6a3a8a;color:#fff;box-shadow:inset -3px -3px 0 #3a1a5a,inset 3px 3px 0 #a07ac8}#lbtsw[hidden]{display:none}
 
 /* v0.33 Spielstand fortsetzen + Quests */
 #resume{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(10,6,4,.72)}#resume[hidden]{display:none}
@@ -2404,7 +2405,7 @@ function spawnTick(dt){if(isClient())return;
   if(!wave.on){if(AUTO||wave.t<=0){wave.t-=dt;if(wave.t<=0)startRound(wave.n+1)}return}
   if(wave.q.length){wave.t-=dt;if(wave.t<=0&&dinos.length<60){const e=wave.q.shift();spawnDino(e[0],e[2]);wave.t=e[1]}}
   else if(!dinos.length)endRound()}
-function startRound(n){runKeep(true);if(vsOn())VS.sendR=0;if(OWNER&&!NET.inGame){gold=Math.max(gold,999999);updateGold()} /* v0.51 Owner: jede Runde unendlich Gold (nur allein) */startEvent(n);const r=vsOn()?vsSeeded(()=>makeRound(n),NET.code+':'+n):makeRound(n);wave.n=n;wave.q=r.q;wave.mul=r.mul;wave.on=true;wave.t=.3;updateRound();
+function startRound(n){runKeep(true);if(vsOn())VS.sendR=0;if(OWNER&&!NET.inGame){gold=Math.max(gold,999999);updateGold()} /* v0.51 Owner: jede Runde unendlich Gold (nur allein) */startEvent(n);const r=vsOn()?vsSeeded(()=>makeRound(n),VS.code+':'+n):makeRound(n);wave.n=n;wave.q=r.q;wave.mul=r.mul;wave.on=true;wave.t=.3;updateRound();
   if(n<ROUNDS||endless){banner('RUNDE '+n);sfx('round')}else if(n>ROUNDS)banner('???','secret')}
 let secretEsc=false;
 function endRound(){EV=null;EVR=1;const n=wave.n,bonus=5+Math.round(1.9*n);wave.on=false;wave.t=4;teamGold(bonus);stI('rounds');
@@ -2425,7 +2426,7 @@ let nextKey='';
 function updNext(){const el=document.getElementById('nextr');const show=screen==='game'&&!over&&!wave.on&&(endless||wave.n<ROUNDS||(wave.n===ROUNDS&&cur===SECRET_MAP));
   if(!show){if(!el.hidden)el.hidden=true;nextKey='';return}const bonus=AUTO?Math.max(1,Math.ceil(wave.t))*3:0,k=wave.n+'|'+bonus;if(k===nextKey)return;
   const fresh=nextKey.split('|')[0]!==String(wave.n);nextKey=k;el.hidden=false;
-  if(fresh){const r=vsOn()?vsSeeded(()=>makeRound(wave.n+1),NET.code+':'+(wave.n+1)):makeRound(wave.n+1),ts=[...new Set(r.q.map(e=>e[0]))];document.getElementById('nexti').innerHTML=ts.slice(0,6).map(t=>'<img src="'+dIcon(t)+'" alt="'+(DINOS[t]?DINOS[t].name:t)+'"'+(DINOS[t]&&DINOS[t].boss||t==='nacht'?' class="boss"':'')+'>').join('')+(ts.some(t=>DINOS[t]&&DINOS[t].fly)?'<span class="fw">FLIEGER</span>':'')}
+  if(fresh){const r=vsOn()?vsSeeded(()=>makeRound(wave.n+1),VS.code+':'+(wave.n+1)):makeRound(wave.n+1),ts=[...new Set(r.q.map(e=>e[0]))];document.getElementById('nexti').innerHTML=ts.slice(0,6).map(t=>'<img src="'+dIcon(t)+'" alt="'+(DINOS[t]?DINOS[t].name:t)+'"'+(DINOS[t]&&DINOS[t].boss||t==='nacht'?' class="boss"':'')+'>').join('')+(ts.some(t=>DINOS[t]&&DINOS[t].fly)?'<span class="fw">FLIEGER</span>':'')}
   document.getElementById('nextb').textContent=bonus?'LOS! +'+bonus:'LOS!'}
 document.getElementById('nextb').addEventListener('click',e=>{e.stopPropagation();if(wave.on||over)return;stI('los');if(isClient()){netSend({a:'los'});sfx('round');return}const b=AUTO?Math.max(1,Math.ceil(wave.t))*3:0;if(b){teamGold(b);floats.push({txt:'+'+b,x:VIL.x-4,y:VIL.y-34,life:1.2});sfx('coin')}else sfx('round');wave.t=0;nextKey=''});
 function updateRound(){const e=document.getElementById('rnd');if(e&&endless){e.textContent='RUNDE '+Math.max(1,wave.n)+' · ENDLOS';return}if(e)e.textContent=wave.n>=ROUNDS&&cur===SECRET_MAP&&!wave.on||wave.n>ROUNDS?'RUNDE ???':'RUNDE '+Math.max(1,wave.n)+'/'+ROUNDS}
@@ -3294,8 +3295,8 @@ function questHTML(){const L=QST.map(q=>({q,v:Math.min(q.v(),q.g),c:!!SV.q[q.id]
     +(c?'<br><span style="color:#7fe05a">ERLEDIGT ✓</span>':'<div class="pb"><i style="width:'+Math.round(v/q.g*100)+'%"></i></div>'+fmtN(v)+' / '+fmtN(q.g))+'</div>'
     +(c?'':'<button class="qget" data-q="'+q.id+'"'+(r===0?'':' disabled')+'>'+(r===0?'ABHOLEN':'')+'<span>+'+q.b+'</span></button>')+'</div>').join('')+'</div>'}
 /* ===== v0.43: Versionen – „NEUE VERSION“-Fenster und automatisches Neuladen bei Updates ===== */
-const VER='0.53';
-const NEWS={'0.53':['NEU: VERSUS 1 gegen 1! Unter ONLINE den Modus VERSUS wählen – gleiche Map, gleiche Wellen, wer länger durchhält, gewinnt','Mit SCHICKEN kaufst du dem Gegner Extra-Dinos: Trupp, schnelle Läufer, Flieger, Schild-Dinos, Mini-Boss oder BOSS','Fair: ohne Ränge und Dorf-Ausbau · Sieg +50 Knochen, Niederlage +15'],'0.52':['Alle ausgebauten Pfade passen jetzt zu ihrer Rolle (72 von 74 im Ziel)','Balliste B durchbohrt nur noch eine bestimmte Zahl Dinos, Wettermacher, Sternenrufer und Balliste geben auf Stufe 2 etwas weniger','Ausbau-Texte zeigen die echten Werte (Ziele, Betäuben, Durchbohren)'],'0.51':['Ausgebaute Truppen nach Rollen abgestimmt: reine Kämpfer am stärksten, Truppen mit Einfrieren, Betäuben oder Brand etwas schwächer','Owner: jede Runde unendlich Gold (nur allein, nicht in der Rangliste)'],'0.50':['Truppen ohne Ausbau deutlich schwächer – Ausbauen lohnt sich jetzt viel mehr','Truppen mit Extra-Nutzen (Einfrieren, Betäuben, Brand, Flieger, Fläche) sind bewusst schwächer als reine Kämpfer','Owner-Konto mit allem freigeschaltet'],'0.49':['Truppen fair abgestimmt: Zu starke Pfade schwächer (z. B. Balliste A/B, Schwert A, Pilze B, Sternenrufer), zu schwache stärker (z. B. Eiswerferin, Bogen C, Fackel C)','Kein Ausbau macht schwächer: jede Stufe macht mindestens so viel Schaden pro Sekunde wie die vorige'],'0.48':['5 NEUE TRUPPEN: Grubengräberin, Federtänzerin, Sonnenspiegel-Weise, Stammesälteste, Knochen-Balliste','NEUER HELD: Tok, der Erfinder – baut Steintürme und ruft ein Katapult','Alle mit 3 Pfaden, ab Stammes-Level 10 bis 24 mit Knochen kaufbar'],'0.47':['TÄGLICH: jeden Tag und jede Woche eine neue Herausforderung mit Sonderregel und Bonus-Knochen','SAISON: 30 Stufen voller Belohnungen – alle 4 Wochen neu','SKINS + Rahmen: selten und schwer zu bekommen, mit eigenen Effekten · Meisterschaft je Truppe','FREUNDE: Freundes-Code, sehen wer online ist und was er spielt, sofort einladen · RANGLISTE für den Endlos-Modus · zufällige Ereignisse wie Nebel oder Goldregen'],'0.46':['Neuer ENDLOS-MODUS: Nach SPIELEN wählst du Level-Modus oder Endlos-Modus','Endlos: alle 5 Runden ein Mini-Boss, jeder bringt 5 Knochen','Auch online spielbar – der Gastgeber wählt den Modus in der Lobby'],'0.45':['Multiplayer: Jeder Spieler bringt seinen eigenen Helden mit','Held in der Lobby auswählen – Rexa und Vulkar gibt es nur einmal pro Lobby','Ein farbiger Strich unter dem Helden zeigt, wem er gehört'],'0.44':['Rahmen um jede Map: Bronze (Leicht), Silber (Mittel), Gold (Schwer)','Alle Maps einer Sterne-Gruppe auf allen Stufen geschafft: roter Rahmen – Sequenz abgeschlossen!','Multiplayer hat einen eigenen Fortschritt und eine Schwierigkeitswahl in der Lobby'],'0.43':['Neue Version: Das Spiel lädt Updates jetzt von selbst','Schwierigkeit wählen: LEICHT, MITTEL oder SCHWER auf jeder Map','Neues Level-System mit Level-Belohnungen']};
+const VER='0.54';
+const NEWS={'0.54':['NEU: VERSUS 2 GEGEN 2! Zwei Teams mit je einer gemeinsamen Map – unter ONLINE den Modus wählen, mit TEAM WECHSELN zwischen ROT und BLAU','2 gegen 2 ist schwerer: Wellen +50 %, Schicken kostet das 1,5-Fache'],'0.53':['NEU: VERSUS 1 gegen 1! Unter ONLINE den Modus VERSUS wählen – gleiche Map, gleiche Wellen, wer länger durchhält, gewinnt','Mit SCHICKEN kaufst du dem Gegner Extra-Dinos: Trupp, schnelle Läufer, Flieger, Schild-Dinos, Mini-Boss oder BOSS','Fair: ohne Ränge und Dorf-Ausbau · Sieg +50 Knochen, Niederlage +15'],'0.52':['Alle ausgebauten Pfade passen jetzt zu ihrer Rolle (72 von 74 im Ziel)','Balliste B durchbohrt nur noch eine bestimmte Zahl Dinos, Wettermacher, Sternenrufer und Balliste geben auf Stufe 2 etwas weniger','Ausbau-Texte zeigen die echten Werte (Ziele, Betäuben, Durchbohren)'],'0.51':['Ausgebaute Truppen nach Rollen abgestimmt: reine Kämpfer am stärksten, Truppen mit Einfrieren, Betäuben oder Brand etwas schwächer','Owner: jede Runde unendlich Gold (nur allein, nicht in der Rangliste)'],'0.50':['Truppen ohne Ausbau deutlich schwächer – Ausbauen lohnt sich jetzt viel mehr','Truppen mit Extra-Nutzen (Einfrieren, Betäuben, Brand, Flieger, Fläche) sind bewusst schwächer als reine Kämpfer','Owner-Konto mit allem freigeschaltet'],'0.49':['Truppen fair abgestimmt: Zu starke Pfade schwächer (z. B. Balliste A/B, Schwert A, Pilze B, Sternenrufer), zu schwache stärker (z. B. Eiswerferin, Bogen C, Fackel C)','Kein Ausbau macht schwächer: jede Stufe macht mindestens so viel Schaden pro Sekunde wie die vorige'],'0.48':['5 NEUE TRUPPEN: Grubengräberin, Federtänzerin, Sonnenspiegel-Weise, Stammesälteste, Knochen-Balliste','NEUER HELD: Tok, der Erfinder – baut Steintürme und ruft ein Katapult','Alle mit 3 Pfaden, ab Stammes-Level 10 bis 24 mit Knochen kaufbar'],'0.47':['TÄGLICH: jeden Tag und jede Woche eine neue Herausforderung mit Sonderregel und Bonus-Knochen','SAISON: 30 Stufen voller Belohnungen – alle 4 Wochen neu','SKINS + Rahmen: selten und schwer zu bekommen, mit eigenen Effekten · Meisterschaft je Truppe','FREUNDE: Freundes-Code, sehen wer online ist und was er spielt, sofort einladen · RANGLISTE für den Endlos-Modus · zufällige Ereignisse wie Nebel oder Goldregen'],'0.46':['Neuer ENDLOS-MODUS: Nach SPIELEN wählst du Level-Modus oder Endlos-Modus','Endlos: alle 5 Runden ein Mini-Boss, jeder bringt 5 Knochen','Auch online spielbar – der Gastgeber wählt den Modus in der Lobby'],'0.45':['Multiplayer: Jeder Spieler bringt seinen eigenen Helden mit','Held in der Lobby auswählen – Rexa und Vulkar gibt es nur einmal pro Lobby','Ein farbiger Strich unter dem Helden zeigt, wem er gehört'],'0.44':['Rahmen um jede Map: Bronze (Leicht), Silber (Mittel), Gold (Schwer)','Alle Maps einer Sterne-Gruppe auf allen Stufen geschafft: roter Rahmen – Sequenz abgeschlossen!','Multiplayer hat einen eigenen Fortschritt und eine Schwierigkeitswahl in der Lobby'],'0.43':['Neue Version: Das Spiel lädt Updates jetzt von selbst','Schwierigkeit wählen: LEICHT, MITTEL oder SCHWER auf jeder Map','Neues Level-System mit Level-Belohnungen']};
 function newsUnseen(){try{return localStorage.getItem('uw_ver')!==VER}catch(_){return false}}
 let updPending=null;
 async function checkUpdate(){if(updPending||!/^https?:/.test(location.protocol))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
@@ -3361,8 +3362,8 @@ async function netJoin(code,host){if(!cloudOn()){lobMsg('Der Online-Speicher ist
   await netLeave(true);NET.code=code;NET.role=host?'host':'client';NET.hostSeen=host?1:0;NET.joinedAt=Date.now();
   const ch=sb.channel('uw-lobby-'+code,{config:{broadcast:{self:false},presence:{key:NET.me.id}}});NET.ch=ch;
   ch.on('presence',{event:'sync'},()=>netPresence());
-  ch.on('broadcast',{event:'start'},({payload})=>{if(NET.role==='client'){NET.teamN=payload.n||1;NET.df=payload.df??1;NET.em=payload.em|0;NET.vs=payload.vs|0;netStartGame(payload.map)}});
-  ch.on('broadcast',{event:'map'},({payload})=>{if(NET.role==='client'){NET.map=payload.map;NET.df=payload.df??1;NET.em=payload.em|0;NET.vs=payload.vs|0;if(NET.vs&&NET.players.findIndex(p=>p.id===NET.me.id)>=2){lobMsg('Die Versus-Lobby ist voll (2 Spieler).');netLeave();return}renderLobby()}});
+  ch.on('broadcast',{event:'start'},({payload})=>{if(payload.vs===2&&payload.tm){if(!NET.inGame)vs2Launch(payload);return}if(NET.vs===2&&NET.inGame)return;if(NET.role==='client'){NET.teamN=payload.n||1;NET.df=payload.df??1;NET.em=payload.em|0;NET.vs=payload.vs|0;netStartGame(payload.map)}});
+  ch.on('broadcast',{event:'map'},({payload})=>{if(NET.role==='client'){NET.map=payload.map;NET.df=payload.df??1;NET.em=payload.em|0;NET.vs=payload.vs|0;if(NET.vs===1&&NET.players.findIndex(p=>p.id===NET.me.id)>=2){lobMsg('Die Versus-Lobby ist voll (2 Spieler).');netLeave();return}if(NET.vs===2&&!NET.myTeam)vsAutoTeam();renderLobby()}});
   ch.on('broadcast',{event:'hfail'},({payload})=>{if(payload.to===NET.me.id){flashTip('Held: '+payload.why);sfx('error')}});
   ch.on('broadcast',{event:'mb'},()=>{if(NET.role==='client'&&screen==='game')miniBones()});
   ch.on('broadcast',{event:'ev'},({payload})=>{if(NET.role==='client'&&screen==='game')evShow(payload.e)});
@@ -3381,40 +3382,43 @@ async function netJoin(code,host){if(!cloudOn()){lobMsg('Der Online-Speicher ist
       if(!host)setTimeout(()=>{if(NET.ch===ch&&!NET.hostSeen){lobMsg('Keine Lobby mit diesem Code gefunden.');netLeave()}},4000)}
     else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){lobMsg('Verbindung fehlgeschlagen.');}});
   renderLobby()}
-function netTrack(){if(!NET.ch)return;return NET.ch.track({name:NET.me.name,av:NET.me.av,host:NET.role==='host'?1:0,t:NET.joinedAt,hero:SV.heroes[SV.hero]?SV.hero:'grok'})}
+function netTrack(){if(!NET.ch)return;return NET.ch.track({name:NET.me.name,av:NET.me.av,host:NET.role==='host'?1:0,t:NET.joinedAt,hero:SV.heroes[SV.hero]?SV.hero:'grok',team:NET.myTeam||''})}
 /* Rexa und Vulkar dürfen je nur einmal in einer Lobby sein – wer später kam, muss tauschen */
 function heroClash(){const seen={},bad={};for(const p of NET.players.slice().sort((a,b)=>(b.host-a.host)||(a.t-b.t))){if(STRONG_H.includes(p.hero)){if(seen[p.hero])bad[p.id]=p.hero;else seen[p.hero]=p.id}}return {seen,bad}}
-function netPresence(){const st=NET.ch.presenceState(),L=[];for(const k in st){const m=st[k][0];if(m)L.push({id:k,name:m.name,av:m.av|0,host:!!m.host,t:m.t||0,hero:m.hero||'grok'})}
+function netPresence(){const st=NET.ch.presenceState(),L=[];for(const k in st){const m=st[k][0];if(m)L.push({id:k,name:m.name,av:m.av|0,host:!!m.host,t:m.t||0,hero:m.hero||'grok',team:m.team||''})}
   L.sort((a,b)=>(b.host-a.host)||(a.t-b.t));const hadHost=NET.hostSeen;NET.players=L;
   if(L.some(p=>p.host))NET.hostSeen=1;else if(hadHost&&NET.role==='client'){netLost('Die Verbindung zum Gastgeber ist weg.');return}
-  if(NET.role==='client'&&L.findIndex(p=>p.id===NET.me.id)>=(NET.vs?2:4)){lobMsg(NET.vs?'Die Versus-Lobby ist voll (2 Spieler).':'Die Lobby ist voll (4 Spieler).');netLeave();return}
-  if(vsOn()&&screen==='game'&&!over&&!L.some(p=>p.id===VS.opp)){vsEnd(true,'Dein Gegner hat das Spiel verlassen.');return}
-  if(NET.role==='host'&&NET.inGame&&!NET.vs){const late=L.filter(p=>!p.host&&!NET.known?.[p.id]);if(late.length)NET.ch.send({type:'broadcast',event:'start',payload:{map:NET.map,n:NET.teamN,df:NET.df??1,em:NET.em|0,vs:NET.vs|0}})}
-  if(NET.role==='host'&&!NET.inGame&&NET.ch)NET.ch.send({type:'broadcast',event:'map',payload:{map:NET.map|0,df:NET.df??1,em:NET.em|0,vs:NET.vs|0}});
+  if(NET.role==='client'&&L.findIndex(p=>p.id===NET.me.id)>=(NET.vs===1?2:4)){lobMsg(NET.vs===1?'Die Versus-Lobby ist voll (2 Spieler).':'Die Lobby ist voll (4 Spieler).');netLeave();return}
+  if(NET.vs===1&&vsOn()&&screen==='game'&&!over&&!L.some(p=>p.id===VS.opp)){vsEnd(true,'Dein Gegner hat das Spiel verlassen.');return}
+  if(NET.vs===2&&!NET.inGame&&!NET.myTeam)vsAutoTeam();
+  if(NET.role==='host'&&NET.inGame&&NET.vs!==1){const late=L.filter(p=>!p.host&&!NET.known?.[p.id]);if(late.length)NET.ch.send({type:'broadcast',event:'start',payload:{map:NET.map,n:NET.teamN,df:NET.df??1,em:NET.em|0,vs:NET.vs|0}})}
+  if(NET.role==='host'&&!NET.inGame&&NET.ch){const mp=()=>NET.ch&&!NET.inGame&&NET.ch.send({type:'broadcast',event:'map',payload:{map:NET.map|0,df:NET.df??1,em:NET.em|0,vs:NET.vs|0}});mp();setTimeout(mp,1200)} /* zweimal: wer gerade erst beitritt, verpasst sonst den Modus */
   NET.known=Object.fromEntries(L.map(p=>[p.id,1]));renderLobby()}
-async function netLeave(silent){const ch=NET.ch;if(ch){if(NET.role==='host'&&!silent)try{await ch.send({type:'broadcast',event:'bye',payload:{}})}catch(_){}try{await ch.untrack();await NET.sb.removeChannel(ch)}catch(_){}}
-  NET.ch=null;NET.role=null;NET.code=null;NET.players=[];NET.inGame=false;NET.lastSnap=null;if(!silent)renderLobby()}
-function netLost(t){if(vsOn()&&screen==='game'&&!over){vsEnd(true,'Dein Gegner hat das Spiel verlassen.');netLeave(true);return}const wasGame=screen==='game';netLeave(true);if(wasGame){over=true;fadeTo(()=>{goHub();flashTip(t)})}else{renderLobby();lobMsg(t)}}
+async function netLeave(silent){vsLeaveCh();const ch=NET.ch;if(ch){if(NET.role==='host'&&!silent)try{await ch.send({type:'broadcast',event:'bye',payload:{}})}catch(_){}try{await ch.untrack();await NET.sb.removeChannel(ch)}catch(_){}}
+  NET.ch=null;NET.role=null;NET.code=null;NET.players=[];NET.inGame=false;NET.lastSnap=null;if(!NET.keepVs){NET.vs=0;NET.myTeam=null}if(!silent)renderLobby()}
+function netLost(t){if(vsOn()&&screen==='game'&&!over){if(NET.vs===2)vsEnd(false,'Dein Team-Rechner hat das Spiel verlassen – euer Team hat verloren.');else vsEnd(true,'Dein Gegner hat das Spiel verlassen.');netLeave(true);return}const wasGame=screen==='game';netLeave(true);if(wasGame){over=true;fadeTo(()=>{goHub();flashTip(t)})}else{renderLobby();lobMsg(t)}}
 function pColor(id){const i=NET.players.findIndex(p=>p.id===id);return PCOLS[Math.max(0,i)%4]}
 /* Lobby-Bildschirm */
 function showLobby(){renderLobby();lobMsg('');show('lobby')}
 function renderLobby(){const inL=!!NET.ch;document.getElementById('lbstart').hidden=inL;document.getElementById('lbroom').hidden=!inL;if(!inL)return;
   document.getElementById('lbcode').textContent=NET.code;
   const HC=heroClash();
-  document.getElementById('lbplayers').innerHTML=[0,1,2,3].map(i=>{const p=NET.players[i];return p?'<div class="lbp'+(HC.bad[p.id]?' clash':'')+'" style="--pc:'+PCOLS[i]+'">'+avImg(p.av)+'<b>'+p.name+'</b>'+(p.host?'<span class="tag">GASTGEBER</span>':'')+(p.id===NET.me.id?'<span class="me">DU</span>':'')+'<img class="lbh" src="'+heroIcon(p.hero,0)+'" alt="" title="Held: '+HEROES[p.hero].n+'">'+(HC.bad[p.id]?'<span class="clt">'+HEROES[p.hero].n.toUpperCase()+' DOPPELT</span>':'')+'</div>':'<div class="lbp empty">frei</div>'}).join('');
+  document.getElementById('lbplayers').innerHTML=[0,1,2,3].map(i=>{const p=NET.players[i];return p?'<div class="lbp'+(HC.bad[p.id]?' clash':'')+'" style="--pc:'+(NET.vs===2?(p.team==='B'?'#5ab0ff':'#ff5a4a'):PCOLS[i])+'">'+(NET.vs===2?'<span class="tag" style="background:'+(p.team==='B'?'#2a5a9a':'#9a2a2a')+'">TEAM '+(p.team==='B'?'BLAU':'ROT')+'</span>':'')+avImg(p.av)+'<b>'+p.name+'</b>'+(p.host?'<span class="tag">GASTGEBER</span>':'')+(p.id===NET.me.id?'<span class="me">DU</span>':'')+'<img class="lbh" src="'+heroIcon(p.hero,0)+'" alt="" title="Held: '+HEROES[p.hero].n+'">'+(HC.bad[p.id]?'<span class="clt">'+HEROES[p.hero].n.toUpperCase()+' DOPPELT</span>':'')+'</div>':'<div class="lbp empty">frei</div>'}).join('');
   {const myH=SV.heroes[SV.hero]?SV.hero:'grok',own=HERO_ORDER.filter(x=>x==='grok'||SV.heroes[x]);
    document.getElementById('lbhero').innerHTML=own.map(x=>{const tk=STRONG_H.includes(x)&&HC.seen[x]&&HC.seen[x]!==NET.me.id;return '<button data-h="'+x+'" class="'+(x===myH?'on':'')+'"'+(tk?' disabled title="schon vergeben"':'')+'><img src="'+heroIcon(x,0)+'" alt=""><span>'+HEROES[x].n+'</span>'+(tk?'<small>VERGEBEN</small>':'')+'</button>'}).join('')}
-  {const g=document.getElementById('lbgo'),n=Object.keys(HC.bad).length,vw=NET.vs&&NET.players.length!==2;g.disabled=!!n||vw;g.textContent=n?'REXA / VULKAR NUR EINMAL':vw?(NET.players.length<2?'WARTE AUF GEGNER':'NUR 2 SPIELER'):'START'}
+  {const g=document.getElementById('lbgo'),n=Object.keys(HC.bad).length,vw=NET.vs===1&&NET.players.length!==2,tr=NET.players.filter(p=>p.team==='R').length,tb=NET.players.filter(p=>p.team==='B').length,v2=NET.vs===2&&!(tr===2&&tb===2);
+   g.disabled=!!n||vw||v2;g.textContent=n?'REXA / VULKAR NUR EINMAL':vw?(NET.players.length<2?'WARTE AUF GEGNER':'NUR 2 SPIELER'):v2?(NET.players.length<4?'WARTE AUF 4 SPIELER':'TEAMS: 2 GEGEN 2'):'START'}
+  {const tb=document.getElementById('lbtsw');tb.hidden=NET.vs!==2;tb.textContent='TEAM WECHSELN ('+(NET.myTeam==='B'?'BLAU':'ROT')+')'}
   const host=NET.role==='host';document.getElementById('lbhost').hidden=!host;document.getElementById('lbwait').hidden=host;
-  const n=Math.min(4,NET.players.length);document.getElementById('lbteam').innerHTML=NET.vs?'VERSUS: 1 GEGEN 1 · gleiche Map und Wellen · ohne Ränge und Dorf · wer länger durchhält, gewinnt<br>Deine Bilanz: <b>'+((SV.vs||{}).w|0)+' Siege</b> · '+((SV.vs||{}).l|0)+' Niederlagen':n>1?'TEAM: '+n+' SPIELER · Dinos <b>+'+(n-1)*25+' %</b> · Gold <b>−'+(n-1)*5+' %</b>':'Allein in der Lobby – warte auf Mitspieler oder starte allein.';
+  const n=Math.min(4,NET.players.length);document.getElementById('lbteam').innerHTML=NET.vs===2?'VERSUS 2 GEGEN 2: je Team eine gemeinsame Map · Wellen <b>+50 %</b> · Schicken trifft das andere Team (Preis ×1,5)<br>Deine Bilanz: <b>'+((SV.vs||{}).w|0)+' Siege</b> · '+((SV.vs||{}).l|0)+' Niederlagen':NET.vs?'VERSUS: 1 GEGEN 1 · gleiche Map und Wellen · ohne Ränge und Dorf · wer länger durchhält, gewinnt<br>Deine Bilanz: <b>'+((SV.vs||{}).w|0)+' Siege</b> · '+((SV.vs||{}).l|0)+' Niederlagen':n>1?'TEAM: '+n+' SPIELER · Dinos <b>+'+(n-1)*25+' %</b> · Gold <b>−'+(n-1)*5+' %</b>':'Allein in der Lobby – warte auf Mitspieler oder starte allein.';
   const mi=NET.map|0,th=c=>{const im=document.querySelector('.card[data-i="'+c+'"] .th');return im?im.src:''};
-  const df=NET.df??1,mf=frameOf(mi,true),emT=NET.vs?' · VERSUS':NET.em?' · ENDLOS':'';
+  const df=NET.df??1,mf=frameOf(mi,true),emT=NET.vs===2?' · 2 GEGEN 2':NET.vs?' · 1 GEGEN 1':NET.em?' · ENDLOS':'';
   document.getElementById('lbsel').innerHTML='<img src="'+th(mi)+'" alt="" class="frsw2 fr'+mf+'"><div><div class="lgl">MAP · '+DNAME[df]+emT+'</div><b>'+mapNo(mi)+' · '+MAPS[mi].name+'</b><span class="stars">'+starsHTML(MAPS[mi].w??mi)+'</span><small>'+LEVEL[MAPS[mi].w??mi]+'</small><small style="color:#c8b088">Dein Multiplayer-Stand: '+recText(mi,true)+'</small></div>';
   if(host){const g=document.getElementById('lbmaps');if(!g.dataset.ok){g.dataset.ok=1;g.innerHTML=MAPS.map((m,i)=>i).sort((x,y)=>mapNo(x)-mapNo(y)).map(i=>'<button data-m="'+i+'"><img src="'+th(i)+'" alt=""><span>'+mapNo(i)+' · '+MAPS[i].name+'</span><span class="stars">'+starsHTML(MAPS[i].w??i)+'</span></button>').join('')}
     g.querySelectorAll('button').forEach(b=>{const i=+b.dataset.m,f=frameOf(i,true);b.classList.toggle('on',i===mi);for(let q=0;q<5;q++)b.classList.toggle('fr'+q,q===f)});
-    document.getElementById('lbmode').innerHTML=['LEVEL-MODUS','ENDLOS-MODUS','VERSUS 1 GEGEN 1'].map((t,i)=>'<button data-e="'+i+'" class="'+((NET.vs?2:NET.em?1:0)===i?'on':'')+'">'+t+'</button>').join('');
+    document.getElementById('lbmode').innerHTML=['LEVEL-MODUS','ENDLOS-MODUS','VERSUS 1 GEGEN 1','VERSUS 2 GEGEN 2'].map((t,i)=>'<button data-e="'+i+'" class="'+((NET.vs===2?3:NET.vs?2:NET.em?1:0)===i?'on':'')+'">'+t+'</button>').join('');
     document.getElementById('lbdiff').innerHTML=[0,1,2].map(d=>'<button data-d="'+d+'" class="dbtn d'+d+(d===df?' on':'')+'"><b>'+DNAME[d]+'</b><small>'+DSUB[d]+'</small></button>').join('')}}
-document.getElementById('lbmode').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b||NET.role!=='host')return;const v=+b.dataset.e;NET.vs=v===2?1:0;NET.em=v===1?1:0;sfx('place');NET.ch.send({type:'broadcast',event:'map',payload:{map:NET.map|0,df:NET.df??1,em:NET.em,vs:NET.vs}});renderLobby()});
+document.getElementById('lbmode').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b||NET.role!=='host')return;const v=+b.dataset.e;NET.vs=v===2?1:v===3?2:0;NET.em=v===1?1:0;if(NET.vs===2&&!NET.myTeam)vsAutoTeam();sfx('place');NET.ch.send({type:'broadcast',event:'map',payload:{map:NET.map|0,df:NET.df??1,em:NET.em,vs:NET.vs}});renderLobby()});
 document.getElementById('lbdiff').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||NET.role!=='host')return;NET.df=+b.dataset.d;sfx('place');NET.ch.send({type:'broadcast',event:'map',payload:{map:NET.map|0,df:NET.df,em:NET.em|0,vs:NET.vs|0}});renderLobby()});
 document.getElementById('lbhero').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b||b.disabled)return;SV.hero=b.dataset.h;save();sfx('place');netTrack();renderLobby()});
 document.getElementById('lbcreate').onclick=()=>netJoin(netCode(),true);
@@ -3422,65 +3426,90 @@ document.getElementById('lbjoin').onclick=()=>{const c=document.getElementById('
 document.getElementById('lbleave').onclick=()=>netLeave();
 document.getElementById('lbback').onclick=()=>{netLeave();fadeTo(goHub)};
 document.getElementById('lbmaps').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||NET.role!=='host')return;NET.map=+b.dataset.m;sfx('place');NET.ch.send({type:'broadcast',event:'map',payload:{map:NET.map,df:NET.df??1,em:NET.em|0,vs:NET.vs|0}});renderLobby()});
-document.getElementById('lbgo').onclick=()=>{if(NET.role!=='host'||Object.keys(heroClash().bad).length)return;const i=NET.map|0;NET.teamN=Math.max(1,Math.min(4,NET.players.length));NET.ch.send({type:'broadcast',event:'start',payload:{map:i,n:NET.teamN,df:NET.df??1,em:NET.em|0,vs:NET.vs|0}});netStartGame(i)};
+document.getElementById('lbgo').onclick=()=>{if(NET.role!=='host'||Object.keys(heroClash().bad).length)return;const i=NET.map|0;if(NET.vs===2){vs2Start(i);return}NET.teamN=Math.max(1,Math.min(4,NET.players.length));NET.ch.send({type:'broadcast',event:'start',payload:{map:i,n:NET.teamN,df:NET.df??1,em:NET.em|0,vs:NET.vs|0}});netStartGame(i)};
 document.getElementById('honline').onclick=()=>fadeTo(showLobby);
-function netStartGame(i){if(NET.vs)vsInit();XH={};CHAL=null;DIFF=NET.df??1;EMODE=!NET.vs&&!!NET.em;NET.inGame=true;stI('online');NET.map=i;NET.lastSnap=null;NET.W={};loadMap(i)}
+function netStartGame(i){if(NET.vs===1)vsInit();XH={};CHAL=null;DIFF=NET.df??1;EMODE=!NET.vs&&!!NET.em;NET.inGame=true;stI('online');NET.map=i;NET.lastSnap=null;NET.W={};loadMap(i)}
 /* ===== v0.53 VERSUS 1 gegen 1 (Sandras Idee): jeder spielt dieselbe Map mit denselben Wellen auf seinem Gerät.
    Runden starten gleichzeitig (der Gastgeber gibt die nächste Runde frei, wenn beide fertig sind, spätestens 25 s nach dem Ersten).
    Mit Gold schickt man dem Gegner zusätzliche Dinos. Wer zuerst kein Dorf-Leben mehr hat, verliert. Ohne Ränge und Dorf-Ausbau. ===== */
-const VS={go:1,done:{},st:null,stT:0,sendT:0,sq:[],sqT:0,opp:null,oppName:'',oppAv:0,waitT:0,wait:false,sendR:0,bossR:-1};
+const VS={code:'',team:'',oppTeam:'',ch:null,go:1,done:{},st:null,stT:0,sendT:0,sq:[],sqT:0,opp:null,oppName:'',oppAv:0,waitT:0,wait:false,sendR:0,bossR:-1};
 function vsOn(){return NET.inGame&&!!NET.vs}
 function vsAct(){try{return NET.inGame&&!!NET.vs}catch(_){return false}} /* auch vor dem Anlegen von NET nutzbar */
-function vsInit(){const o=NET.players.find(p=>p.id!==NET.me.id)||{};Object.assign(VS,{go:1,done:{},st:null,stT:0,sendT:0,sq:[],sqT:0,opp:o.id||null,oppName:o.name||'Gegner',oppAv:o.av|0,waitT:0,wait:false,sendR:0,bossR:-1});NET.teamN=1}
+function vsInit(){const o=NET.players.find(p=>p.id!==NET.me.id)||{};Object.assign(VS,{code:NET.code,team:'',oppTeam:'',go:1,done:{},st:null,stT:0,sendT:0,sq:[],sqT:0,opp:o.id||null,oppName:o.name||'Gegner',oppAv:o.av|0,waitT:0,wait:false,sendR:0,bossR:-1});NET.teamN=1}
 function vsSeeded(fn,key){let h=2166136261;for(const c of key)h=Math.imul(h^c.charCodeAt(0),16777619);let st=h>>>0;const R0=Math.random;
   Math.random=()=>{st=(st+0x6D2B79F5)>>>0;let t=st;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296};try{return fn()}finally{Math.random=R0}}
-function vsSendMsg(ev,p){if(NET.ch){p.from=NET.me.id;NET.ch.send({type:'broadcast',event:ev,payload:p})}}
-function vsRoundDone(n){VS.done[NET.me.id]=Math.max(VS.done[NET.me.id]||0,n);vsSendMsg('vsdone',{n});if(NET.role==='host')vsCheckGo();if(VS.go<=n){VS.wait=true;setTimeout(()=>{if(VS.wait&&vsOn()&&!over)setTip('<span><b>RUNDE '+n+' GESCHAFFT</b> · WARTE AUF DEN GEGNER …</span>',true)},1200)}}
-function vsCheckGo(){const a=VS.done[NET.me.id]||0,b=VS.done[VS.opp]||0;
+function vsSendMsg(ev,p){const ch=NET.vs===2?VS.ch:NET.ch;if(ch){p.from=NET.me.id;p.team=VS.team;ch.send({type:'broadcast',event:ev,payload:p})}}
+const vsMe=()=>NET.vs===2?VS.team:NET.me.id,vsOpp=()=>NET.vs===2?VS.oppTeam:VS.opp,vsMaster=()=>NET.vs===2?VS.team==='R'&&NET.role==='host':NET.role==='host';
+function vsRoundDone(n){VS.done[vsMe()]=Math.max(VS.done[vsMe()]||0,n);vsSendMsg('vsdone',{n});if(vsMaster())vsCheckGo();if(VS.go<=n){VS.wait=true;setTimeout(()=>{if(VS.wait&&vsOn()&&!over)setTip('<span><b>RUNDE '+n+' GESCHAFFT</b> · WARTE AUF DEN GEGNER …</span>',true)},1200)}}
+function vsCheckGo(){const a=VS.done[vsMe()]||0,b=VS.done[vsOpp()]||0;
   if(Math.min(a,b)>=VS.go){vsGo(VS.go+1);return}
   if(Math.max(a,b)>=VS.go&&!VS.waitT)VS.waitT=25}
 function vsGo(n){if(n<=VS.go)return;VS.go=n;VS.waitT=0;VS.wait=false;vsSendMsg('vsgo',{n})}
 /* pro Bild: Stand an den Gegner, Wartezeit, geschickte Dinos */
 function vsTick(dt){VS.sendT-=dt;if(VS.sendT<=0){VS.sendT=1;vsSendMsg('vsst',{r:wave.n,hp:vhp,max:VHP,on:wave.on?1:0,k:kills})}
-  VS.stT+=dt;if(NET.role==='host'&&VS.waitT>0){VS.waitT-=dt;if(VS.waitT<=0){const m=Math.max(VS.done[NET.me.id]||0,VS.done[VS.opp]||0);if(m>=VS.go)vsGo(VS.go+1)}}
+  VS.stT+=dt;if(vsMaster()&&VS.waitT>0){VS.waitT-=dt;if(VS.waitT<=0){const m=Math.max(VS.done[vsMe()]||0,VS.done[vsOpp()]||0);if(m>=VS.go)vsGo(VS.go+1)}}
   if(VS.sq.length){VS.sqT-=dt;if(VS.sqT<=0){const e=VS.sq.shift();spawnDino(e.t,e.b);const d=dinos[dinos.length-1];if(d&&e.mod==='shield'){d.sh=d.max*.6}if(d&&e.mod==='fast')d.sp*=1.35;VS.sqT=e.gap}}}
 /* Angebot: Name, Text, Preis (wächst mit der Runde), Bild-Dino */
 function vsPool(){const all=[...new Set((M.roster||[]).concat(M.extra||[]))].filter(k=>DINOS[k]&&!DINOS[k].boss),gr=all.filter(k=>!DINOS[k].fly),fl=all.filter(k=>DINOS[k].fly);
   const byHp=gr.slice().sort((a,b)=>DINOS[a].hp-DINOS[b].hp);return {mid:byHp[Math.floor(byHp.length/2)]||gr[0],fast:gr.slice().sort((a,b)=>DINOS[b].sp-DINOS[a].sp)[0],fly:fl.sort((a,b)=>DINOS[a].hp-DINOS[b].hp)[0]||null,big:byHp[byHp.length-1]||gr[0]}}
-function vsOffers(){const P=vsPool(),r=Math.max(1,wave.n);return [
-  {k:'troop',n:'Dino-Trupp',d:'6 Dinos laufen beim Gegner los',t:P.mid,c:40+4*r},
-  {k:'fast',n:'Schnelle Läufer',d:'8 sehr schnelle Dinos',t:P.fast,c:80+6*r,sp:1},
-  {k:'fly',n:'Flieger',d:'5 Flieger – nur Luft-Truppen treffen sie',t:P.fly,c:90+6*r,sp:1,off:!P.fly},
-  {k:'shield',n:'Schild-Dinos',d:'4 große Dinos mit Schild',t:P.big,c:120+8*r,sp:1},
-  {k:'mini',n:'Mini-Boss',d:'Ein Mini-Boss beim Gegner',t:M.boss,c:300+15*r,bo:1},
-  {k:'boss',n:'BOSS',d:'Der Weltboss beim Gegner – einmal pro Runde',t:M.boss,c:1000+40*r,bo:1}]}
-function vsIncoming(k,from){const P=vsPool(),add=(t,n,gap,b,mod)=>{for(let i=0;i<n;i++)VS.sq.push({t,gap,b,mod})};
+function vsOffers(){const P=vsPool(),r=Math.max(1,wave.n),x=NET.vs===2?1.5:1;return [
+  {k:'troop',n:'Dino-Trupp',d:'6 Dinos laufen beim Gegner los',t:P.mid,c:Math.round((40+4*r)*x)},
+  {k:'fast',n:'Schnelle Läufer',d:'8 sehr schnelle Dinos',t:P.fast,c:Math.round((80+6*r)*x),sp:1},
+  {k:'fly',n:'Flieger',d:'5 Flieger – nur Luft-Truppen treffen sie',t:P.fly,c:Math.round((90+6*r)*x),sp:1,off:!P.fly},
+  {k:'shield',n:'Schild-Dinos',d:'4 große Dinos mit Schild',t:P.big,c:Math.round((120+8*r)*x),sp:1},
+  {k:'mini',n:'Mini-Boss',d:'Ein Mini-Boss beim Gegner',t:M.boss,c:Math.round((300+15*r)*x),bo:1},
+  {k:'boss',n:'BOSS',d:'Der Weltboss beim Gegner – einmal pro Runde',t:M.boss,c:Math.round((1000+40*r)*x),bo:1}]}
+function vsIncoming(k,from){if(isClient()){const O=vsOffers().find(o=>o.k===k);banner((VS.oppName||'GEGNER').toUpperCase()+' SCHICKT:<small>'+(O?O.n:k)+'</small>',k==='boss'||k==='mini'?'boss':'');return}const P=vsPool(),add=(t,n,gap,b,mod)=>{for(let i=0;i<n;i++)VS.sq.push({t,gap,b,mod})};
   if(k==='troop')add(P.mid,6,.5);else if(k==='fast')add(P.fast,8,.35,false,'fast');else if(k==='fly'&&P.fly)add(P.fly,5,.6);else if(k==='shield')add(P.big,4,.8,false,'shield');
   else if(k==='mini')add(M.boss,1,1,'mini');else if(k==='boss')add(M.boss,1,1,true);
   const O=vsOffers().find(o=>o.k===k);banner(VS.oppName.toUpperCase()+' SCHICKT:<small>'+(O?O.n:k)+'</small>',k==='boss'||k==='mini'?'boss':'');sfx(k==='boss'?'boss':'round')}
-function vsBuy(k){const O=vsOffers().find(o=>o.k===k);if(!O||O.off||over)return;if(k==='boss'&&VS.bossR===wave.n){flashTip('Nur ein Boss pro Runde');return}
-  if(gold<O.c){flashTip('Nicht genug Gold');sfx('error');return}gold-=O.c;updateGold();if(k==='boss')VS.bossR=wave.n;vsSendMsg('vssend',{k});sfx('ability');flashTip('Geschickt: '+O.n+'!');renderVsp()}
+function vsBuy(k,remote){const O=vsOffers().find(o=>o.k===k);if(!O||O.off||over)return;if(isClient()){if(gold<O.c){flashTip('Nicht genug Gold');sfx('error');return}netSend({a:'vsbuy',k});sfx('ability');flashTip('Geschickt: '+O.n+'!');return}if(remote&&gold<O.c)return;if(k==='boss'&&VS.bossR===wave.n){flashTip('Nur ein Boss pro Runde');return}
+  if(gold<O.c){flashTip('Nicht genug Gold');sfx('error');return}gold-=O.c;updateGold();if(k==='boss')VS.bossR=wave.n;vsSendMsg('vssend',{k});if(!remote){sfx('ability');flashTip('Geschickt: '+O.n+'!');renderVsp()}}
 let vspOpen=false;
 function renderVsp(){if(!vspOpen)return;document.getElementById('vsl').innerHTML=vsOffers().map(o=>'<div class="vso'+(o.bo?' bo':o.sp?' sp':'')+'"><img src="'+(o.t?dIcon(o.t):'')+'" alt=""><div><b>'+o.n+'</b><small>'+(o.off?'gibt es auf dieser Map nicht':o.d)+'</small></div><button data-k="'+o.k+'"'+(o.off||gold<o.c||(o.k==='boss'&&VS.bossR===wave.n)?' disabled':'')+'><img src="'+COIN.toDataURL()+'" alt="" style="width:9px;height:9px;vertical-align:middle"> '+o.c+'</button></div>').join('')}
 document.getElementById('vsb').onclick=e=>{e.stopPropagation();vspOpen=!vspOpen;document.getElementById('vsp').hidden=!vspOpen;if(vspOpen){renderVsp();sfx('click')}};
 document.getElementById('vsx').onclick=e=>{e.stopPropagation();vspOpen=false;document.getElementById('vsp').hidden=true};
 document.getElementById('vsl').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b&&!b.disabled)vsBuy(b.dataset.k)});
 setInterval(()=>{if(vspOpen&&screen==='game')renderVsp()},700);
+/* ===== v0.54 VERSUS 2 GEGEN 2: je Team eine gemeinsame Map (wie der Team-Multiplayer: ein Spieler rechnet, der Partner spielt mit).
+   Nach START wechselt jeder in den Kanal seines Teams (uw-lobby-CODE+R/B); die beiden Team-Rechner reden über den Kanal uw-vs-CODE
+   (gleiche Wellen, gleichzeitige Runden, Schicken, Sieg/Niederlage). Wellen +50 %, Schicken ×1,5. ===== */
+function vsAutoTeam(){const L=NET.players.filter(p=>p.id!==NET.me.id),r=L.filter(p=>p.team==='R').length,b=L.filter(p=>p.team==='B').length;NET.myTeam=r<=b?'R':'B';netTrack()}
+function vs2Start(i){const P=NET.players.slice(0,4),tm={},th={};for(const p of P)tm[p.id]=p.team==='B'?'B':'R';
+  for(const t of ['R','B']){const m=P.filter(p=>tm[p.id]===t).sort((a,b)=>(b.host-a.host)||(a.t-b.t));th[t]=m[0]&&m[0].id}
+  const names={};for(const p of P)names[p.id]=[p.name,p.av|0];
+  const pl={map:i,n:2,df:NET.df??1,em:0,vs:2,tm,th,names,code:NET.code};NET.ch.send({type:'broadcast',event:'start',payload:pl});vs2Launch(pl)}
+async function vs2Launch(pl){const me=NET.me.id,team=pl.tm[me];if(!team)return;const host=pl.th[team]===me,opp=team==='R'?'B':'R';
+  const on=Object.keys(pl.tm).filter(id=>pl.tm[id]===opp).map(id=>pl.names[id]||['?',0]);
+  NET.keepVs=1;await netJoin(pl.code+team,host);NET.keepVs=0;NET.vs=2;NET.myTeam=team;NET.df=pl.df;NET.em=0;NET.teamN=2;
+  Object.assign(VS,{code:pl.code,team,oppTeam:opp,go:1,done:{},st:null,stT:0,sendT:0,sq:[],sqT:0,opp:null,oppName:on.map(x=>x[0]).join(' & '),oppAv:on[0]?on[0][1]:0,waitT:0,wait:false,sendR:0,bossR:-1});
+  vsJoinCh(pl.code);netStartGame(pl.map)}
+function vsJoinCh(code){vsLeaveCh();const ch=NET.sb.channel('uw-vs-'+code,{config:{broadcast:{self:false},presence:{key:NET.me.id}}});VS.ch=ch;
+  ch.on('broadcast',{event:'vsdone'},({payload})=>{if(vsOn()&&payload.team!==VS.team){VS.done[payload.team]=Math.max(VS.done[payload.team]||0,payload.n);if(vsMaster())vsCheckGo()}});
+  ch.on('broadcast',{event:'vsgo'},({payload})=>{if(vsOn()&&payload.n>VS.go){VS.go=payload.n;VS.wait=false}});
+  ch.on('broadcast',{event:'vsst'},({payload})=>{if(vsOn()&&payload.team!==VS.team){VS.st=payload;VS.stT=0;vsBar()}});
+  ch.on('broadcast',{event:'vssend'},({payload})=>{if(vsOn()&&screen==='game'&&!over&&payload.team!==VS.team)vsIncoming(payload.k,payload.from)});
+  ch.on('broadcast',{event:'vsover'},({payload})=>{if(vsOn()&&screen==='game'&&!over&&payload.team===VS.team&&isClient()){vsEnd(false,'Euer Dorf ist in Runde '+payload.r+' gefallen – Team '+(VS.oppTeam==='B'?'BLAU':'ROT')+' hat gewonnen.');return}if(vsOn()&&screen==='game'&&!over&&payload.team!==VS.team)vsEnd(true,payload.quit?'Das andere Team hat aufgegeben.':'Das Dorf von Team '+(VS.oppTeam==='B'?'BLAU':'ROT')+' ist in Runde '+payload.r+' gefallen.')});
+  ch.on('presence',{event:'sync'},()=>{const st=ch.presenceState();VS.seenOpp=VS.seenOpp||Object.values(st).some(a=>a[0]&&a[0].team===VS.oppTeam);
+    if(vsOn()&&screen==='game'&&!over&&VS.seenOpp&&!Object.values(st).some(a=>a[0]&&a[0].team===VS.oppTeam))vsEnd(true,'Das andere Team hat das Spiel verlassen.')});
+  ch.subscribe(s=>{if(s==='SUBSCRIBED')ch.track({team:VS.team,name:NET.me.name})})}
+function vsLeaveCh(){const ch=VS.ch;VS.ch=null;VS.seenOpp=false;if(ch&&NET.sb)try{ch.untrack();NET.sb.removeChannel(ch)}catch(_){}}
+document.getElementById('lbtsw').onclick=()=>{NET.myTeam=NET.myTeam==='B'?'R':'B';sfx('place');netTrack();renderLobby()};
 /* Anzeige des Gegners oben links */
-function vsBar(){const el=document.getElementById('vsbar');if(!vsOn()||screen!=='game'){el.hidden=true;return}el.hidden=false;const bx=document.getElementById('bossx');el.style.top=bx&&!bx.hidden&&bx.offsetHeight?'calc(var(--hudh) + '+(bx.offsetTop>0?0:0)+(bx.getBoundingClientRect().bottom-document.getElementById('hud').getBoundingClientRect().bottom+8)+'px)':'';const S=VS.st||{r:0,hp:VHP,max:VHP};
-  el.innerHTML=avImg(VS.oppAv)+'<div><span><span class="vt">GEGNER</span> '+VS.oppName+'</span><span>RUNDE '+Math.max(1,S.r)+' · '+Math.max(0,Math.ceil(S.hp))+'/'+S.max+' LEBEN</span><span class="hb"><i style="width:'+Math.max(0,Math.min(100,S.hp/S.max*100))+'%"></i></span></div>'}
+function vsBar(){const el=document.getElementById('vsbar');if(!vsOn()||screen!=='game'){el.hidden=true;return}if(VS.st&&VS.st.max==null)VS.st.max=20;el.hidden=false;const bx=document.getElementById('bossx');el.style.top=bx&&!bx.hidden&&bx.offsetHeight?'calc(var(--hudh) + '+(bx.offsetTop>0?0:0)+(bx.getBoundingClientRect().bottom-document.getElementById('hud').getBoundingClientRect().bottom+8)+'px)':'';const S=VS.st||{r:0,hp:VHP,max:VHP};
+  el.innerHTML=avImg(VS.oppAv)+'<div><span><span class="vt">'+(NET.vs===2?'TEAM '+(VS.oppTeam==='B'?'BLAU':'ROT'):'GEGNER')+'</span> '+VS.oppName+'</span><span>RUNDE '+Math.max(1,S.r)+' · '+Math.max(0,Math.ceil(S.hp))+'/'+S.max+' LEBEN</span><span class="hb"><i style="width:'+Math.max(0,Math.min(100,S.hp/S.max*100))+'%"></i></span></div>'}
 function vsReward(win){SV.vs=SV.vs||{w:0,l:0};if(win)SV.vs.w++;else SV.vs.l++;const b=win?50:15,xp=kills+5*wave.n;SV.bones+=b;addXP(xp);save();updBones();return {b,xp}}
 function vsEnd(win,why){if(over)return;over=true;const rw=vsReward(win);playMusic(null);sfx(win?'win':'lose');info.hidden=true;endDrag();setPanel(false);buildType=null;sel=null;ghost=null;updateBar();
   clearTimeout(tipTimer);tipTimer=null;tip.hidden=true;vspOpen=false;document.getElementById('vsp').hidden=true;document.getElementById('vsbar').hidden=true;
   if(!win)vsSendMsg('vsover',{r:wave.n});
   overEl.classList.toggle('win',win);overEl.classList.remove('legend');document.getElementById('overh').textContent=win?'GEWONNEN!':'VERLOREN!';
-  document.getElementById('goon').hidden=true;document.getElementById('overend').hidden=true;const ag=document.getElementById('again');ag.hidden=NET.role!=='host'||!NET.ch;ag.textContent='REVANCHE';
-  document.getElementById('overtxt').textContent=(why||(win?'':'Dein Dorf ist in Runde '+wave.n+' gefallen – '+VS.oppName+' hat gewonnen.'))+' · Besiegte Dinos: '+kills+' · +'+rw.xp+' EP · +'+rw.b+' Knochen · Bilanz: '+SV.vs.w+' Siege, '+SV.vs.l+' Niederlagen';
+  document.getElementById('goon').hidden=true;document.getElementById('overend').hidden=true;const ag=document.getElementById('again');ag.hidden=NET.role!=='host'||!NET.ch||NET.vs===2;ag.textContent='REVANCHE';
+  document.getElementById('overtxt').textContent=(why||(win?'':(NET.vs===2?'Euer Dorf ist in Runde '+wave.n+' gefallen – Team '+(VS.oppTeam==='B'?'BLAU':'ROT')+' hat gewonnen.':'Dein Dorf ist in Runde '+wave.n+' gefallen – '+VS.oppName+' hat gewonnen.')))+' · Besiegte Dinos: '+kills+' · +'+rw.xp+' EP · +'+rw.b+' Knochen · Bilanz: '+SV.vs.w+' Siege, '+SV.vs.l+' Niederlagen';
   overEl.hidden=false}
 setInterval(()=>{if(vsOn()&&screen==='game')vsBar()},1000);
 /* Gastgeber: Spielstand senden */
 const r1=v=>Math.round(v*10)/10;
-function netSnap(){if(NET.role!=='host'||!NET.ch||screen!=='game'||NET.vs)return;
+function netSnap(){if(NET.role!=='host'||!NET.ch||screen!=='game'||NET.vs===1)return;
   const D=dinos.filter(d=>d.hp>0).map(d=>[d.id,d.t,d.p,r1(d.d-POFF[d.p]),r1(d.hp),Math.round(d.max),(d.boss?1:0)|(d.stunT>0?4:0)|(d.slowT>0?8:0)|(d.burnT>0?16:0)|(d.psnT>0?32:0)|(d.curT>0?64:0),r1(d.sh||0),r1(d.slowV||1)]);
   const U=units.map(u=>{const c=toC(u.x,u.y);return [u.id,u.type,Math.round(c[0]),Math.round(c[1]),u.lvl,u.path||'',u.owner||NET.me.id,u.tm||0,Math.ceil(u.abcd||0),u.kills,u.skin||'']});
   const HS=allHeroes().map(h=>{const c=toC(h.x,h.y);return [h.owner||NET.me.id,h.type,Math.round(c[0]),Math.round(c[1]),h.lvl,h.xp,Math.ceil(h.acd),h.skin||'']});
@@ -3496,6 +3525,7 @@ function netAct(a){if(screen!=='game'||over)return;const u=a.id!=null?units.find
   else if(a.a==='tm'&&u){u.tm=a.tm}
   else if(a.a==='los'&&!wave.on){wave.t=0}
   else if(a.a==='give'){netGive(a.from,a.to,a.amt)}
+  else if(a.a==='vsbuy'){vsBuy(a.k,true)}
   else if(a.a==='hplace'&&HEROES[a.t]&&!(XH[a.from]&&XH[a.from].placed)){const taken=STRONG_H.includes(a.t)&&(HMAIN.type===a.t||Object.keys(XH).some(k=>k!==a.from&&XH[k].type===a.t));
     let why=taken?HEROES[a.t].n+' ist schon im Spiel':null;
     if(!why){const h=XH[a.from]||(XH[a.from]=newHeroObj(a.t,a.from,a.sk&&SKINS[a.sk]&&SKINS[a.sk].h===a.t?a.sk:''));const [x,y]=fromC(a.x,a.y).map(Math.round);why=withHero(h,()=>canPlace('hero',x,y,true));if(!why){h.x=x;h.y=y;h.placed=true;h.drop=.35;dust(x,y,10);sfx('place')}}
@@ -3515,10 +3545,10 @@ document.getElementById('shx').onclick=()=>closeShare();
 document.getElementById('shl').addEventListener('click',e=>{const b=e.target.closest('button[data-to]');if(!b)return;const amt=b.dataset.a==='h'?Math.floor(gold/2):+b.dataset.a;if(amt<=0||gold<amt){flashTip('Nicht genug Gold');return}
   netSend({a:'give',to:b.dataset.to,amt});sfx('coin');if(NET.role!=='host'){gold-=amt;updateGold()}setTimeout(renderShare,300)});
 function netSend(a){if(!NET.ch)return;a.from=NET.me.id;if(NET.role==='host'){netAct(a);return}NET.ch.send({type:'broadcast',event:'act',payload:a})}
-const isClient=()=>NET.role==='client'&&NET.inGame&&!NET.vs;
+const isClient=()=>NET.role==='client'&&NET.inGame&&NET.vs!==1;
 /* Team: Stärke und Gold je Spieleranzahl, eigene Kasse je Spieler (NET.W, der Gastgeber nutzt weiter `gold`) */
-const isMulti=()=>NET.inGame&&!NET.vs&&(NET.teamN||1)>1;
-function teamMul(){return isMulti()?1+.25*(NET.teamN-1):1}
+const isMulti=()=>NET.inGame&&NET.vs!==1&&(NET.teamN||1)>1;
+function teamMul(){if(NET.inGame&&NET.vs===2)return 1.5; /* v0.54: 2 gegen 2 ist 50 % schwerer (Sandra) */return isMulti()?1+.25*(NET.teamN-1):1}
 function goldK(){return isMulti()?1-.05*(NET.teamN-1):1}
 function teamIds(){return NET.players.slice(0,4).map(p=>p.id)}
 function earnTo(id,n){n*=goldK();if(!isMulti()||NET.role!=='host'||!id||id===NET.me.id)addGold(n);else NET.W[id]=(NET.W[id]||0)+n}
@@ -3843,7 +3873,7 @@ function recordEndless(){if(endlessRec||!endless)return null;endlessRec=true;
 document.getElementById('goon').onclick=()=>{if(!over)return;if(NET.role==='host'&&NET.ch)NET.ch.send({type:'broadcast',event:'endless',payload:{}});overEl.hidden=true;over=false;endless=true;endlessRec=false;wave.on=false;wave.t=4;playMusic(mapSong());updateRound();nextKey='';banner('UNENDLICH!','secret');sfx('round');syncBar()};
 document.getElementById('again').onclick=()=>{if(NET.role==='host'&&NET.ch){NET.ch.send({type:'broadcast',event:'start',payload:{map:cur,n:NET.teamN,df:NET.df??1,em:NET.em|0,vs:NET.vs|0}});netStartGame(cur);return}loadMap(cur)};
 document.getElementById('tosel').onclick=()=>{if(NET.ch){netLeave();fadeTo(goHub);return}fadeTo(()=>show('select'))};
-document.getElementById('menu').onclick=()=>{buildType=null;sel=null;info.hidden=true;const keep=canRun();if(keep)runKeep();if(!over&&vsOn()){if(NET.ch)NET.ch.send({type:'broadcast',event:'vsover',payload:{r:wave.n,quit:1}});vsReward(false)}else{if(!over&&wave.n>0)recordGame(false);if(!over&&endless)recordEndless()}if(keep)runPaid();if(NET.ch){netLeave();fadeTo(goHub);return}fadeTo(()=>show('select'))};
+document.getElementById('menu').onclick=()=>{buildType=null;sel=null;info.hidden=true;const keep=canRun();if(keep)runKeep();if(!over&&vsOn()){if(NET.vs===1||NET.role==='host')vsSendMsg('vsover',{r:wave.n,quit:1});vsReward(false)}else{if(!over&&wave.n>0)recordGame(false);if(!over&&endless)recordEndless()}if(keep)runPaid();if(NET.ch){netLeave();fadeTo(goHub);return}fadeTo(()=>show('select'))};
 
 /* ===== Größe, Drehen, Schleife ===== */
 const stage=document.getElementById('stage');
